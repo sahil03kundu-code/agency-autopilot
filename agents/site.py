@@ -20,7 +20,7 @@ def agency_site():
         "subheadline": f'Fast, mobile-friendly sites that bring you calls and WhatsApp enquiries. From {inr(c["tiers"][0]["price_from"])}.',
         "description": co["tagline"],
         "whatsapp": co["whatsapp"], "whatsapp_text": f'Hi {co["name"]}, I want a website for my {co["niche_singular"]}.',
-        "email": co["email"], "city": co["city"],
+        "email": co["email"], "city": co["city"], "instagram": co.get("instagram", ""),
         "extra_buttons": [{"label": "Get a free quote", "url": co["lead_form_url"]}],
         "bar_extra": [{"label": "Free quote", "url": co["lead_form_url"]}],
         "services_title": "Simple, fixed prices", "services": services,

@@ -2,13 +2,14 @@
 # Placeholders are marked CHANGE-ME. Search for it and replace each one.
 
 company:
-  name: "BuildBharat Studio"        # CHANGE-ME company name
+  name: "BuildNest Studio"
   tagline: "Websites and apps for local businesses, live in 7 days"
   city: "Pune"                       # CHANGE-ME your city
   niche: "clinics"                   # CHANGE-ME e.g. clinics, coaching institutes, restaurants
   niche_singular: "clinic"           # CHANGE-ME
   owner: "Sahil"
-  email: "hello@example.com"         # CHANGE-ME business email
+  email: "buildnest.stu@gmail.com"
+  instagram: "build.nest.studio"     # handle without @
   whatsapp: "919999999999"           # CHANGE-ME country code + number, digits only
   site_url: "https://example.netlify.app"   # CHANGE-ME after you deploy the landing page
   booking_url: "https://cal.com/your-name/20min"  # CHANGE-ME free Cal.com link

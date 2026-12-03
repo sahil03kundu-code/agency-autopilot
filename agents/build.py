@@ -82,6 +82,9 @@ def render(s):
     for b in s.get("bar_extra", []):
         bar.append(f'<a href="{E(b["url"])}">{E(b["label"])}</a>')
     contact = " · ".join(E(x) for x in [s.get("phone"), s.get("email")] if x)
+    if s.get("instagram"):
+        ig = E(s["instagram"].lstrip("@"))
+        contact += f' · <a href="https://instagram.com/{ig}">Instagram @{ig}</a>'
     vals = {
         "name": E(s["name"]), "tagline": E(s.get("tagline", "")), "description": E(s.get("description", s.get("subheadline", ""))),
         "brand": E(s.get("brand", "#00a862")), "ink": E(s.get("ink", "#0b0b10")),

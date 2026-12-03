@@ -12,8 +12,8 @@
  *   WhatsApp number | Email | Anything else?
  */
 var CONFIG = {
-  COMPANY: 'BuildBharat Studio',                    // CHANGE-ME same as config/business.yaml
-  OWNER_EMAIL: 'hello@example.com',                 // CHANGE-ME where lead alerts go
+  COMPANY: 'BuildNest Studio',
+  OWNER_EMAIL: 'buildnest.stu@gmail.com',          // where lead alerts go
   BOOKING_URL: 'https://cal.com/your-name/20min',   // CHANGE-ME
   WHATSAPP: '919999999999',                         // CHANGE-ME
   GITHUB_REPO: 'sahil03kundu-code/agency-autopilot' // GitHub token goes in Project Settings > Script properties as GITHUB_TOKEN
