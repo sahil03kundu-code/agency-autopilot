@@ -11,7 +11,7 @@ company:
   email: "buildnest.stu@gmail.com"
   instagram: "build.nest.studio"     # handle without @
   whatsapp: "919999999999"           # CHANGE-ME country code + number, digits only
-  site_url: "https://example.netlify.app"   # CHANGE-ME after you deploy the landing page
+  site_url: "https://buildnest-studio.netlify.app"   # your Netlify site link
   booking_url: "https://cal.com/your-name/20min"  # CHANGE-ME free Cal.com link
   lead_form_url: "https://forms.gle/CHANGE-ME"     # CHANGE-ME Google Form link
   brand_color: "#00a862"

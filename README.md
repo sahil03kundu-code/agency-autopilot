@@ -40,7 +40,7 @@ Lead stages are issue labels: `stage:new` → `stage:call-booked` → `stage:pro
    *Read and write* and tick *Allow GitHub Actions to create and approve pull requests*.
 2. **Config.** Edit `config/business.yaml`: name, city, niche, email, WhatsApp, prices.
 3. **Landing page.** On Netlify (free): Add new site › Import from GitHub › this repo.
-   Build command `pip install -r requirements.txt && python agents/site.py`, publish directory `site`.
+   Build settings come from `netlify.toml`, so leave them as they are. Name the site `buildnest-studio`.
    Put the site link in `site_url` in the config. It redeploys on every merge, which also publishes the post images.
 4. **Booking link.** Make a free 20 minute event on Cal.com and put the link in `booking_url`.
 5. **Lead form.** Create a Google Form with these questions, titles exactly as written:
