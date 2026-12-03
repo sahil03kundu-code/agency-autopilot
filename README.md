@@ -64,7 +64,22 @@ Lead stages are issue labels: `stage:new` → `stage:call-booked` → `stage:pro
      `LINKEDIN_AUTHOR_URN` (`urn:li:person:...`). The token expires every 60 days; the digest shows FAILED when it does.
      Posting as a company page needs LinkedIn's Community Management approval, so start with your own profile.
 
-## Instagram auto-posting (free, about 15 minutes)
+## Facebook Page + Instagram with one token (free, about 15 minutes)
+
+1. **Facebook Page.** facebook.com/pages/create › "BuildNest Studio", category Website designer.
+2. **Link Instagram to the Page.** Page › Settings › Linked accounts › Instagram › Connect › @build.nest.studio.
+   Then the same token posts to both, and you can skip the Instagram section below.
+3. **Permissions.** In your Meta app › Use cases › Add use case "Manage everything on your Page"
+   (keep the Instagram one too).
+4. **Token.** Open developers.facebook.com/tools/explorer › pick your app › User or Page: *Get User Access Token*,
+   tick `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`,
+   `instagram_content_publish`, `business_management` › Generate Access Token › allow the BuildNest Page and Instagram.
+5. **Make it long-lived.** Click the ⓘ next to the token › Open in Access Token Tool › *Extend Access Token* › copy the new token.
+   Back in the Explorer paste it in the token box, query `me/accounts` › Submit. From the BuildNest Studio entry copy
+   `id` and `access_token` (a Page token made this way does not expire).
+6. **GitHub secrets.** `FB_PAGE_ID` = the id, `FB_PAGE_TOKEN` = that access_token. Instagram's id is looked up automatically.
+
+## Instagram auto-posting without a Facebook Page (free, about 15 minutes)
 
 Uses the official Instagram API with Instagram Login, so no Facebook Page is needed.
 

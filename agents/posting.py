@@ -58,8 +58,11 @@ def instagram(p, img):
         ig = env("IG_USER_ID") or http("GET", f"{base}/me?fields=user_id&access_token={tok}")["user_id"]
     else:
         base, ig, tok = GRAPH, env("IG_USER_ID"), env("FB_PAGE_TOKEN")
+        if tok and not ig and env("FB_PAGE_ID"):  # Instagram linked to the Facebook Page: look it up
+            ig = (http("GET", f"{GRAPH}/{env('FB_PAGE_ID')}?fields=instagram_business_account&access_token={tok}")
+                  .get("instagram_business_account") or {}).get("id")
     if not (ig and tok):
-        return "skipped: add the IG_TOKEN secret (see README, Instagram section)"
+        return "skipped: add IG_TOKEN, or link Instagram to your Facebook Page (see README)"
     if not image_is_public(img):
         return f"FAILED: image not found at {img}. Is the landing site deployed and site_url set in the config?"
     c = form_post(f"{base}/{ig}/media", {"image_url": img, "caption": p["caption"], "access_token": tok})

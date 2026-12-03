@@ -48,7 +48,7 @@ payment_terms: "50% advance to start, 50% before handover. UPI, cards or bank tr
 
 # Which channels the posting agent publishes to. Leave false until you add the keys (see README).
 channels:
-  facebook: false
+  facebook: true      # posts once FB_PAGE_ID and FB_PAGE_TOKEN secrets are added
   instagram: true     # posts once the IG_TOKEN secret is added
   linkedin: false
 
