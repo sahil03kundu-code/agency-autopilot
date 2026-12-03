@@ -6,7 +6,6 @@ Otherwise it runs dry and prints what it would post, so the digest can show it f
 Never likes, comments, follows or sends DMs.
 """
 import json
-import sys
 import time
 import urllib.parse
 import urllib.request
@@ -18,12 +17,11 @@ from common import CONTENT, cfg, env, http, today
 GRAPH = "https://graph.facebook.com/" + (env("GRAPH_VERSION") or "v23.0")
 
 
-def todays_post(day):
+def todays_posts(day):
+    out = []
     for f in sorted(CONTENT.glob("week-*.yaml")):
-        for p in yaml.safe_load(f.read_text(encoding="utf-8"))["posts"]:
-            if p["date"] == day.isoformat():
-                return p
-    return None
+        out += [p for p in yaml.safe_load(f.read_text(encoding="utf-8"))["posts"] if p["date"] == day.isoformat()]
+    return sorted(out, key=lambda p: p.get("time", ""))
 
 
 def form_post(url, params):
@@ -106,28 +104,25 @@ def linkedin(p, img):
 
 
 def run(day=None):
+    """Returns (day, [(post, {channel: result})]). Publishes only on channels switched on in the config."""
     day = day or today()
-    p = todays_post(day)
-    if not p:
-        return day, None, {"all": "no approved post for today (merge the weekly PR, or it's Sunday)"}
     c = cfg()
-    img = c["company"]["site_url"].rstrip("/") + "/" + p["image"]
-    results = {}
-    for name, fn in (("facebook", facebook), ("instagram", instagram), ("linkedin", linkedin)):
-        if not c["channels"].get(name):
-            results[name] = "off in config: post it by hand from the digest"
-            continue
-        try:
-            results[name] = fn(p, img)
-        except Exception as e:  # one channel failing must not stop the others
-            results[name] = f"FAILED: {e}"
-    return day, p, results
+    out = []
+    for p in todays_posts(day):
+        img = c["company"]["site_url"].rstrip("/") + "/" + p["image"]
+        res = {}
+        for name, fn in (("facebook", facebook), ("instagram", instagram), ("linkedin", linkedin)):
+            if not c["channels"].get(name):
+                continue
+            try:
+                res[name] = fn(p, img)
+            except Exception as e:  # one channel failing must not stop the others
+                res[name] = f"FAILED: {e}"
+        out.append((p, res))
+    return day, out
 
 
 if __name__ == "__main__":
-    d, p, res = run()
-    print(d, p["card"] if p else "-")
-    for k, v in res.items():
-        print(f"  {k}: {v}")
-    if any(v.startswith("FAILED") for v in res.values()):
-        sys.exit(1)
+    d, out = run()
+    for p, res in out:
+        print(d, p.get("time"), p["card"], res or "(auto-posting off: schedule it from the posting pack)")

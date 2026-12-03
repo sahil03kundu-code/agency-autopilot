@@ -46,14 +46,18 @@ care_plan:
 
 payment_terms: "50% advance to start, 50% before handover. UPI, cards or bank transfer via a payment link."
 
-# Which channels the posting agent publishes to. Leave false until you add the keys (see README).
+# Automatic API posting. Off: you schedule the weekly pack yourself in Meta Business Suite.
+# Turn a channel on only after adding its keys (see README).
 channels:
-  facebook: true      # posts once FB_PAGE_ID and FB_PAGE_TOKEN secrets are added
-  instagram: true     # posts once the IG_TOKEN secret is added
+  facebook: false
+  instagram: false
   linkedin: false
 
-# Weekly theme rotation (Mon..Sat). Sunday is off.
-themes: [before_after, tip, behind_scenes, case_study, offer, founder]
+# Two posts a day, every day. Times are suggestions (IST) for scheduling in Meta Business Suite.
+schedule:
+  morning: {time: "10:00", themes: [tip, before_after, case_study, faq, behind_scenes, tip, founder]}
+  evening: {time: "19:30", themes: [offer, myth, founder, offer, faq, myth, before_after]}
+#           Mon ... Sun in each list
 
 # Show these on the landing page only once they are real.
 portfolio: []

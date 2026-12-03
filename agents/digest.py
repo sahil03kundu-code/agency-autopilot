@@ -20,13 +20,17 @@ def age_days(i):
 
 def main():
     c = cfg()
-    day, post, results = run()
-    lines = [f"## Today's post", ""]
-    if post:
-        img = c["company"]["site_url"].rstrip("/") + "/" + post["image"]
-        lines += [f"**{post['card']}**", "", f"![card]({img})", "", "```", post["caption"], "```", ""]
-    for k, v in results.items():
-        lines.append(f"- {k}: {v}")
+    day, todays = run()
+    site = c["company"]["site_url"].rstrip("/")
+    lines = ["## Today's posts", f"Posting pack (copy + schedule): {site}/posts/", ""]
+    failed = False
+    for post, res in todays:
+        lines += [f"**{post.get('time', '')} · {post['card']}**", "", f"![card]({site}/{post['image']})", ""]
+        for k, v in res.items():
+            lines.append(f"- {k}: {v}")
+            failed |= str(v).startswith("FAILED")
+    if not todays:
+        lines.append("No posts planned for today.")
     if day.weekday() == 0:
         note = refresh_instagram_token()
         if note:
@@ -50,7 +54,7 @@ def main():
         gh.call("PATCH", f"/issues/{old['number']}", {"state": "closed"})
     gh.call("POST", "/issues", {"title": f"Daily digest {day.isoformat()}", "body": "\n".join(lines), "labels": ["digest"]})
     print("\n".join(lines))
-    if any(str(v).startswith("FAILED") for v in results.values()):
+    if failed:
         sys.exit(1)
 
 

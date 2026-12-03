@@ -1,10 +1,11 @@
-# Content agent. Every Saturday 12:00 IST it plans next week's posts and opens a pull request.
-# Read it on your phone (GitHub app), edit if you like, then Merge = approved. Not merged = nothing posts.
+# Content agent. Every Saturday 12:00 IST it plans next week's 14 posts (2 a day) and saves them.
+# The site redeploys with the images and the posting pack at <site>/posts/, and the Google
+# Apps Script (apps-script/weekly-pack.gs) emails you the pack. You schedule them in Meta Business Suite.
 name: Weekly content
 on:
   schedule: [{cron: "30 6 * * 6"}]
   workflow_dispatch:
-permissions: {contents: write, pull-requests: write}
+permissions: {contents: write}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -14,13 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
-      - id: plan
-        run: echo "file=$(python agents/content.py)" >> "$GITHUB_OUTPUT"
-      - env: {GH_TOKEN: "${{ github.token }}"}
-        run: |
-          f="${{ steps.plan.outputs.file }}"; b="content/$(basename "$f" .yaml)"
+      - run: |
+          f=$(python agents/content.py)
           git config user.name "content-agent"; git config user.email "actions@users.noreply.github.com"
-          git checkout -b "$b"; git add "$f"; git commit -m "Posts for $(basename "$f" .yaml)"
-          git push -f origin "$b"
-          gh pr create --head "$b" --title "Approve posts: $(basename "$f" .yaml)" \
-            --body "Next week's 6 posts. Edit the file if you want, then **Merge** to approve. The landing site redeploys and draws the images automatically." || true
+          git add "$f" && git commit -m "Posts for $(basename "$f" .yaml)" && git push || echo "nothing new"

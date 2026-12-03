@@ -2,6 +2,7 @@
 Netlify / Cloudflare Pages run this on every push (build command in README)."""
 from build import render
 from cards import main as draw_cards
+from pack import build as build_pack
 from common import ROOT, cfg, inr
 
 
@@ -44,6 +45,7 @@ def main():
     out.parent.mkdir(exist_ok=True)
     out.write_text(render(agency_site()), encoding="utf-8")
     draw_cards()
+    print(build_pack(), "posts in the posting pack")
     print(out)
 
 

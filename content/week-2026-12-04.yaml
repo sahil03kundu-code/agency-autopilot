@@ -1,0 +1,70 @@
+# Edit anything below; delete a post to skip it.
+week_of: '2026-12-04'
+posts:
+- date: '2026-12-04'
+  time: '10:00'
+  slot: morning
+  theme: behind_scenes
+  card: How we keep prices low without cutting corners
+  caption: 'Templates we''ve tuned for clinics, AI agents for the busywork, and a human check at the end.
+    You get a professional site from ₹15,000.
+
+
+    #pune #clinics #smallbusiness #website #webdesign #madeinindia'
+  image: cards/2026-12-04-am.png
+- date: '2026-12-04'
+  time: '19:30'
+  slot: evening
+  theme: faq
+  card: How much does a website cost?
+  caption: 'A simple 5-page site with us starts at ₹15,000. Online stores and booking systems cost more.
+    You always get a fixed quote before we start, never a surprise bill. WhatsApp us for yours: https://wa.me/919907155437
+
+
+    #pune #clinics #smallbusiness #website #webdesign #madeinindia'
+  image: cards/2026-12-04-pm.png
+- date: '2026-12-05'
+  time: '10:00'
+  slot: morning
+  theme: tip
+  card: Is your site slow? Test it in 1 minute.
+  caption: 'Go to pagespeed.web.dev, paste your website link and check the mobile score. Under 50? Your
+    visitors are waiting too long. Send us the score and we''ll tell you what to fix, free.
+
+
+    #pune #clinics #smallbusiness #website #webdesign #madeinindia'
+  image: cards/2026-12-05-am.png
+- date: '2026-12-05'
+  time: '19:30'
+  slot: evening
+  theme: myth
+  card: 'Myth: websites cost lakhs'
+  caption: 'A professional site for a small business doesn''t need a huge budget. Ours start at ₹15,000
+    with a fixed price. Ask us for a quote: https://wa.me/919907155437
+
+
+    #pune #clinics #smallbusiness #website #webdesign #madeinindia'
+  image: cards/2026-12-05-pm.png
+- date: '2026-12-06'
+  time: '10:00'
+  slot: morning
+  theme: founder
+  card: 'The question I get most: how much?'
+  caption: 'A simple 5-page site with us starts at ₹15,000. A store or booking system costs more. You''ll
+    get a fixed quote after a 20 minute call, never a surprise bill.
+
+
+    #pune #clinics #smallbusiness #website #webdesign #madeinindia'
+  image: cards/2026-12-06-am.png
+- date: '2026-12-06'
+  time: '19:30'
+  slot: evening
+  theme: before_after
+  card: Same business. New first impression.
+  caption: 'Before: a Facebook page and a phone number. After: a clean site with timings, services, map,
+    reviews and a booking button. That''s the whole job. Send us your current link and we''ll show you
+    a free mockup.
+
+
+    #pune #clinics #smallbusiness #website #webdesign #madeinindia'
+  image: cards/2026-12-06-pm.png
