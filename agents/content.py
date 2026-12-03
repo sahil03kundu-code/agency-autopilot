@@ -10,15 +10,14 @@ import yaml
 
 from common import CONTENT, cfg, fill, load_yaml, today
 
-HASHTAGS = "#{city} #{niche} #smallbusiness #website #webdesign #madeinindia"
+HASHTAGS = "#{niche} #smallbusiness #webdesign #websitedesign #entrepreneur"
 
 
 def plan(start, days=7):
     c = cfg()
     bank = load_yaml("templates/posts.yaml")
     week_no = start.isocalendar()[1]
-    tags = HASHTAGS.format(city=c["company"]["city"].replace(" ", "").lower(),
-                           niche=c["company"]["niche"].replace(" ", "").lower())
+    tags = HASHTAGS.format(niche=c["company"]["niche"].replace(" ", "").lower())
     used = {}
     posts = []
     for d in range(days):

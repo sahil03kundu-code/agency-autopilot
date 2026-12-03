@@ -22,7 +22,7 @@ var CONFIG = {
 function v(e, q) { return ((e.namedValues[q] || [''])[0] || '').toString().trim(); }
 
 // Answer options must match the form exactly (see README).
-var BUDGET_POINTS = { 'Under ₹15k': 0, '₹15k–40k': 30, '₹40k–1.2L': 40, '₹1.2L+': 40, 'Not sure': 10 };
+var BUDGET_POINTS = { 'Under $200': 0, '$200–500': 30, '$500–1,500': 40, '$1,500+': 40, 'Not sure': 10 };
 var WHEN_POINTS = { 'This month': 30, 'In 1–3 months': 15, 'Just exploring': 0 };
 
 function score(e) {

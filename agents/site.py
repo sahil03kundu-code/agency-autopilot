@@ -3,7 +3,7 @@ Netlify / Cloudflare Pages run this on every push (build command in README)."""
 from build import render
 from cards import main as draw_cards
 from pack import build as build_pack
-from common import ROOT, cfg, inr
+from common import ROOT, cfg, money as inr
 
 
 def agency_site():
@@ -17,8 +17,8 @@ def agency_site():
           if co.get("open_about_ai") else "")
     return {
         "name": co["name"], "tagline": co["tagline"], "brand": co["brand_color"], "ink": co["ink_color"],
-        "headline": f'Websites for {co["niche"]} in {co["city"]}, live in a week',
-        "subheadline": f'Fast, mobile-friendly sites that bring you calls and WhatsApp enquiries. From {inr(c["tiers"][0]["price_from"])}.',
+        "headline": f'Websites for {co["niche"]} anywhere in the world, live in a week',
+        "subheadline": f'Fast, mobile-friendly sites that bring you calls, bookings and enquiries. Fixed price, from {inr(c["tiers"][0]["price_from"])}.',
         "description": co["tagline"],
         "whatsapp": co["whatsapp"], "whatsapp_text": f'Hi {co["name"]}, I want a website for my {co["niche_singular"]}.',
         "email": co["email"], "city": co["city"], "instagram": co.get("instagram", ""),
@@ -32,7 +32,7 @@ def agency_site():
                   ["We build", f'Your site is ready to review in about {c["tiers"][0]["days"]}.'],
                   ["You approve, we launch", "Two rounds of changes included. Then it's live."]],
         "portfolio": c.get("portfolio") or [],
-        "about": f'{co["name"]} is run by {co["owner"]} in {co["city"]}. We build websites and apps for small businesses at a fair, fixed price.{ai}',
+        "about": f'{co["name"]} is run by {co["owner"]} from {co.get("based_in", "India")} and works with clients worldwide, fully online. We build websites and apps for small businesses at a fair, fixed price.{ai}',
         "faq": [["How do I pay?", c["payment_terms"]],
                 ["Do I own the website?", "Yes. Once the final payment is made, the site, domain and content are yours."],
                 ["What do you need from me?", "Your logo, about 10 photos, your services and prices, and your timings."],

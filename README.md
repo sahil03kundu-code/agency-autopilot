@@ -2,7 +2,7 @@
 
 A free multi-agent system that runs the everyday work of a small web and app agency.
 
-- **Cost:** ₹0 a month. Everything runs on free tiers (GitHub Actions, Google Apps Script, Netlify, Cal.com).
+- **Cost:** ₹0 / $0 a month. Everything runs on free tiers (GitHub Actions, Google Apps Script, Netlify, Cal.com).
 - **AI tokens:** none for daily work. Posts, replies, proposals and sites come from templates you control.
   Claude is used only when you choose to (the prompts in `prompts/`), on the plan you already have.
 - **One file to edit:** `config/business.yaml`. Search for `CHANGE-ME`.
@@ -120,8 +120,8 @@ Your app can stay in development mode: it only posts to your own account, which 
 
 ## When the first order arrives
 
-Spend in this order, only when it pays for itself: a domain (about ₹800 a year), a Razorpay account
-(free to open, about 2% per payment) for payment links, then Google Workspace for a business email.
+Spend in this order, only when it pays for itself: a domain (about $10 a year), payment links: Razorpay for India and
+PayPal, Stripe or Wise for clients abroad (free to open, a small fee per payment), then Google Workspace for a business email.
 Until then, take the advance by UPI.
 
 ## Try it locally

@@ -1,6 +1,6 @@
 # Proposal for {client}
 
-**From:** {company.name}, {company.city} · {company.email}
+**From:** {company.name} · {company.email}
 **Date:** {date} · Valid for 14 days
 
 ## What you get: {tier_name}
@@ -18,7 +18,7 @@ About {tier_days} from the day the advance arrives. You get a preview link to ch
 | 50% advance to start | {half} |
 | 50% before handover | {half} |
 
-{payment_terms} GST extra if applicable.
+{payment_terms} Taxes extra where applicable.
 
 Optional: {care_name} at {care.price}/month (hosting, backups, small edits).
 

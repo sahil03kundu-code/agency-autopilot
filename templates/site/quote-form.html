@@ -8,11 +8,12 @@
 <p hidden><label>Leave empty <input name="bot-field"></label></p>
 <label>Your name<input name="name" required autocomplete="name"></label>
 <label>Business name<input name="business" required></label>
-<label>Type of business<input name="type" placeholder="e.g. clinic, cafe, tuition"></label>
+<label>Type of business<input name="type" placeholder="e.g. clinic, cafe, salon"></label>
+<label>Country<input name="country" autocomplete="country-name"></label>
 <label>What do you need?<select name="need" required><option value="">Choose</option><option>Website</option><option>Online store</option><option>App</option><option>Not sure</option></select></label>
-<label>Budget<select name="budget" required><option value="">Choose</option><option>Under ₹15k</option><option>₹15k–40k</option><option>₹40k–1.2L</option><option>₹1.2L+</option><option>Not sure</option></select></label>
+<label>Budget<select name="budget" required><option value="">Choose</option><option>Under $200</option><option>$200–500</option><option>$500–1,500</option><option>$1,500+</option><option>Not sure</option></select></label>
 <label>When do you want it live?<select name="when" required><option value="">Choose</option><option>This month</option><option>In 1–3 months</option><option>Just exploring</option></select></label>
-<label>WhatsApp number<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="98765 43210"></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="with country code, e.g. +1 555 123 4567"></label>
 <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
 <label class="full">Anything else?<textarea name="notes" rows="3"></textarea></label>
 <button class="b" type="submit" id="q-btn">Send and get my quote</button>
@@ -29,7 +30,7 @@
 <script>
 (function(){
 var WA='{{wa}}', NAME='{{company}}';
-var BUDGET={'Under ₹15k':0,'₹15k–40k':30,'₹40k–1.2L':40,'₹1.2L+':40,'Not sure':10};
+var BUDGET={'Under $200':0,'$200–500':30,'$500–1,500':40,'$1,500+':40,'Not sure':10};
 var WHEN={'This month':30,'In 1–3 months':15,'Just exploring':0};
 var f=document.getElementById('qf'), done=document.getElementById('q-done');
 f.addEventListener('submit',function(e){
@@ -42,7 +43,7 @@ f.addEventListener('submit',function(e){
   var btn=document.getElementById('q-btn');btn.disabled=true;btn.textContent='Sending…';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})
   .then(function(r){if(!r.ok)throw new Error(r.status);
-    var msg='Hi '+NAME+', I just sent a quote request for '+g('business')+' ('+g('need')+', budget '+g('budget')+', '+g('when')+').'+(hot?' Can we book a 20 minute call?':'');
+    var msg='Hi '+NAME+', I just sent a quote request for '+g('business')+' ('+g('need')+', budget '+g('budget')+', '+g('when')+(g('country')?', '+g('country'):'')+').'+(hot?' Can we book a 20 minute call?':'');
     var link='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     var t=document.createElement('div');
     var h=document.createElement('h3');h.textContent='Thanks, '+g('name')+'! We got your request.';

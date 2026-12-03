@@ -6,14 +6,17 @@ Add --issue 12 inside GitHub Actions to post the draft as a comment on lead #12.
 import argparse
 import re
 
-from common import ROOT, cfg, fill, inr, today
+from common import ROOT, cfg, fill, money, today
 
 
-def draft(client, tier_id, price, notes=""):
+def draft(client, tier_id, price, notes="", currency=None):
     c = cfg()
     t = next(x for x in c["tiers"] if x["id"] == tier_id)
-    if not (t["price_from"] <= price <= t["price_to"]):
-        print(f"Note: {inr(price)} is outside your {t['name']} range {inr(t['price_from'])}–{inr(t['price_to'])}.")
+    cur = currency or c.get("currency", "USD")
+    lo, hi = (t["inr_from"], t["inr_to"]) if cur == "INR" else (t["price_from"], t["price_to"])
+    inr = lambda n: money(n, cur)  # noqa: E731
+    if not (lo <= price <= hi):
+        print(f"Note: {inr(price)} is outside your {t['name']} range {inr(lo)}–{inr(hi)}.")
     ai = ("We use AI tools to speed up design and coding; a person reviews and tests everything before you see it."
           if c["company"].get("open_about_ai") else "")
     tpl = (ROOT / "templates/proposal.md").read_text(encoding="utf-8")
@@ -29,9 +32,10 @@ if __name__ == "__main__":
     a.add_argument("--tier", required=True, choices=[t["id"] for t in cfg()["tiers"]])
     a.add_argument("--price", required=True, type=int)
     a.add_argument("--notes", default="")
+    a.add_argument("--currency", choices=["USD", "INR"], help="default: currency in the config")
     a.add_argument("--issue", type=int)
     x = a.parse_args()
-    md = draft(x.client, x.tier, x.price, x.notes)
+    md = draft(x.client, x.tier, x.price, x.notes, x.currency)
     if x.issue:
         import gh
         gh.comment(x.issue, "**Draft proposal. Check it, then send it to the client yourself.**\n\n" + md)

@@ -3,8 +3,9 @@
 
 company:
   name: "BuildNest Studio"
-  tagline: "Websites and apps for local businesses, live in 7 days"
-  city: "India"                      # CHANGE-ME to your city when you pick one
+  tagline: "Websites and apps for small businesses worldwide, live in 7 days"
+  city: "Worldwide"                  # where you serve; shown on images and the site
+  based_in: "India"
   niche: "small businesses"          # CHANGE-ME later to one niche, e.g. clinics
   niche_singular: "small business"   # CHANGE-ME with niche
   owner: "Sahil"
@@ -18,33 +19,42 @@ company:
   ink_color: "#0b0b10"
   open_about_ai: true                # say plainly that AI agents help build
 
-# Prices in INR. The proposal agent and landing page both use these.
+# Prices. "currency" is what the site, posts and proposals show (USD for a worldwide audience).
+# inr_from/inr_to are used when you make a proposal with --currency INR for a client in India.
+currency: USD
 tiers:
   - id: launch
     name: "Launch site"
-    price_from: 15000
-    price_to: 35000
+    price_from: 199
+    price_to: 499
+    inr_from: 15000
+    inr_to: 35000
     days: "5-7 days"
     includes: ["Up to 5 pages", "Mobile friendly", "WhatsApp button and Google Maps", "Basic SEO and contact form"]
   - id: business
     name: "Business site or store"
-    price_from: 40000
-    price_to: 120000
+    price_from: 599
+    price_to: 1499
+    inr_from: 40000
+    inr_to: 120000
     days: "2-3 weeks"
-    includes: ["Custom design", "Content you can edit yourself", "Online store with Razorpay or bookings", "Analytics"]
+    includes: ["Custom design", "Content you can edit yourself", "Online store (Stripe, PayPal or Razorpay) or bookings", "Analytics"]
   - id: app
     name: "Web or mobile app"
-    price_from: 150000
-    price_to: 600000
+    price_from: 1999
+    price_to: 7499
+    inr_from: 150000
+    inr_to: 600000
     days: "4-10 weeks"
     includes: ["Login, database and admin panel", "Android and iOS", "Paid in milestones"]
 
 care_plan:
   name: "Care plan"
-  price_month: 2500
+  price_month: 29
+  inr_month: 2500
   includes: ["Hosting and backups", "Up to 1 hour of edits a month", "Uptime checks"]
 
-payment_terms: "50% advance to start, 50% before handover. UPI, cards or bank transfer via a payment link."
+payment_terms: "50% advance to start, 50% before handover. Card, PayPal, Wise, UPI or bank transfer via a secure payment link."
 
 # Automatic API posting. Off: you schedule the weekly pack yourself in Meta Business Suite.
 # Turn a channel on only after adding its keys (see README).

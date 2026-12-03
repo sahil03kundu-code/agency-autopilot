@@ -30,6 +30,12 @@ def inr(n):
     return "₹" + s
 
 
+def money(n, cur=None):
+    """Format a price in the configured currency: 199 -> $199, 15000 -> ₹15,000."""
+    cur = cur or cfg().get("currency", "INR")
+    return inr(n) if cur == "INR" else "$" + f"{int(n):,}"
+
+
 def fill(text, extra=None):
     """Replace {company.name}, {tier.launch.price_from} and {key} placeholders."""
     c = cfg()
@@ -38,9 +44,9 @@ def fill(text, extra=None):
         flat[f"company.{k}"] = v
     for t in c["tiers"]:
         flat[f"tier.{t['id']}.name"] = t["name"]
-        flat[f"tier.{t['id']}.price_from"] = inr(t["price_from"])
+        flat[f"tier.{t['id']}.price_from"] = money(t["price_from"], c.get("currency"))
         flat[f"tier.{t['id']}.days"] = t["days"]
-    flat["care.price"] = inr(c["care_plan"]["price_month"])
+    flat["care.price"] = money(c["care_plan"]["price_month"], c.get("currency"))
     flat["wa_link"] = f"https://wa.me/{c['company']['whatsapp']}"
     flat.update(extra or {})
     return re.sub(r"\{([\w.]+)\}", lambda m: str(flat.get(m.group(1), m.group(0))), text)
