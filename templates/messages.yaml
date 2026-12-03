@@ -1,0 +1,13 @@
+# Client messages for the comms agent. {client} {link} {amount} {company.name} etc. are filled in.
+# You send them yourself (one tap on WhatsApp) so nothing goes out without you.
+first_reply: "Hi {client}, thanks for contacting {company.name}! I'd love to understand your business. Can we do a 20 minute call? Pick any time here: {company.booking_url}"
+after_call: "Thanks for your time today, {client}. I'll send a fixed quote within 24 hours."
+proposal_followup: "Hi {client}, just checking if you had a chance to look at the quote. Happy to adjust anything or answer questions."
+advance_request: "Great to be working together, {client}! To start, please pay the 50% advance of {amount} here: {link}. We begin the same day it arrives."
+advance_received: "Advance received, thank you {client}! Work has started. I'll send the first preview in about {tier.launch.days}."
+preview_ready: "Hi {client}, your first preview is ready: {link} Please check it on your phone and send all changes in one message. Two rounds of changes are included."
+changes_done: "Hi {client}, your changes are done: {link} Let me know if it all looks right."
+final_payment: "Your site is ready to go live, {client}! Please pay the remaining {amount} here: {link}. We'll launch and hand over all logins right after."
+handover: "Your site is live: {link} 🎉 I've emailed you all the logins. Thank you for trusting {company.name}!"
+review_request: "Hi {client}, if you're happy with the site, a short Google review would help us a lot: {link} Thank you!"
+care_plan_offer: "Hi {client}, want us to look after the site? Hosting, backups and small edits for {care.price} a month, so you never have to think about it."

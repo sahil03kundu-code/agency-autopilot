@@ -1,0 +1,24 @@
+# QA agent. Actions tab > QA > Run workflow with the site link. Report shows on the run's summary page.
+name: QA
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "Site link (https://...)", required: true}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python agents/qa.py "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
+        env: {URL: "${{ inputs.url }}"}
+      - name: Lighthouse scores (mobile)
+        if: always()
+        env: {URL: "${{ inputs.url }}"}
+        run: |
+          npx -y lighthouse@12.6.0 "$URL" --quiet --chrome-flags="--headless=new --no-sandbox" \
+            --only-categories=performance,accessibility,seo,best-practices --output=json --output-path=lh.json
+          python -c "import json;c=json.load(open('lh.json'))['categories'];print('## Lighthouse (mobile)\n'+'\n'.join(f'- {v[\"title\"]}: **{round(v[\"score\"]*100)}**' for v in c.values()))" | tee -a "$GITHUB_STEP_SUMMARY"

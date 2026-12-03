@@ -1,0 +1,28 @@
+# Proposal agent. Actions tab > Proposal > Run workflow. The draft appears as a comment on the lead issue.
+name: Proposal
+on:
+  workflow_dispatch:
+    inputs:
+      issue: {description: "Lead issue number", required: true}
+      client: {description: "Client / business name", required: true}
+      tier: {description: "launch, business or app", required: true, default: launch}
+      price: {description: "Price in rupees, numbers only", required: true}
+      notes: {description: "Notes from the call", required: false}
+permissions: {contents: read, issues: write}
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python agents/proposal.py --issue "$ISSUE" --client "$CLIENT" --tier "$TIER" --price "$PRICE" --notes "$NOTES"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
+          CLIENT: ${{ inputs.client }}
+          TIER: ${{ inputs.tier }}
+          PRICE: ${{ inputs.price }}
+          NOTES: ${{ inputs.notes }}

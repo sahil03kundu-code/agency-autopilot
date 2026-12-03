@@ -1,0 +1,77 @@
+# Post bank. The content agent picks one per theme per week, rotating so nothing repeats for 5 weeks.
+# "card" is the big text on the image. Keep it under 9 words.
+# Placeholders: {company.name} {company.city} {company.niche} {company.niche_singular}
+# {tier.launch.price_from} {tier.launch.days} {company.site_url} {wa_link} {care.price}
+# Add your own posts any time; a few real ones beat many generic ones.
+
+before_after:
+  - card: "Slow site? Visitors leave in 3 seconds."
+    caption: "Most {company.niche_singular} websites in {company.city} take 8+ seconds to open on a phone. Most visitors leave after 3. Here's what we change first: compress images, remove sliders, put the call and WhatsApp buttons on top. Want a free speed check of yours? Message us."
+  - card: "No website? Your competitor has one."
+    caption: "When someone searches '{company.niche_singular} near me' in {company.city}, Google shows the ones with a website and a complete profile first. A simple 5-page site fixes that. From {tier.launch.price_from}, live in {tier.launch.days}."
+  - card: "Same business. New first impression."
+    caption: "Before: a Facebook page and a phone number. After: a clean site with timings, services, map, reviews and a booking button. That's the whole job. Send us your current link and we'll show you a free mockup."
+  - card: "The 3 buttons every {company.niche_singular} site needs"
+    caption: "Call. WhatsApp. Directions. If a visitor has to scroll to find them, you're losing enquiries. We put all three on the first screen of every site we build."
+  - card: "From a flyer to a website in 7 days"
+    caption: "Hand us your flyer, photos and price list. A week later you have a site your customers can find on Google. {company.name} builds for {company.niche} in {company.city}."
+
+tip:
+  - card: "Fix your Google listing today. It's free."
+    caption: "Free tip for {company.niche_singular} owners: open your Google Business Profile, add your real opening hours, 10 photos and your website link. It takes 15 minutes and you'll show up more in local search."
+  - card: "Add a WhatsApp button. Get more replies."
+    caption: "In India, people would rather WhatsApp than fill a form. A click-to-chat button on your site opens a chat with your number already typed. We add it to every site."
+  - card: "Is your site slow? Test it in 1 minute."
+    caption: "Go to pagespeed.web.dev, paste your website link and check the mobile score. Under 50? Your visitors are waiting too long. Send us the score and we'll tell you what to fix, free."
+  - card: "Your phone number should be tappable"
+    caption: "Small fix, big difference: on mobile, your number should open the dialler when tapped. If yours doesn't, half your visitors won't bother calling."
+  - card: "Ask every happy customer for one review"
+    caption: "Reviews bring more {company.niche} customers than ads. Send a short WhatsApp with your Google review link after every visit. We can put that link on your site too."
+
+behind_scenes:
+  - card: "Watch a site get built in 60 seconds"
+    caption: "We use AI agents to do the repetitive work, and a person checks every page before it goes live. That's how we deliver in {tier.launch.days} at a fair price. Want one for your {company.niche_singular}? Link in bio."
+  - card: "Our checklist before any site goes live"
+    caption: "Every site we hand over is tested on a phone and a laptop for speed, broken links, forms, spelling and readable text. Boring? Yes. Important? Very."
+  - card: "How we keep prices low without cutting corners"
+    caption: "Templates we've tuned for {company.niche}, AI agents for the busywork, and a human check at the end. You get a professional site from {tier.launch.price_from}."
+  - card: "What happens after you message us"
+    caption: "1) We reply within minutes. 2) A 20 minute call to understand your business. 3) A clear quote. 4) Your site is live in about a week. No jargon."
+  - card: "We say it plainly: AI helps us build"
+    caption: "AI writes the first draft of code and copy. A person designs, checks and fixes everything before you see it. Faster for you, cheaper for you, and still made with care."
+
+case_study:
+  - card: "What a {company.niche_singular} website should include"
+    caption: "Services with prices, doctor or owner profile, timings, location map, reviews, and a booking or WhatsApp button. Missing any of these? We can add them this week."
+  - card: "Why we build sites in 5 pages, not 25"
+    caption: "Home, Services, About, Reviews, Contact. That covers what 95% of local customers look for. Fewer pages means faster, cheaper, and easier for you to keep updated."
+  - card: "One site, three jobs"
+    caption: "A good website gets you found on Google, answers the same questions so your staff don't have to, and turns visitors into calls. That's what we design for."
+  - card: "What we need from you to start"
+    caption: "Your logo (or we'll make a simple one), 10 photos, your services and prices, and your timings. That's it. We handle the rest."
+  - card: "Ready-made vs custom: which do you need?"
+    caption: "Most {company.niche} need a fast, clean ready-made design tuned to them: our Launch site. Custom design and online booking make sense once you're growing. We'll tell you honestly which fits."
+
+offer:
+  - card: "Your website live in 7 days. From {tier.launch.price_from}."
+    caption: "{company.name} builds websites for {company.niche} in {company.city}. 5 pages, mobile friendly, WhatsApp button, Google Maps, basic SEO. 50% to start, 50% when you're happy. WhatsApp us: {wa_link}"
+  - card: "Free mockup of your new homepage"
+    caption: "Send your business name and current link (or Instagram). We'll send a free homepage mockup within 48 hours. Like it? We build it. Don't? Keep the idea. {wa_link}"
+  - card: "Online store with UPI payments"
+    caption: "Sell directly from your own site with UPI, cards and netbanking through Razorpay. No marketplace commission. Ask us for a quote: {wa_link}"
+  - card: "Already have a site? We'll look after it."
+    caption: "Hosting, backups, small edits and uptime checks for {care.price} a month. You focus on your business, we keep the site running."
+  - card: "This week: 3 free site reviews"
+    caption: "We're reviewing 3 {company.niche_singular} websites in {company.city} this week, free. You get a short list of what to fix. Comment 'review' or WhatsApp us: {wa_link}"
+
+founder:
+  - card: "Why I started {company.name}"
+    caption: "Small businesses in {company.city} get quoted lakhs for simple websites, or get something that breaks in a month. I wanted to offer a fast, honest option. — {company.owner}"
+  - card: "Ask me anything about websites"
+    caption: "Domain, hosting, Google listing, cost, how long it takes. Drop your question in the comments and I'll answer every one. — {company.owner}"
+  - card: "The question I get most: how much?"
+    caption: "A simple 5-page site with us starts at {tier.launch.price_from}. A store or booking system costs more. You'll get a fixed quote after a 20 minute call, never a surprise bill."
+  - card: "What I learned building our first sites"
+    caption: "Owners don't want fancy. They want customers to find them, trust them, and contact them easily. Every design choice we make starts there. — {company.owner}"
+  - card: "Weekend plans: building something new"
+    caption: "Working on new templates for {company.niche} this week. Got an idea for what your site should have? Tell me in the comments."

@@ -1,0 +1,5 @@
+__pycache__/
+site/
+clients/*/dist/
+proposals/
+lh.json

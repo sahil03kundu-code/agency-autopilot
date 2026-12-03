@@ -1,0 +1,61 @@
+# ONE file to edit. Every agent, the landing page and the post images read from here.
+# Placeholders are marked CHANGE-ME. Search for it and replace each one.
+
+company:
+  name: "BuildBharat Studio"        # CHANGE-ME company name
+  tagline: "Websites and apps for local businesses, live in 7 days"
+  city: "Pune"                       # CHANGE-ME your city
+  niche: "clinics"                   # CHANGE-ME e.g. clinics, coaching institutes, restaurants
+  niche_singular: "clinic"           # CHANGE-ME
+  owner: "Sahil"
+  email: "hello@example.com"         # CHANGE-ME business email
+  whatsapp: "919999999999"           # CHANGE-ME country code + number, digits only
+  site_url: "https://example.netlify.app"   # CHANGE-ME after you deploy the landing page
+  booking_url: "https://cal.com/your-name/20min"  # CHANGE-ME free Cal.com link
+  lead_form_url: "https://forms.gle/CHANGE-ME"     # CHANGE-ME Google Form link
+  brand_color: "#00a862"
+  ink_color: "#0b0b10"
+  open_about_ai: true                # say plainly that AI agents help build
+
+# Prices in INR. The proposal agent and landing page both use these.
+tiers:
+  - id: launch
+    name: "Launch site"
+    price_from: 15000
+    price_to: 35000
+    days: "5-7 days"
+    includes: ["Up to 5 pages", "Mobile friendly", "WhatsApp button and Google Maps", "Basic SEO and contact form"]
+  - id: business
+    name: "Business site or store"
+    price_from: 40000
+    price_to: 120000
+    days: "2-3 weeks"
+    includes: ["Custom design", "Content you can edit yourself", "Online store with Razorpay or bookings", "Analytics"]
+  - id: app
+    name: "Web or mobile app"
+    price_from: 150000
+    price_to: 600000
+    days: "4-10 weeks"
+    includes: ["Login, database and admin panel", "Android and iOS", "Paid in milestones"]
+
+care_plan:
+  name: "Care plan"
+  price_month: 2500
+  includes: ["Hosting and backups", "Up to 1 hour of edits a month", "Uptime checks"]
+
+payment_terms: "50% advance to start, 50% before handover. UPI, cards or bank transfer via a payment link."
+
+# Which channels the posting agent publishes to. Leave false until you add the keys (see README).
+channels:
+  facebook: false
+  instagram: false
+  linkedin: false
+
+# Weekly theme rotation (Mon..Sat). Sunday is off.
+themes: [before_after, tip, behind_scenes, case_study, offer, founder]
+
+# Show these on the landing page only once they are real.
+portfolio: []
+#  - title: "Smile Dental, Pune"
+#    url: "https://..."
+#    note: "Bookings up after launch"

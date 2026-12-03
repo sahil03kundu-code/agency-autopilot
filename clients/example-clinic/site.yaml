@@ -1,0 +1,22 @@
+# Example client. Copy this folder for each new client, fill it in, run: python agents/build.py clients/<folder>
+# SAMPLE DATA: not a real business.
+name: "Sample Dental Care"
+tagline: "Family dentist in Kothrud"
+headline: "Gentle dental care for the whole family"
+subheadline: "Checkups, cleaning, fillings and braces in Kothrud, Pune. Same-day appointments on WhatsApp."
+brand: "#7dd3c0"
+ink: "#0b2a33"
+phone: "+91 98765 43210"
+whatsapp: "919876543210"
+email: "care@example.com"
+address: "Shop 4, Sample Plaza, Kothrud, Pune 411038"
+services:
+  - {name: "Checkup and cleaning", price: "₹800", desc: "Full exam, scaling and polishing in 40 minutes."}
+  - {name: "Fillings", price: "from ₹1,200", desc: "Tooth-coloured fillings, done in one visit."}
+  - {name: "Braces and aligners", price: "from ₹35,000", desc: "Free consultation and an EMI plan."}
+about: "Sample text: Dr. A. Sample has treated families in Kothrud for over ten years. Clean clinic, clear prices, no rush."
+hours:
+  - ["Mon to Sat", "10:00 to 14:00, 17:00 to 21:00"]
+  - ["Sunday", "By appointment"]
+cta_title: "Book a visit"
+cta_text: "Message us on WhatsApp and we'll confirm a time within the hour."
