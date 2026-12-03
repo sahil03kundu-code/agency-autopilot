@@ -4,9 +4,9 @@
 company:
   name: "BuildNest Studio"
   tagline: "Websites and apps for local businesses, live in 7 days"
-  city: "Pune"                       # CHANGE-ME your city
-  niche: "clinics"                   # CHANGE-ME e.g. clinics, coaching institutes, restaurants
-  niche_singular: "clinic"           # CHANGE-ME
+  city: "India"                      # CHANGE-ME to your city when you pick one
+  niche: "small businesses"          # CHANGE-ME later to one niche, e.g. clinics
+  niche_singular: "small business"   # CHANGE-ME with niche
   owner: "Sahil"
   email: "buildnest.stu@gmail.com"
   instagram: "build.nest.studio"     # handle without @

@@ -8,7 +8,7 @@ before_after:
   - card: "Slow site? Visitors leave in 3 seconds."
     caption: "Most {company.niche_singular} websites in {company.city} take 8+ seconds to open on a phone. Most visitors leave after 3. Here's what we change first: compress images, remove sliders, put the call and WhatsApp buttons on top. Want a free speed check of yours? Message us."
   - card: "No website? Your competitor has one."
-    caption: "When someone searches '{company.niche_singular} near me' in {company.city}, Google shows the ones with a website and a complete profile first. A simple 5-page site fixes that. From {tier.launch.price_from}, live in {tier.launch.days}."
+    caption: "When customers search for a business like yours, Google shows the ones with a website and a complete profile first. A simple 5-page site fixes that. From {tier.launch.price_from}, live in {tier.launch.days}."
   - card: "Same business. New first impression."
     caption: "Before: a Facebook page and a phone number. After: a clean site with timings, services, map, reviews and a booking button. That's the whole job. Send us your current link and we'll show you a free mockup."
   - card: "The 3 buttons every {company.niche_singular} site needs"

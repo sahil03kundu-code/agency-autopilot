@@ -24,7 +24,7 @@ def draw_card(text, out, c):
     img = Image.new("RGB", (1080, 1080), co["brand_color"])
     d = ImageDraw.Draw(img)
     big = font(88)
-    lines = textwrap.wrap(text, 18)
+    lines = textwrap.wrap(text, 16)
     y = 540 - len(lines) * 55
     for ln in lines:
         d.text((90, y), ln, font=big, fill=co["ink_color"])
