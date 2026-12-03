@@ -10,14 +10,31 @@ import yaml
 
 from common import CONTENT, cfg, fill, load_yaml, today
 
-HASHTAGS = "#{niche} #smallbusiness #webdesign #websitedesign #entrepreneur"
+# Instagram allows at most 5 hashtags; a few specific ones beat many generic ones.
+HASHTAGS = "#smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur"
+FOOTER = "\n\n💾 Save this for later. 📤 Send it to a business owner who needs it.\nDM \u201c{word}\u201d here or WhatsApp us: {wa}"
+
+
+def deep_fill(v):
+    if isinstance(v, str):
+        return fill(v)
+    if isinstance(v, list):
+        return [deep_fill(x) for x in v]
+    if isinstance(v, dict):
+        return {k: deep_fill(x) for k, x in v.items()}
+    return v
 
 
 def plan(start, days=7):
     c = cfg()
     bank = load_yaml("templates/posts.yaml")
     week_no = start.isocalendar()[1]
-    tags = HASHTAGS.format(niche=c["company"]["niche"].replace(" ", "").lower())
+    tags = HASHTAGS
+    wa = fill("{wa_link}")
+    per_week = {}
+    for slot in ("morning", "evening"):
+        for th in c["schedule"][slot]["themes"]:
+            per_week[th] = per_week.get(th, 0) + 1
     used = {}
     posts = []
     for d in range(days):
@@ -28,11 +45,15 @@ def plan(start, days=7):
             k = used.get(theme, 0)
             used[theme] = k + 1
             options = bank[theme]
-            p = options[(week_no * 3 + k) % len(options)]  # rotates so weeks differ
+            # walks through the whole list week after week, so nothing repeats until all are used
+            p = deep_fill(options[(week_no * per_week[theme] + k) % len(options)])
+            word = p.get("word", "WEBSITE")
             posts.append({
                 "date": day.isoformat(), "time": s["time"], "slot": slot, "theme": theme,
-                "card": fill(p["card"]),
-                "caption": fill(p["caption"]) + "\n\n" + tags,
+                "card": f"{p['hook']} {p['punch']}",
+                "kicker": p["kicker"], "hook": p["hook"], "punch": p["punch"], "sub": p["sub"],
+                "layout": p["layout"], "visual": p["visual"], "word": word,
+                "caption": p["caption"] + FOOTER.format(word=word, wa=wa) + "\n\n" + tags,
                 "image": f"cards/{day.isoformat()}-{'am' if slot == 'morning' else 'pm'}.png",
             })
     return {"week_of": start.isoformat(), "posts": posts}

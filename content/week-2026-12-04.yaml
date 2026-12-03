@@ -5,66 +5,211 @@ posts:
   time: '10:00'
   slot: morning
   theme: behind_scenes
-  card: How we keep prices low without cutting corners
-  caption: 'Templates we''ve tuned for small businesses, AI agents for the busywork, and a human check
-    at the end. You get a professional site from $199.
+  card: AI does the busywork. A person checks every page.
+  kicker: How we work
+  hook: AI does the busywork.
+  punch: A person checks every page.
+  sub: That's how we stay fast and fairly priced without cutting corners.
+  layout: list
+  visual:
+    items:
+    - AI drafts layout and code
+    - A person designs and edits
+    - Tested on phone and laptop
+    - You approve before launch
+  word: START
+  caption: 'We say it openly: AI helps us build. It writes first drafts of code and copy.
 
 
-    #smallbusinesses #smallbusiness #webdesign #websitedesign #entrepreneur'
+    A person designs, checks and fixes everything before you see it. Faster for you, cheaper for you,
+    still made with care.
+
+
+    Would you trust a business that uses AI if a human checks the work?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “START” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
   image: cards/2026-12-04-am.png
 - date: '2026-12-04'
   time: '19:30'
   slot: evening
   theme: faq
-  card: How much does a website cost?
-  caption: 'A simple 5-page site with us starts at $199. Online stores and booking systems cost more.
-    You always get a fixed quote before we start, never a surprise bill. WhatsApp us for yours: https://wa.me/919907155437
+  card: '''What''s a domain?'' Your address online.'
+  kicker: FAQ
+  hook: '''What''s a domain?'''
+  punch: Your address online.
+  sub: Like yourname.com. About $10–15 a year, and it's yours, not ours.
+  layout: list
+  visual:
+    items:
+    - Your web address
+    - About $10–15 a year
+    - Registered in your name
+    - We help you set it up
+  word: DOMAIN
+  caption: 'A domain is your web address, like yourname.com. It costs around $10 to $15 a year.
 
 
-    #smallbusinesses #smallbusiness #webdesign #websitedesign #entrepreneur'
+    We help you pick and set it up, and it''s registered in your name. You own it, not us.
+
+
+    Got a domain already? Drop it below 👇
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “DOMAIN” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
   image: cards/2026-12-04-pm.png
 - date: '2026-12-05'
   time: '10:00'
   slot: morning
-  theme: tip
-  card: Is your site slow? Test it in 1 minute.
-  caption: 'Go to pagespeed.web.dev, paste your website link and check the mobile score. Under 50? Your
-    visitors are waiting too long. Send us the score and we''ll tell you what to fix, free.
+  theme: case_study
+  card: Your chairs are empty at 3 PM. Your site can fill them.
+  kicker: Sample design · Salon
+  hook: Your chairs are empty at 3 PM.
+  punch: Your site can fill them.
+  sub: Show services, prices and open slots. Clients book in one tap.
+  layout: phone
+  visual:
+    biz: Velvet Hair Studio
+    tag: Cuts, colour and care
+    color: '#b0367a'
+    button: Book on WhatsApp
+    notif: New booking · Today 3:00 PM
+    notif_sub: '"Haircut + blow dry for 2"'
+    time: 12:14 PM
+    items:
+    - - Haircut
+      - $25
+    - - Colour
+      - $60
+    stats:
+    - - More bookings
+      - Fill the quiet hours
+    - - From $199
+      - Live in about a week
+  word: SALON
+  caption: 'Quiet afternoons are lost money for a salon.
 
 
-    #smallbusinesses #smallbusiness #webdesign #websitedesign #entrepreneur'
+    This sample salon site lists services with prices and has a book-on-WhatsApp button, so clients can
+    grab an open slot in seconds.
+
+
+    Salon owners: what''s your quietest day of the week?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “SALON” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
   image: cards/2026-12-05-am.png
 - date: '2026-12-05'
   time: '19:30'
   slot: evening
   theme: myth
-  card: 'Myth: websites cost a fortune'
-  caption: 'A professional site for a small business doesn''t need a huge budget. Ours start at $199 with
-    a fixed price. Ask us for a quote: https://wa.me/919907155437
+  card: '"Websites take months." Ours take about a week.'
+  kicker: Myth vs truth
+  hook: '"Websites take months."'
+  punch: Ours take about a week.
+  sub: With the right process, a small business site is fast to build.
+  layout: myth
+  visual:
+    myth: A website takes 3 to 6 months
+    truth: A clean 5-page site goes live in about 5-7 days
+  word: START
+  caption: 'Myth: websites take months.
 
 
-    #smallbusinesses #smallbusiness #webdesign #websitedesign #entrepreneur'
+    Truth: with the right process, a clean 5-page site goes live in about a week. That''s what we do at
+    BuildNest Studio.
+
+
+    When would you want yours live?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “START” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
   image: cards/2026-12-05-pm.png
 - date: '2026-12-06'
   time: '10:00'
   slot: morning
   theme: founder
-  card: 'The question I get most: how much?'
-  caption: 'A simple 5-page site with us starts at $199. A store or booking system costs more. You''ll
-    get a fixed quote after a 20 minute call, never a surprise bill.
+  card: Confused about websites? Ask us anything.
+  kicker: Ask us anything
+  hook: Confused about websites?
+  punch: Ask us anything.
+  sub: Domains, hosting, cost, Google. We answer every comment.
+  layout: list
+  visual:
+    items:
+    - What's a domain?
+    - How much does hosting cost?
+    - Can I edit it myself?
+    - How do I show up on Google?
+  word: ASK
+  caption: 'Domain, hosting, Google, cost, how long it takes. No question is too basic.
 
 
-    #smallbusinesses #smallbusiness #webdesign #websitedesign #entrepreneur'
+    Drop it in the comments and we''ll answer every single one.
+
+
+    What do you want to know? 👇
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “ASK” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
   image: cards/2026-12-06-am.png
 - date: '2026-12-06'
   time: '19:30'
   slot: evening
-  theme: before_after
-  card: Same business. New first impression.
-  caption: 'Before: a Facebook page and a phone number. After: a clean site with timings, services, map,
-    reviews and a booking button. That''s the whole job. Send us your current link and we''ll show you
-    a free mockup.
+  theme: offer
+  card: Marketplaces take 15–30%. Your own store takes 0%.
+  kicker: Online stores
+  hook: Marketplaces take 15–30%.
+  punch: Your own store takes 0%.
+  sub: Sell from your own site with Stripe or PayPal. Keep your margin.
+  layout: stat
+  visual:
+    big: 0%
+    label: commission on your own online store
+    bars:
+    - Cards and PayPal
+    - Your customers, your data
+    - From $599
+  word: STORE
+  caption: 'Selling only on marketplaces means paying commission on every order, forever.
 
 
-    #smallbusinesses #smallbusiness #webdesign #websitedesign #entrepreneur'
+    Your own store with Stripe or PayPal keeps that money with you, and the customer relationship too.
+    From $599.
+
+
+    Where do you sell online right now?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “STORE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
   image: cards/2026-12-06-pm.png

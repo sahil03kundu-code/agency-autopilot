@@ -65,8 +65,8 @@ channels:
 
 # Two posts a day, every day. Times are suggestions (IST) for scheduling in Meta Business Suite.
 schedule:
-  morning: {time: "10:00", themes: [tip, before_after, case_study, faq, behind_scenes, tip, founder]}
-  evening: {time: "19:30", themes: [offer, myth, founder, offer, faq, myth, before_after]}
+  morning: {time: "10:00", themes: [tip, before_after, case_study, faq, behind_scenes, case_study, founder]}
+  evening: {time: "19:30", themes: [offer, myth, founder, before_after, faq, myth, offer]}
 #           Mon ... Sun in each list
 
 # Show these on the landing page only once they are real.

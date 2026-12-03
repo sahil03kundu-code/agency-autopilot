@@ -1,109 +1,459 @@
-# Post bank. The content agent picks one per theme per week, rotating so nothing repeats for 5 weeks.
-# "card" is the big text on the image. Keep it under 9 words.
-# Placeholders: {company.name} {company.city} {company.niche} {company.niche_singular}
-# {tier.launch.price_from} {tier.launch.days} {company.site_url} {wa_link} {care.price}
-# Add your own posts any time; a few real ones beat many generic ones.
+# Post bank. The content agent picks posts per theme each week and rotates so nothing repeats for weeks.
+#
+# Every post is built for reach:
+#   hook   = grey line that names a pain the reader feels (stops the scroll)
+#   punch  = big green line, the twist or promise (under ~30 characters)
+#   sub    = one short sentence of proof or detail
+#   layout = the picture: phone | compare | list | myth | stat | poll
+#   word   = the DM keyword in the call to action ("DM WEBSITE to start")
+#   caption = hook first, then value, then a question that invites comments.
+#             The agent adds "save/share" and the DM + WhatsApp line at the end.
+# Placeholders: {company.name} {tier.launch.price_from} {tier.launch.days} {care.price} {wa_link}
+# Mockups are labelled "Sample design" on the image. Never present them as real clients.
 
 before_after:
-  - card: "Slow site? Visitors leave in 3 seconds."
-    caption: "Most {company.niche_singular} websites take 8+ seconds to open on a phone. Most visitors leave after 3. Here's what we change first: compress images, remove sliders, put the call and WhatsApp buttons on top. Want a free speed check of yours? Message us."
-  - card: "No website? Your competitor has one."
-    caption: "When customers search for a business like yours, Google shows the ones with a website and a complete profile first. A simple 5-page site fixes that. From {tier.launch.price_from}, live in {tier.launch.days}."
-  - card: "Same business. New first impression."
-    caption: "Before: a Facebook page and a phone number. After: a clean site with timings, services, map, reviews and a booking button. That's the whole job. Send us your current link and we'll show you a free mockup."
-  - card: "The 3 buttons every {company.niche_singular} site needs"
-    caption: "Call. WhatsApp. Directions. If a visitor has to scroll to find them, you're losing enquiries. We put all three on the first screen of every site we build."
-  - card: "From a flyer to a website in 7 days"
-    caption: "Hand us your flyer, photos and price list. A week later you have a site your customers can find on Google. {company.name} builds for {company.niche} worldwide."
+  - kicker: Before / After
+    hook: Same business. Same prices.
+    punch: Twice the enquiries.
+    sub: The only thing that changed was the first screen of the website.
+    layout: compare
+    visual:
+      before: ["Logo and a slider", "Phone number in the footer", "Contact form only", "9 seconds to load"]
+      after: ["What you do, in one line", "Call and WhatsApp on top", "Reviews right under", "Loads in 2 seconds"]
+    word: CHECK
+    caption: "Same business, same prices, more enquiries. The difference was the first screen.\n\nVisitors decide in seconds. If they can't see what you do and how to reach you without scrolling, most of them leave.\n\nWhich one looks like your site right now, left or right?"
+  - kicker: Before / After
+    hook: Your Instagram has 2,000 followers.
+    punch: Google can't see any of them.
+    sub: A website is what shows up when strangers search for what you sell.
+    layout: compare
+    visual:
+      before: ["Only an Instagram page", "Hidden from Google search", "Prices buried in DMs", "Same questions every day"]
+      after: ["Your own website", "Found on Google and Maps", "Prices and timings clear", "Questions answered 24/7"]
+    word: WEBSITE
+    caption: "Instagram is great for people who already follow you. Google is where new customers look.\n\nA simple 5-page site puts you in front of people searching for exactly what you offer, from {tier.launch.price_from}.\n\nHow do most of your new customers find you today?"
+  - kicker: Before / After
+    hook: Customers asked 'are you open?'
+    punch: 40 times a week.
+    sub: Put your hours, prices and location on one page and the questions stop.
+    layout: compare
+    visual:
+      before: ["Same questions in every DM", "Hours only on a paper sign", "Price list in your head", "Missed calls after closing"]
+      after: ["Hours and prices online", "Map and directions in one tap", "Booking button that works at 2 AM", "More time for real work"]
+    word: WEBSITE
+    caption: "If you answer the same 5 questions every day, your website should be answering them for you.\n\nHours, prices, location, services and how to book. That's most of what customers want to know.\n\nWhat's the question you get asked the most? Tell us below 👇"
+  - kicker: Before / After
+    hook: Your site works on a laptop.
+    punch: 80% visit on a phone.
+    sub: Tiny text, pinch-to-zoom and hidden buttons send mobile visitors away.
+    layout: compare
+    visual:
+      before: ["Tiny text you have to zoom", "Menu that won't open", "Phone number not tappable", "Images that load forever"]
+      after: ["Big readable text", "One-thumb navigation", "Tap to call or WhatsApp", "Light images that load fast"]
+    word: CHECK
+    caption: "Open your own website on your phone right now. Be honest: would you stay?\n\nMost small business traffic is mobile. We design for the phone first, then the laptop.\n\nWant us to look at yours for free? Drop your link or DM us."
+  - kicker: Before / After
+    hook: A flyer gets thrown away.
+    punch: A website works for years.
+    sub: Turn the flyer you already have into a site customers can find.
+    layout: compare
+    visual:
+      before: ["Printed once, then gone", "Can't be found on Google", "No way to book or order", "Out of date in a month"]
+      after: ["Online 24/7", "Found when people search", "Book or order in one tap", "Update it any time"]
+    word: FLYER
+    caption: "Send us your flyer, 10 photos and your price list. About a week later, you have a website.\n\nThat's the whole process. No tech skills needed on your side.\n\nDo you still hand out paper flyers? Tell us what works for you."
+  - kicker: Before / After
+    hook: A contact form nobody fills.
+    punch: A WhatsApp button everybody taps.
+    sub: People would rather send a quick message than fill in 8 boxes.
+    layout: compare
+    visual:
+      before: ["8-field contact form", "Replies go to spam", "Customer waits a day", "Lead goes cold"]
+      after: ["One-tap WhatsApp button", "Message already typed", "You reply in minutes", "Lead becomes a booking"]
+    word: WHATSAPP
+    caption: "Forms feel like homework. A WhatsApp button feels like a chat.\n\nEvery site we build has click-to-chat with your number and a short message already filled in.\n\nForm or WhatsApp: which would you rather use as a customer?"
 
 tip:
-  - card: "Fix your Google listing today. It's free."
-    caption: "Free tip for {company.niche_singular} owners: open your Google Business Profile, add your real opening hours, 10 photos and your website link. It takes 15 minutes and you'll show up more in local search."
-  - card: "Add a WhatsApp button. Get more replies."
-    caption: "Most customers would rather send a WhatsApp message than fill a form. A click-to-chat button on your site opens a chat with your number already typed. We add it to every site."
-  - card: "Is your site slow? Test it in 1 minute."
-    caption: "Go to pagespeed.web.dev, paste your website link and check the mobile score. Under 50? Your visitors are waiting too long. Send us the score and we'll tell you what to fix, free."
-  - card: "Your phone number should be tappable"
-    caption: "Small fix, big difference: on mobile, your number should open the dialler when tapped. If yours doesn't, half your visitors won't bother calling."
-  - card: "Ask every happy customer for one review"
-    caption: "Reviews bring more {company.niche} customers than ads. Send a short WhatsApp with your Google review link after every visit. We can put that link on your site too."
+  - kicker: Free tip
+    hook: Free in 15 minutes.
+    punch: Show up more on Google Maps.
+    sub: Most businesses skip these 4 steps on their Google profile.
+    layout: list
+    visual:
+      items: ["Add your real opening hours", "Upload 10 recent photos", "Pick the right main category", "Add your website link"]
+    word: GOOGLE
+    caption: "Do this today, it's free: open your Google Business Profile and fix these 4 things.\n\nHours, photos, category and website link. Profiles with complete info get far more clicks and calls.\n\nWhich of the 4 is missing on yours?"
+  - kicker: Free tip
+    hook: Is your website slow?
+    punch: Test it in 60 seconds.
+    sub: A free Google tool tells you exactly how fast your site is on a phone.
+    layout: list
+    visual:
+      items: ["Open pagespeed.web.dev", "Paste your website link", "Look at the Mobile score", "Under 50? Send it to us"]
+    word: SPEED
+    caption: "Free speed test, 60 seconds: pagespeed.web.dev → paste your link → check the Mobile score.\n\nUnder 50 means visitors are waiting too long. Send us the score and we'll tell you what to fix, free.\n\nWhat score did you get? Drop it below 👇"
+  - kicker: Free tip
+    hook: 3 buttons. First screen.
+    punch: Or you lose the customer.
+    sub: If a visitor has to scroll to contact you, many won't bother.
+    layout: list
+    visual:
+      items: ["Call now", "Chat on WhatsApp", "Get directions", "All visible without scrolling"]
+    word: CHECK
+    caption: "Call. WhatsApp. Directions. These 3 buttons should be on the first screen of your website.\n\nOpen your site on your phone. Can you see all 3 without scrolling?\n\nYes or no? Be honest 😄"
+  - kicker: Free tip
+    hook: Reviews bring more customers
+    punch: than most ads do.
+    sub: A simple routine that gets you a new review almost every week.
+    layout: list
+    visual:
+      items: ["Copy your Google review link", "Save it as a WhatsApp quick reply", "Send it after every happy visit", "Show the best ones on your site"]
+    word: REVIEWS
+    caption: "The easiest marketing there is: ask happy customers for a review, every time.\n\nSave your Google review link as a WhatsApp quick reply and send it right after the visit, while they're still smiling.\n\nHow many Google reviews does your business have right now?"
+  - kicker: Free tip
+    hook: Your homepage has 3 seconds.
+    punch: Answer these 3 questions.
+    sub: If a stranger can't tell in 3 seconds, they go back to Google.
+    layout: list
+    visual:
+      items: ["What do you do?", "Who is it for and where?", "How do I contact you?", "Then everything else"]
+    word: CHECK
+    caption: "Show your homepage to a friend for 3 seconds, then hide it. Can they say what you do, who it's for and how to contact you?\n\nIf not, the top of your page needs a rewrite. That's free to fix.\n\nWant us to try the 3-second test on your site? Drop the link."
+  - kicker: Free tip
+    hook: Big photos are killing
+    punch: your website speed.
+    sub: Most slow small business sites are slow because of images.
+    layout: list
+    visual:
+      items: ["Resize photos to 1600px wide", "Save as WebP or quality 80 JPG", "Remove the auto-playing slider", "Check the speed again"]
+    word: SPEED
+    caption: "The number 1 reason small business websites are slow: huge photos straight from the phone.\n\nResize, compress, and drop the slider. Your site can go from 8 seconds to 2.\n\nSave this for the next time you update your site 💾"
 
 behind_scenes:
-  - card: "Watch a site get built in 60 seconds"
-    caption: "We use AI agents to do the repetitive work, and a person checks every page before it goes live. That's how we deliver in {tier.launch.days} at a fair price. Want one for your {company.niche_singular}? Link in bio."
-  - card: "Our checklist before any site goes live"
-    caption: "Every site we hand over is tested on a phone and a laptop for speed, broken links, forms, spelling and readable text. Boring? Yes. Important? Very."
-  - card: "How we keep prices low without cutting corners"
-    caption: "Templates we've tuned for {company.niche}, AI agents for the busywork, and a human check at the end. You get a professional site from {tier.launch.price_from}."
-  - card: "What happens after you message us"
-    caption: "1) We reply within minutes. 2) A 20 minute call to understand your business. 3) A clear quote. 4) Your site is live in about a week. No jargon."
-  - card: "We say it plainly: AI helps us build"
-    caption: "AI writes the first draft of code and copy. A person designs, checks and fixes everything before you see it. Faster for you, cheaper for you, and still made with care."
+  - kicker: How we work
+    hook: You message us on Monday.
+    punch: You're live next week.
+    sub: No jargon, no long meetings. Here's exactly what happens.
+    layout: list
+    visual:
+      items: ["We reply within minutes", "20 minute call about your business", "A fixed price quote", "Your site live in about 7 days"]
+    word: START
+    caption: "Here's exactly what happens after you message {company.name}:\n\n1) We reply within minutes\n2) A 20 minute call\n3) A clear, fixed quote\n4) Live in about {tier.launch.days}\n\nWhat's stopped you from getting a website so far?"
+  - kicker: How we work
+    hook: AI does the busywork.
+    punch: A person checks every page.
+    sub: That's how we stay fast and fairly priced without cutting corners.
+    layout: list
+    visual:
+      items: ["AI drafts layout and code", "A person designs and edits", "Tested on phone and laptop", "You approve before launch"]
+    word: START
+    caption: "We say it openly: AI helps us build. It writes first drafts of code and copy.\n\nA person designs, checks and fixes everything before you see it. Faster for you, cheaper for you, still made with care.\n\nWould you trust a business that uses AI if a human checks the work?"
+  - kicker: Our checklist
+    hook: Before any site goes live,
+    punch: we check 20 things.
+    sub: Boring for us. Important for you. Here are 4 of them.
+    layout: list
+    visual:
+      items: ["Loads in under 3 seconds on 4G", "Every button and link works", "Text readable without zoom", "Forms and WhatsApp tested"]
+    word: CHECK
+    caption: "Every site we hand over is tested on a real phone and a laptop: speed, links, forms, spelling, readable text.\n\nNot exciting. But it's the difference between a site that looks nice and a site that brings customers.\n\nWant our free 20-point checklist? Comment CHECK."
+  - kicker: What we need
+    hook: To build your website,
+    punch: we only need 4 things.
+    sub: That's it. Design, writing help and going live are on us.
+    layout: list
+    visual:
+      items: ["Your logo (or we make one)", "About 10 photos", "Services and prices", "Opening hours and location"]
+    word: START
+    caption: "People think getting a website is complicated. From your side, it's 4 things: logo, photos, services and prices, hours and location.\n\nWe handle the rest.\n\nWhich of the 4 would take you the longest to get ready?"
+  - kicker: How we keep prices fair
+    hook: Professional website.
+    punch: From {tier.launch.price_from}.
+    sub: Tuned templates, AI for the busywork and a human final check.
+    layout: stat
+    visual:
+      big: "{tier.launch.price_from}"
+      label: "for a 5-page website, live in {tier.launch.days}"
+      bars: ["Fixed price", "50% to start", "50% when you're happy"]
+    word: PRICE
+    caption: "Small businesses get quoted thousands for a simple website. We don't think it should cost that much.\n\nA clean 5-page site from {tier.launch.price_from}, fixed price, 50% to start and 50% when you're happy.\n\nWhat were you quoted the last time you asked for a website?"
+  - kicker: Why 5 pages
+    hook: You don't need 25 pages.
+    punch: You need these 5.
+    sub: This covers what almost every local customer looks for.
+    layout: list
+    visual:
+      items: [Home, Services and prices, About and reviews, "Contact, map and WhatsApp"]
+    word: WEBSITE
+    caption: "Home, Services, About, Reviews, Contact. That's what most customers actually look for.\n\nFewer pages means faster, cheaper and easier to keep up to date.\n\nIs there a page you think every business site must have? Tell us."
 
 case_study:
-  - card: "What a {company.niche_singular} website should include"
-    caption: "Services with prices, doctor or owner profile, timings, location map, reviews, and a booking or WhatsApp button. Missing any of these? We can add them this week."
-  - card: "Why we build sites in 5 pages, not 25"
-    caption: "Home, Services, About, Reviews, Contact. That covers what 95% of local customers look for. Fewer pages means faster, cheaper, and easier for you to keep updated."
-  - card: "One site, three jobs"
-    caption: "A good website gets you found on Google, answers the same questions so your staff don't have to, and turns visitors into calls. That's what we design for."
-  - card: "What we need from you to start"
-    caption: "Your logo (or we'll make a simple one), 10 photos, your services and prices, and your timings. That's it. We handle the rest."
-  - card: "Ready-made vs custom: which do you need?"
-    caption: "Most {company.niche} need a fast, clean ready-made design tuned to them: our Launch site. Custom design and online booking make sense once you're growing. We'll tell you honestly which fits."
+  - kicker: Sample design · Bakery
+    hook: Your bakery closes at 9 PM.
+    punch: Your website never does.
+    sub: Orders on WhatsApp, menu with prices, and found on Google.
+    layout: phone
+    visual: {biz: Bloom Bakery, tag: "Fresh bakes, delivered across town", color: "#e8661c", button: Order on WhatsApp, notif: "New order · $48.00", notif_sub: "\"2 dozen croissants, please!\"", time: "11:42 PM", items: [[Croissant, "$3.50"], [Cinnamon Roll, "$4.20"]], stats: [["Live in 7 days", "From idea to launched site"], ["From {tier.launch.price_from}", "One clear price. No surprises."]]}
+    word: WEBSITE
+    caption: "Your shop closes. Your website keeps taking orders.\n\nThis sample bakery site has the menu with prices, an order-on-WhatsApp button and a map, all on the first screen.\n\nShould a bakery site show prices, or keep them for DMs? What do you think?"
+  - kicker: Sample design · Clinic
+    hook: Patients search 'dentist near me'
+    punch: at 11 PM.
+    sub: Let them book while they're thinking about it, not tomorrow.
+    layout: phone
+    visual: {biz: Smile Dental Care, tag: "Gentle care for the whole family", color: "#1f7ae0", button: Book an appointment, notif: "New booking · Tue 10:30", notif_sub: "\"Cleaning + check-up\"", time: "11:08 PM", items: [[Check-up, "$40"], [Whitening, "$180"]], stats: [["Book 24/7", "Patients book in 2 taps"], ["Fewer calls", "Hours and prices answered online"]]}
+    word: CLINIC
+    caption: "People look for clinics late at night, when the front desk is closed.\n\nThis sample clinic site shows services with prices, the doctor's profile, reviews and a booking button.\n\nClinic owners: do most patients call, or message you?"
+  - kicker: Sample design · Salon
+    hook: Your chairs are empty at 3 PM.
+    punch: Your site can fill them.
+    sub: Show services, prices and open slots. Clients book in one tap.
+    layout: phone
+    visual: {biz: Velvet Hair Studio, tag: "Cuts, colour and care", color: "#b0367a", button: Book on WhatsApp, notif: "New booking · Today 3:00 PM", notif_sub: "\"Haircut + blow dry for 2\"", time: "12:14 PM", items: [[Haircut, "$25"], [Colour, "$60"]], stats: [["More bookings", "Fill the quiet hours"], ["From {tier.launch.price_from}", "Live in about a week"]]}
+    word: SALON
+    caption: "Quiet afternoons are lost money for a salon.\n\nThis sample salon site lists services with prices and has a book-on-WhatsApp button, so clients can grab an open slot in seconds.\n\nSalon owners: what's your quietest day of the week?"
+  - kicker: Sample design · Gym
+    hook: They found your gym on Google.
+    punch: Then they found nothing.
+    sub: Timetable, prices and a free trial button. That's what converts.
+    layout: phone
+    visual: {biz: Iron Peak Fitness, tag: "Strength classes · 6 AM to 10 PM", color: "#1d1d24", button: Claim a free trial, notif: "Free trial request", notif_sub: "\"Can I come tomorrow at 7 AM?\"", time: "9:21 PM", items: [[Monthly, "$35"], [10 classes, "$60"]], stats: [["Free trial button", "Turns visitors into members"], ["Timetable online", "No more 'what time?' DMs"]]}
+    word: GYM
+    caption: "People compare 3 or 4 gyms online before they visit one. The one with clear prices and a free trial button usually wins.\n\nThis sample gym site puts both on the first screen.\n\nWhat makes you pick one gym over another?"
+  - kicker: Sample design · Café
+    hook: Hungry people don't scroll.
+    punch: They tap 'order'.
+    sub: Menu, photos and a WhatsApp order button, right at the top.
+    layout: phone
+    visual: {biz: Corner Café, tag: "Coffee, brunch and good vibes", color: "#7a4b2a", button: Order on WhatsApp, notif: "New order · $22.50", notif_sub: "\"2 flat whites + avocado toast\"", time: "8:47 AM", items: [[Flat white, "$4.00"], [Avo toast, "$9.50"]], stats: [["Menu online", "With photos and prices"], ["Live in 7 days", "From {tier.launch.price_from}"]]}
+    word: CAFE
+    caption: "When people are hungry they decide fast. A clear menu with photos and one order button beats a 40-page PDF.\n\nThis is a sample café site built that way.\n\nWhat's the one item on your menu everyone should try?"
+  - kicker: Sample design · Tutor
+    hook: Parents compare 5 tutors.
+    punch: They call the one they trust.
+    sub: Results, reviews and a free demo class build that trust fast.
+    layout: phone
+    visual: {biz: Bright Minds Tutoring, tag: "Maths and science, ages 10 to 18", color: "#5b3fd6", button: Book a free demo class, notif: "Demo class request", notif_sub: "\"Grade 9 maths, Saturday?\"", time: "7:55 PM", items: [[1-to-1 class, "$20"], [Group class, "$10"]], stats: [["Free demo button", "Parents try before they pay"], ["Reviews on top", "Trust in seconds"]]}
+    word: TUTOR
+    caption: "Parents don't pick the cheapest tutor. They pick the one they trust.\n\nThis sample tutoring site shows subjects, fees, parent reviews and a free demo class button.\n\nTeachers and tutors: how do new students usually find you?"
 
 offer:
-  - card: "Your website live in 7 days. From {tier.launch.price_from}."
-    caption: "{company.name} builds websites for {company.niche} anywhere in the world. 5 pages, mobile friendly, WhatsApp button, Google Maps, basic SEO. 50% to start, 50% when you're happy. WhatsApp us: {wa_link}"
-  - card: "Free mockup of your new homepage"
-    caption: "Send your business name and current link (or Instagram). We'll send a free homepage mockup within 48 hours. Like it? We build it. Don't? Keep the idea. {wa_link}"
-  - card: "Your own online store, no commission"
-    caption: "Sell directly from your own site with cards, PayPal or local payment methods through Stripe or Razorpay. No marketplace commission. Ask us for a quote: {wa_link}"
-  - card: "Already have a site? We'll look after it."
-    caption: "Hosting, backups, small edits and uptime checks for {care.price} a month. You focus on your business, we keep the site running."
-  - card: "This week: 3 free site reviews"
-    caption: "We're reviewing 3 {company.niche_singular} websites this week, free. You get a short list of what to fix. Comment 'review' or WhatsApp us: {wa_link}"
+  - kicker: Now booking
+    hook: Your website, live in 7 days.
+    punch: From {tier.launch.price_from}.
+    sub: 5 pages, mobile first, WhatsApp button, Google Maps and basic SEO.
+    layout: phone
+    visual: {biz: Your Business, tag: "This could be your website", color: "#00a862", button: Chat on WhatsApp, notif: "New enquiry", notif_sub: "\"Hi! Do you have time this week?\"", time: "10:02 AM", items: [[Service one, "$$"], [Service two, "$$"]], stats: [["Live in 7 days", "From idea to launched site"], ["From {tier.launch.price_from}", "50% now, 50% when happy"]]}
+    word: WEBSITE
+    caption: "A website that brings customers, live in about a week. From {tier.launch.price_from}, fixed price.\n\n5 pages, mobile first, WhatsApp button, Google Maps and basic SEO. 50% to start, 50% when you're happy.\n\nWhat kind of business do you run? Tell us below 👇"
+  - kicker: Free offer
+    hook: Not sure what you need?
+    punch: Get a free homepage mockup.
+    sub: Send your business name and link. We send a design in 48 hours.
+    layout: list
+    visual:
+      items: ["Send your name and current link", "We design your new homepage", "You get it in 48 hours", "Like it? We build it. Don't? Keep the idea"]
+    word: MOCKUP
+    caption: "No commitment: send your business name and your current website or Instagram, and we'll design your new homepage for free.\n\nLike it? We build it. Don't? Keep the idea.\n\nDM MOCKUP to claim yours. Limited slots each week."
+  - kicker: Online stores
+    hook: Marketplaces take 15–30%.
+    punch: Your own store takes 0%.
+    sub: Sell from your own site with Stripe or PayPal. Keep your margin.
+    layout: stat
+    visual:
+      big: "0%"
+      label: "commission on your own online store"
+      bars: ["Cards and PayPal", "Your customers, your data", "From {tier.business.price_from}"]
+    word: STORE
+    caption: "Selling only on marketplaces means paying commission on every order, forever.\n\nYour own store with Stripe or PayPal keeps that money with you, and the customer relationship too. From {tier.business.price_from}.\n\nWhere do you sell online right now?"
+  - kicker: Care plan
+    hook: Already have a website?
+    punch: We'll look after it.
+    sub: Hosting, backups, small edits and uptime checks every month.
+    layout: stat
+    visual:
+      big: "{care.price}"
+      label: "a month, and your site is our problem"
+      bars: ["Backups and uptime checks", "Small edits included", "Cancel any time"]
+    word: CARE
+    caption: "Websites break quietly: an expired plugin, a broken form, an old price. You find out when a customer tells you.\n\nOur care plan covers hosting, backups, small edits and uptime checks for {care.price} a month.\n\nWhen did you last update your website?"
+  - kicker: This week only
+    hook: We're reviewing 3 websites.
+    punch: For free.
+    sub: You get a short list of exactly what to fix. No sales pitch.
+    layout: list
+    visual:
+      items: ["Speed on a real phone", "First screen and buttons", "Google visibility", "3 quick wins to fix today"]
+    word: REVIEW
+    caption: "3 free website reviews this week. You'll get a short, honest list of what to fix, even if you never hire us.\n\nComment REVIEW or DM us your link. First 3 get it.\n\nTag a business owner who should claim one 👇"
+  - kicker: Prices
+    hook: No hidden fees.
+    punch: Here's what it costs.
+    sub: You always get a fixed quote before we start. Never a surprise bill.
+    layout: list
+    visual:
+      items: ["Website: from {tier.launch.price_from}", "Store or bookings: from {tier.business.price_from}", "App: from {tier.app.price_from}", "Care plan: {care.price} a month"]
+    word: PRICE
+    caption: "We put our prices in public because you deserve to know before you call.\n\nWebsite from {tier.launch.price_from}, online store or bookings from {tier.business.price_from}, app from {tier.app.price_from}. Fixed quote before we start.\n\nWhich one does your business need right now?"
 
 founder:
-  - card: "Why I started {company.name}"
-    caption: "Small businesses get quoted thousands for simple websites, or get something that breaks in a month. I wanted to offer a fast, honest option. — {company.owner}"
-  - card: "Ask me anything about websites"
-    caption: "Domain, hosting, Google listing, cost, how long it takes. Drop your question in the comments and I'll answer every one. — {company.owner}"
-  - card: "The question I get most: how much?"
-    caption: "A simple 5-page site with us starts at {tier.launch.price_from}. A store or booking system costs more. You'll get a fixed quote after a 20 minute call, never a surprise bill."
-  - card: "What I learned building our first sites"
-    caption: "Owners don't want fancy. They want customers to find them, trust them, and contact them easily. Every design choice we make starts there. — {company.owner}"
-  - card: "Weekend plans: building something new"
-    caption: "Working on new templates for {company.niche} this week. Got an idea for what your site should have? Tell me in the comments."
+  - kicker: Quick poll
+    hook: Be honest.
+    punch: How do customers find you?
+    sub: Vote in the comments. We read every answer.
+    layout: poll
+    visual: {a: Instagram or Facebook, b: Google search, c: Word of mouth}
+    word: WEBSITE
+    caption: "Quick poll for business owners: where do most of your new customers come from?\n\nA) Instagram or Facebook\nB) Google search\nC) Word of mouth\n\nComment A, B or C 👇"
+  - kicker: This or that
+    hook: As a customer,
+    punch: which do you trust more?
+    sub: There's no wrong answer. We're curious.
+    layout: poll
+    visual: {a: A business with a website, b: A business with only Instagram}
+    word: WEBSITE
+    caption: "This or that: you need a plumber, a dentist or a caterer. One has a proper website, one only has an Instagram page.\n\nWhich one do you call first?\n\nComment A or B 👇"
+  - kicker: Ask us anything
+    hook: Confused about websites?
+    punch: Ask us anything.
+    sub: Domains, hosting, cost, Google. We answer every comment.
+    layout: list
+    visual:
+      items: ["What's a domain?", "How much does hosting cost?", "Can I edit it myself?", "How do I show up on Google?"]
+    word: ASK
+    caption: "Domain, hosting, Google, cost, how long it takes. No question is too basic.\n\nDrop it in the comments and we'll answer every single one.\n\nWhat do you want to know? 👇"
+  - kicker: Why we exist
+    hook: Small businesses get quoted
+    punch: thousands for simple sites.
+    sub: We started {company.name} to offer a fast, honest option.
+    layout: compare
+    visual:
+      before: ["Vague 'it depends' quotes", "Weeks of back and forth", "Site breaks in a month", "No one answers after launch"]
+      after: ["Fixed price before we start", "Live in about 7 days", "Tested before handover", "Care plan if you want it"]
+    word: START
+    caption: "Too many owners get quoted a fortune for a simple site, or get something that breaks in a month.\n\nWe started {company.name} to fix that: clear prices, fast delivery, honest advice.\n\nHave you had a bad experience with a website before? Tell us."
+  - kicker: Quick poll
+    hook: What stops you
+    punch: from getting a website?
+    sub: Comment the letter. We'll make a post answering the top one.
+    layout: poll
+    visual: {a: Too expensive, b: Too complicated, c: Not sure I need one}
+    word: WEBSITE
+    caption: "Honest question: what's stopping you from getting a website (or a better one)?\n\nA) Too expensive\nB) Too complicated\nC) Not sure I need one\n\nComment A, B or C. We'll answer the most popular one next week 👇"
+  - kicker: This or that
+    hook: Booking an appointment.
+    punch: Which do you prefer?
+    sub: Tell us. It shapes how we build sites for our clients.
+    layout: poll
+    visual: {a: Call on the phone, b: Message on WhatsApp, c: Book online}
+    word: BOOKING
+    caption: "When you book a haircut, a doctor or a table, how do you prefer to do it?\n\nA) Call\nB) WhatsApp\nC) Book online\n\nComment A, B or C 👇"
 
 faq:
-  - card: "How much does a website cost?"
-    caption: "A simple 5-page site with us starts at {tier.launch.price_from}. Online stores and booking systems cost more. You always get a fixed quote before we start, never a surprise bill. WhatsApp us for yours: {wa_link}"
-  - card: "How long does a website take?"
-    caption: "Our Launch sites go live in {tier.launch.days}. Bigger sites take 2 to 3 weeks. The slowest part is usually getting photos and text, so we send you a simple checklist on day one."
-  - card: "Do I need a domain? What is it?"
-    caption: "A domain is your web address, like yourname.com. It costs around $10 to $15 a year and we help you pick and set it up. You own it, not us."
-  - card: "Can I edit the website myself?"
-    caption: "Yes. On our Business plan you can change text, photos and prices yourself. Prefer not to? Our care plan covers small edits for {care.price} a month."
-  - card: "Will my site show up on Google?"
-    caption: "We set up the basics every site needs: page titles, descriptions, a fast mobile layout and your Google Business Profile link. That's how local customers find you."
-  - card: "Instagram page or website?"
-    caption: "Both. Instagram gets attention, a website builds trust and shows up on Google. Customers often check your website before they call. Let's make sure they find a good one."
-  - card: "What do you need from me to start?"
-    caption: "Your logo, about 10 photos, your services and prices, and your timings. That's it. We handle design, writing help and going live."
+  - kicker: FAQ
+    hook: "'How much is a website?'"
+    punch: Here's the honest answer.
+    sub: Fixed quote before we start. Never a surprise bill.
+    layout: stat
+    visual:
+      big: "{tier.launch.price_from}"
+      label: "for a 5-page site. Stores and apps cost more."
+      bars: ["Fixed price", "50% to start", "50% when you're happy"]
+    word: PRICE
+    caption: "The question we get most: how much?\n\nA 5-page site starts at {tier.launch.price_from}. Online stores and bookings cost more. You always get a fixed quote before we start.\n\nWhat would you want on your website? Tell us and we'll estimate it."
+  - kicker: FAQ
+    hook: "'How long does it take?'"
+    punch: About 7 days.
+    sub: The slowest part is usually getting photos and text together.
+    layout: list
+    visual:
+      items: ["Day 1: call and checklist", "Days 2–4: design and build", "Days 5–6: your feedback", "Day 7: live"]
+    word: START
+    caption: "Our Launch sites go live in about {tier.launch.days}. Bigger sites take 2 to 3 weeks.\n\nWe send you a simple checklist on day one so nothing slows us down.\n\nWhen would you want your website live?"
+  - kicker: FAQ
+    hook: "'What's a domain?'"
+    punch: Your address online.
+    sub: Like yourname.com. About $10–15 a year, and it's yours, not ours.
+    layout: list
+    visual:
+      items: ["Your web address", "About $10–15 a year", "Registered in your name", "We help you set it up"]
+    word: DOMAIN
+    caption: "A domain is your web address, like yourname.com. It costs around $10 to $15 a year.\n\nWe help you pick and set it up, and it's registered in your name. You own it, not us.\n\nGot a domain already? Drop it below 👇"
+  - kicker: FAQ
+    hook: "'Can I edit it myself?'"
+    punch: Yes. Or we do it for you.
+    sub: Change text, photos and prices yourself, or let our care plan handle it.
+    layout: list
+    visual:
+      items: ["Change text and prices", "Swap photos", "Add new services", "Or send us a WhatsApp and we do it"]
+    word: CARE
+    caption: "Yes, you can edit your own site: text, photos, prices.\n\nPrefer not to? Our care plan covers small edits for {care.price} a month. Just send us a WhatsApp.\n\nWould you rather edit it yourself, or have someone do it?"
+  - kicker: FAQ
+    hook: "'Will I show up on Google?'"
+    punch: Here's what we set up.
+    sub: The basics every small business site needs to be found locally.
+    layout: list
+    visual:
+      items: ["Page titles and descriptions", "Fast mobile layout", "Google Business Profile link", "Map and location details"]
+    word: GOOGLE
+    caption: "Nobody can promise you the top spot on Google. But a site without the basics won't show up at all.\n\nWe set up titles, descriptions, a fast mobile layout and your Google Business Profile link on every site.\n\nSearch your business name on Google right now. What comes up first?"
+  - kicker: FAQ
+    hook: "'Instagram or a website?'"
+    punch: Both. Here's why.
+    sub: Instagram gets attention. A website gets trust and Google traffic.
+    layout: compare
+    visual:
+      before: ["Instagram", "Great for attention", "Reaches your followers", "You don't own the page"]
+      after: ["Website", "Builds trust", "Found by strangers on Google", "Fully yours forever"]
+    word: WEBSITE
+    caption: "Instagram and a website do different jobs. Instagram gets attention. A website builds trust and shows up on Google.\n\nMost customers check your website before they call.\n\nWhich one do you spend more time on right now?"
 
 myth:
-  - card: "Myth: websites cost a fortune"
-    caption: "A professional site for a small business doesn't need a huge budget. Ours start at {tier.launch.price_from} with a fixed price. Ask us for a quote: {wa_link}"
-  - card: "Myth: I don't need a website"
-    caption: "Your customers search on Google before they visit. Without a website, they find your competitor first. A simple site is enough to be found and trusted."
-  - card: "Myth: websites take months"
-    caption: "Not for small businesses. With the right process, a clean 5-page site goes live in about a week. That's what we do at {company.name}."
-  - card: "Myth: a Facebook page is enough"
-    caption: "Social pages are great, but you don't control them and they rarely show up on Google. Your own website is the one place that's fully yours."
-  - card: "Myth: websites are hard to manage"
-    caption: "Modern sites can be updated as easily as posting on Instagram. Or let us handle it with our care plan for {care.price} a month."
-  - card: "Myth: only big brands need websites"
-    caption: "Small shops, clinics, tutors and salons get the most from a simple website, because local customers search for exactly what they offer."
-  - card: "Myth: cheap means low quality"
-    caption: "We keep prices low with tuned templates and AI tools for the busywork, and a person checks every page. Fair price, careful work."
+  - kicker: Myth vs truth
+    hook: '"Websites cost a fortune."'
+    punch: Not anymore.
+    sub: A professional small business site doesn't need a huge budget.
+    layout: myth
+    visual: {myth: You need thousands of dollars for a good website, truth: "A clean 5-page site starts at {tier.launch.price_from}, fixed price"}
+    word: PRICE
+    caption: "Myth: a good website costs thousands.\n\nTruth: a fast, clean 5-page site for a small business starts at {tier.launch.price_from} with us. Fixed price, no surprises.\n\nWhat's the biggest website myth you've heard?"
+  - kicker: Myth vs truth
+    hook: '"I don''t need a website."'
+    punch: Your competitor thinks so too.
+    sub: Until a customer searches and only finds them.
+    layout: myth
+    visual: {myth: My regulars know where to find me, truth: New customers search Google first and pick who they find}
+    word: WEBSITE
+    caption: "Your regulars know you. New customers don't. They search, compare and pick who they find.\n\nA simple website is enough to be found and trusted.\n\nHow many new customers did you get last month?"
+  - kicker: Myth vs truth
+    hook: '"Websites take months."'
+    punch: Ours take about a week.
+    sub: With the right process, a small business site is fast to build.
+    layout: myth
+    visual: {myth: A website takes 3 to 6 months, "truth": "A clean 5-page site goes live in about {tier.launch.days}"}
+    word: START
+    caption: "Myth: websites take months.\n\nTruth: with the right process, a clean 5-page site goes live in about a week. That's what we do at {company.name}.\n\nWhen would you want yours live?"
+  - kicker: Myth vs truth
+    hook: '"A Facebook page is enough."'
+    punch: Until it isn't.
+    sub: You don't control social pages, and they rarely show up on Google.
+    layout: myth
+    visual: {myth: My Facebook page works as a website, truth: "Social pages can vanish overnight. Your own site is fully yours"}
+    word: WEBSITE
+    caption: "Social pages are great. But you don't own them, the rules change overnight, and they rarely rank on Google.\n\nYour own website is the one place online that's fully yours.\n\nHas a social account ever been hacked or blocked for someone you know?"
+  - kicker: Myth vs truth
+    hook: '"Websites are hard to manage."'
+    punch: Not if they're built right.
+    sub: Updating a modern site is as easy as posting on Instagram.
+    layout: myth
+    visual: {myth: I'll need a developer for every small change, truth: "Edit it yourself in minutes, or send us a WhatsApp"}
+    word: CARE
+    caption: "Myth: you need a developer for every change.\n\nTruth: modern sites can be updated as easily as posting on Instagram. Or let our care plan handle it for {care.price} a month.\n\nWhat would you change first on your current site?"
+  - kicker: Myth vs truth
+    hook: '"Only big brands need websites."'
+    punch: Small shops gain the most.
+    sub: Local customers search for exactly what small businesses offer.
+    layout: myth
+    visual: {myth: Websites are for big companies, truth: "Shops, clinics, salons and tutors gain the most from one"}
+    word: WEBSITE
+    caption: "Big brands are found anyway. Small businesses are the ones customers need help finding.\n\n'Bakery near me', 'tutor near me', 'dentist open now'. Those searches are made for small businesses.\n\nWhat would someone search to find your business?"
