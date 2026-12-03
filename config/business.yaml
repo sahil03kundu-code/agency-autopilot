@@ -12,8 +12,8 @@ company:
   instagram: "build.nest.studio"     # handle without @
   whatsapp: "919907155437"           # country code + number, digits only
   site_url: "https://buildnest-studio.netlify.app"   # your Netlify site link
-  booking_url: "https://cal.com/your-name/20min"  # CHANGE-ME free Cal.com link
-  lead_form_url: "https://forms.gle/CHANGE-ME"     # CHANGE-ME Google Form link
+  booking_url: "https://wa.me/919907155437?text=Hi%20BuildNest%20Studio%2C%20I%27d%20like%20to%20book%20a%2020%20minute%20call."  # WhatsApp for now; a Cal.com link also works
+  lead_form_url: "https://buildnest-studio.netlify.app/#quote"   # quote form on the site (Netlify Forms, free)
   brand_color: "#00a862"
   ink_color: "#0b0b10"
   open_about_ai: true                # say plainly that AI agents help build

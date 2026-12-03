@@ -22,8 +22,9 @@ def agency_site():
         "description": co["tagline"],
         "whatsapp": co["whatsapp"], "whatsapp_text": f'Hi {co["name"]}, I want a website for my {co["niche_singular"]}.',
         "email": co["email"], "city": co["city"], "instagram": co.get("instagram", ""),
-        "extra_buttons": [{"label": "Get a free quote", "url": co["lead_form_url"]}],
-        "bar_extra": [{"label": "Free quote", "url": co["lead_form_url"]}],
+        "extra_buttons": [{"label": "Get a free quote", "url": "#quote"}],
+        "quote_form": True,
+        "bar_extra": [{"label": "Free quote", "url": "#quote"}],
         "services_title": "Simple, fixed prices", "services": services,
         "steps_title": "How it works",
         "steps": [["Tell us about your business", "Fill the 1 minute form or WhatsApp us."],
@@ -36,7 +37,7 @@ def agency_site():
                 ["Do I own the website?", "Yes. Once the final payment is made, the site, domain and content are yours."],
                 ["What do you need from me?", "Your logo, about 10 photos, your services and prices, and your timings."],
                 ["Can I update it myself later?", "Yes on the Business plan, or we do it for you on the Care plan."]],
-        "cta_title": "Get your free quote", "cta_text": "Tell us about your business. We reply within minutes on WhatsApp or email.",
+        "cta_title": "Prefer to talk?", "cta_text": "Message us on WhatsApp. We usually reply within minutes.",
     }
 
 

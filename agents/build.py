@@ -66,6 +66,9 @@ def sections(s):
                      f'<p><a href="https://www.google.com/maps/dir/?api=1&destination={m}">Get directions</a></p></div>')
     if visit:
         out.append(sec(s.get("visit_title", "Visit us"), f'<div class="two">{"".join(visit)}</div>', sid="visit"))
+    if s.get("quote_form"):
+        q = (ROOT / "templates/site/quote-form.html").read_text(encoding="utf-8")
+        out.append(q.replace("{{wa}}", E(s.get("whatsapp", ""))).replace("{{company}}", E(s["name"])))
     out.append(sec(s.get("cta_title", "Get in touch"), f'<p class="sub">{E(s.get("cta_text", ""))}</p><div class="btns">{buttons(s)}</div>', soft=True, sid="contact"))
     return "".join(out)
 

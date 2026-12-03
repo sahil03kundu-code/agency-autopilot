@@ -1,0 +1,56 @@
+<section class="soft" id="quote"><div class="w">
+<h2>Get your free quote</h2>
+<p class="sub">Answer 6 quick questions. You'll get a reply right here, and we'll message you on WhatsApp.</p>
+<form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="qf" class="qf">
+<input type="hidden" name="form-name" value="quote">
+<input type="hidden" name="subject" id="q-subject" value="New lead">
+<input type="hidden" name="score" id="q-score" value="">
+<p hidden><label>Leave empty <input name="bot-field"></label></p>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Business name<input name="business" required></label>
+<label>Type of business<input name="type" placeholder="e.g. clinic, cafe, tuition"></label>
+<label>What do you need?<select name="need" required><option value="">Choose</option><option>Website</option><option>Online store</option><option>App</option><option>Not sure</option></select></label>
+<label>Budget<select name="budget" required><option value="">Choose</option><option>Under ₹15k</option><option>₹15k–40k</option><option>₹40k–1.2L</option><option>₹1.2L+</option><option>Not sure</option></select></label>
+<label>When do you want it live?<select name="when" required><option value="">Choose</option><option>This month</option><option>In 1–3 months</option><option>Just exploring</option></select></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="98765 43210"></label>
+<label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+<label class="full">Anything else?<textarea name="notes" rows="3"></textarea></label>
+<button class="b" type="submit" id="q-btn">Send and get my quote</button>
+</form>
+<div id="q-done" class="card" hidden></div>
+</div></section>
+<style>
+.qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:820px}
+.qf label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.qf input,.qf select,.qf textarea{font:16px system-ui,sans-serif;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff;width:100%}
+.qf .full{grid-column:1/-1}.qf button{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font-size:17px}
+#q-done{max-width:820px}#q-done h3{margin-top:0}
+</style>
+<script>
+(function(){
+var WA='{{wa}}', NAME='{{company}}';
+var BUDGET={'Under ₹15k':0,'₹15k–40k':30,'₹40k–1.2L':40,'₹1.2L+':40,'Not sure':10};
+var WHEN={'This month':30,'In 1–3 months':15,'Just exploring':0};
+var f=document.getElementById('qf'), done=document.getElementById('q-done');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f), g=function(k){return (d.get(k)||'').toString().trim()};
+  var s=(BUDGET[g('budget')]||0)+(WHEN[g('when')]||0)+(g('whatsapp')?15:0)+(g('notes').length>20?15:0);
+  var hot=s>=55;
+  d.set('score',s+'/100'+(hot?' HOT':''));
+  d.set('subject',(hot?'🔥 HOT lead: ':'New lead: ')+g('business')+' ('+s+')');
+  var btn=document.getElementById('q-btn');btn.disabled=true;btn.textContent='Sending…';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})
+  .then(function(r){if(!r.ok)throw new Error(r.status);
+    var msg='Hi '+NAME+', I just sent a quote request for '+g('business')+' ('+g('need')+', budget '+g('budget')+', '+g('when')+').'+(hot?' Can we book a 20 minute call?':'');
+    var link='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    var t=document.createElement('div');
+    var h=document.createElement('h3');h.textContent='Thanks, '+g('name')+'! We got your request.';
+    var p=document.createElement('p');p.textContent=hot?'Your project is a great fit. Tap below to pick a time for a free 20 minute call on WhatsApp.':'We will reply within one working day. For a faster answer, message us on WhatsApp.';
+    var a=document.createElement('a');a.className='b';a.href=link;a.textContent=hot?'Book my free call on WhatsApp':'Message us on WhatsApp';
+    t.append(h,p,a);done.replaceChildren(t);done.hidden=false;f.hidden=true;done.scrollIntoView({behavior:'smooth',block:'center'});
+  }).catch(function(){btn.disabled=false;btn.textContent='Send and get my quote';
+    alert('Could not send. Please message us on WhatsApp: +'+WA);});
+});
+})();
+</script>

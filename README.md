@@ -14,7 +14,7 @@ A free multi-agent system that runs the everyday work of a small web and app age
 | Content | Plans 14 posts for next week (10:00 and 19:30 daily) and draws an image for each | GitHub Actions | Saturday 12:00 IST |
 | Posting pack | Phone page at `<site>/posts/` with copy buttons and image downloads, plus a Saturday email | Netlify + Google Apps Script | Saturday 14:00 IST |
 | Posting | Publishes today's approved post via official Facebook, Instagram and LinkedIn APIs | GitHub Actions | Daily 9:00 IST |
-| Lead | Scores every form enquiry, emails a reply with your booking link, alerts you, logs it as a GitHub issue | Google Apps Script | Instantly on each enquiry |
+| Lead | Quote form on the site scores every enquiry, replies instantly with a WhatsApp booking link, emails you | Netlify Forms | Instantly on each enquiry |
 | Digest | One email a day: today's post, new leads, who is waiting on you | GitHub Actions | Daily 9:00 IST |
 | Proposal | Drafts a quote from your price book on the lead's issue | GitHub Actions | When you click Run |
 | Build | Turns a short `site.yaml` into a fast mobile site | Your laptop or Claude | Per client |
@@ -45,17 +45,13 @@ Lead stages are issue labels: `stage:new` → `stage:call-booked` → `stage:pro
    Build settings come from `netlify.toml`, so leave them as they are. The site link is set in `site_url`; update it if you rename the Netlify project.
    Put the site link in `site_url` in the config. It redeploys on every change, which also publishes the post images and the posting pack.
 4. **Booking link.** Make a free 20 minute event on Cal.com and put the link in `booking_url`.
-5. **Lead form.** Create a Google Form with these questions, titles exactly as written:
-   - Name · Business name · Type of business · What do you need? (Website / Online store / App / Not sure)
-   - Budget (exact options): `Under ₹15k`, `₹15k–40k`, `₹40k–1.2L`, `₹1.2L+`, `Not sure`
-   - When do you want it live? (exact options): `This month`, `In 1–3 months`, `Just exploring`
-   - WhatsApp number · Email · Anything else?
-
-   Responses › Link to Sheets. In the sheet: Extensions › Apps Script, paste `apps-script/leads.gs`, fill the
-   `CONFIG` block. Add a trigger: function `onFormSubmit`, From spreadsheet, On form submit.
-   For the GitHub CRM: create a fine-grained token (GitHub › Settings › Developer settings) with access to this repo only,
-   permission *Issues: Read and write*, and save it in Apps Script › Project Settings › Script properties as `GITHUB_TOKEN`.
-   Put the form link in `lead_form_url`.
+5. **Lead form (built in, free).** The quote form is on the landing page (`#quote`) and uses Netlify Forms
+   (free and unlimited). It scores each enquiry in the browser, shows an instant reply with a WhatsApp booking link,
+   and puts the score in the email subject ("🔥 HOT lead: ...").
+   Email alerts: Netlify › your project › Project configuration › Notifications › Form submission notifications ›
+   Add notification › Email notification › buildnest.stu@gmail.com › form `quote` › Save.
+   All enquiries are also listed in Netlify › Forms. (The Google Form + `apps-script/leads.gs` route still works
+   if you ever prefer it.)
 6. **Weekly email.** In the same Apps Script project add a file with `apps-script/weekly-pack.gs`, run `sendWeeklyPack` once,
    then add a trigger: Time-driven › Week timer › Saturday › 2pm to 3pm.
 7. **Company accounts** (in the company's name, 2FA on, you hold the logins): Facebook Page,
@@ -139,3 +135,9 @@ python agents/proposal.py --client "Sample Dental Care" --tier launch --price 25
 python agents/comms.py preview_ready --client "Dr. Rao" --link https://example.com --phone 919876543210
 python agents/qa.py https://your-site.netlify.app
 ```
+
+## Netlify free credits
+
+The free plan has 300 credits a month. Each update to the live site (a push to `main`) costs 15 credits;
+form submissions are free. The Saturday post batch is the only automatic update (about 60 credits a month),
+so leave room by batching manual edits. If credits run out, the site pauses until the next month.
