@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} | {{tagline}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{name}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="{{brand}}">
+<style>
+:root{--brand:{{brand}};--ink:{{ink}};--soft:#f5f6f4;--line:#e3e5e1;--muted:#5a5f66}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;padding-bottom:64px}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.logo span{display:inline-block;width:.7em;height:.7em;border-radius:3px;background:var(--brand);margin-right:.45em}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 64px}
+.hero .tag{display:inline-block;font-size:.85rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin:0 0 18px}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;max-width:18ch}
+h2{font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 24px}
+h3{font-size:1.15rem;margin:0 0 6px}
+.sub{font-size:1.15rem;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-block;padding:14px 22px;border-radius:10px;background:var(--brand);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--brand)}
+.b.alt{background:transparent;border-color:var(--ink)}
+.b:hover{filter:brightness(.95)}
+section{padding:64px 0}
+section.soft{background:var(--soft)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0;text-decoration:none}
+.card p{margin:6px 0 0;color:var(--muted)}
+.card ul{margin:12px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card footer{margin-top:10px;font-weight:600}
+.price{font-size:1.3rem;font-weight:800;color:var(--ink);margin:4px 0 4px;border-left:4px solid var(--brand);padding-left:10px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);font-weight:800;margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+table{border-collapse:collapse;width:100%}
+td{padding:8px 0;border-bottom:1px solid var(--line)}
+td+td{text-align:right}
+iframe{width:100%;height:260px;border:0;border-radius:12px}
+footer.foot{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer.foot p{margin:4px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--ink);z-index:10}
+.bar a{flex:1;text-align:center;padding:16px 8px;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem}
+.bar a+a{border-left:1px solid rgba(255,255,255,.15)}
+.bar a:first-child{background:var(--brand);color:var(--ink)}
+@media(min-width:760px){body{padding-bottom:0}.bar{display:none}}
+@media(max-width:560px){nav{display:none}.hero{padding:48px 0 44px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<a class="logo" href="#"><span></span>{{name}}</a>
+<nav><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="w">
+<p class="tag">{{tagline}}</p>
+<h1>{{headline}}</h1>
+<p class="sub">{{subheadline}}</p>
+<div class="btns">{{hero_buttons}}</div>
+</div></section>
+{{sections}}
+</main>
+<footer class="foot"><div class="w">
+<p><strong>{{name}}</strong> · {{address}}</p>
+<p>{{contact_line}}</p>
+<p>© {{year}} {{name}}</p>
+</div></footer>
+<nav class="bar" aria-label="Quick contact">{{bar}}</nav>
+</body>
+</html>
