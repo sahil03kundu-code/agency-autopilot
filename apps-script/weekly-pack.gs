@@ -5,7 +5,7 @@
  * Run it once by hand first to allow the permissions.
  */
 var PACK = {
-  SITE: 'https://agency-autopilot.netlify.app',   // same as site_url in config/business.yaml
+  SITE: 'https://buildnest-studio.netlify.app',   // same as site_url in config/business.yaml
   TO: 'buildnest.stu@gmail.com'
 };
 
