@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oat · Coffee &amp; Bakery, Fitzroy (Sample design)</title>
+<meta name="description" content="Concept website for a fictional café in Melbourne, designed by BuildNest Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6efe4;--paper:#fbf7f0;--esp:#2a1a12;--terra:#c8553d;--sage:#7d8c55;--mute:#6f5d52;--line:#e6dacb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--esp);background:var(--paper)}
+a{color:inherit}img,svg{display:block;max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.serif{font-family:Fraunces,Georgia,serif}
+.ribbon{background:var(--esp);color:#f6efe4;font-size:13px;text-align:center;padding:8px 12px}
+.ribbon a{color:#f3b49f;font-weight:600}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:700;font-size:21px;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--terra);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.links{display:none;gap:28px;font-weight:500;font-size:15px}.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--esp);color:var(--cream);font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.t{background:var(--terra);color:#fff}.btn.o{background:transparent;border:1.5px solid var(--esp);color:var(--esp)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.hero{padding:48px 0 40px;overflow:hidden}
+.hero .w{display:grid;gap:36px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 25%,transparent)}
+.status.closed b{background:#b9a9a0;box-shadow:none}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(44px,8vw,88px);line-height:.98;letter-spacing:-.025em;margin:18px 0 18px}
+h1 em{color:var(--terra);font-style:italic;font-weight:400}
+.lead{font-size:18px;color:var(--mute);max-width:44ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.art .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e9a06b,var(--terra) 60%,#9b3a27)}
+.art svg{position:relative}
+.steam path{animation:rise 3.5s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-24px)}}
+.tag{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(42,26,18,.15);font-size:14px;line-height:1.3}
+.tag strong{display:block;font-family:Fraunces,serif;font-size:17px}
+.marq{background:var(--esp);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Fraunces,serif;font-size:22px;font-style:italic}
+.marq div{display:inline-block;animation:mq 30s linear infinite}.marq span{margin:0 22px;color:#e9a06b;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:72px 0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:28px 0 24px;padding-bottom:4px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--esp);border-color:var(--esp);color:var(--cream)}
+.menu{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px}
+.item h3{margin:0;font-family:Fraunces,serif;font-size:20px;font-weight:600}
+.item p{margin:0;color:var(--mute);font-size:14.5px;grid-column:1}
+.item .pr{font-weight:600;align-self:start}
+.item .add{grid-column:2;grid-row:2;justify-self:end;width:34px;height:34px;border-radius:50%;border:0;background:var(--cream);font-size:20px;cursor:pointer;color:var(--esp)}
+.item .add:hover{background:var(--terra);color:#fff}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--sage) 18%,#fff);color:#4f5a33;margin-left:6px;vertical-align:middle}
+.story{background:var(--cream)}
+.story .w{display:grid;gap:40px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stats div{background:#fff;border-radius:16px;padding:14px}.stats strong{display:block;font-family:Fraunces,serif;font-size:clamp(24px,4vw,32px);color:var(--terra)}
+.stats span{font-size:13.5px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border-radius:22px;aspect-ratio:4/5;display:flex;align-items:flex-end;padding:16px;color:#fff;font-family:Fraunces,serif;font-size:19px;position:relative;overflow:hidden}
+.tile:nth-child(2){transform:translateY(28px)}
+.revs{display:grid;gap:16px;margin-top:28px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.rev .stars{color:#e0a43a;letter-spacing:2px}.rev p{font-family:Fraunces,serif;font-size:19px;line-height:1.4;margin:8px 0 12px}
+.rev small{color:var(--mute)}
+.visit .w{display:grid;gap:28px}
+.hours{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.hours table{width:100%;border-collapse:collapse}.hours td{padding:9px 0;border-bottom:1px dashed var(--line)}.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:700;color:var(--terra)}
+.map{border-radius:20px;overflow:hidden;min-height:280px;background:#efe6d8;position:relative}
+footer{background:var(--esp);color:#d8c9bb;padding:44px 0 120px;font-size:14.5px}
+footer .w{display:grid;gap:20px}footer strong{color:var(--cream)}
+.basket{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--esp);color:var(--cream);border-radius:18px;padding:12px 12px 12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);transform:translateY(30px);opacity:0;visibility:hidden;transition:.3s}
+.basket.show{transform:none;opacity:1;visibility:visible}.basket small{display:block;color:#cbb8a8}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(20,12,8,.55);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.dlg.open{display:flex}
+.dlg .box{background:var(--paper);border-radius:22px;max-width:440px;width:100%;padding:24px}
+.dlg h3{font-family:Fraunces,serif;font-size:24px;margin:0 0 8px}
+.dlg pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 Inter,sans-serif;margin:12px 0 16px}
+.dlg .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:860px){
+ .links{display:flex}
+ .hero{padding:64px 0 56px}.hero .w{grid-template-columns:1.05fr .95fr}
+ .menu{grid-template-columns:1fr 1fr}
+ .story .w{grid-template-columns:1fr 1fr}
+ .revs{grid-template-columns:repeat(3,1fr)}
+ .visit .w{grid-template-columns:.9fr 1.1fr}
+ footer .w{grid-template-columns:2fr 1fr 1fr}
+ .basket{left:auto;right:24px;bottom:24px;width:380px}
+ .dlg{align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Sample design by BuildNest Studio · Ember &amp; Oat is a fictional café · <a href="https://buildnest-studio.netlify.app/#quote">Get a site like this from $199 →</a></div>
+<nav class="top"><div class="w">
+  <a class="logo" href="#"><i>✺</i>Ember &amp; Oat</a>
+  <div class="links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
+  <a class="btn sm t" href="#menu">Order ahead</a>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <span class="status" id="status"><b></b><span>Checking hours…</span></span>
+    <h1>Slow coffee,<br><em>fast</em> mornings.</h1>
+    <p class="lead">Small-batch roasts, sourdough baked at 5am and a corner table with your name on it. In the heart of Fitzroy since 2019.</p>
+    <div class="cta">
+      <a class="btn t" href="#menu">Order on WhatsApp</a>
+      <button class="btn o" data-demo="Hi Ember &amp; Oat! I'd like to book a table for 2 this Saturday at 10am.">Book a table</button>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="disc"></div>
+    <svg viewBox="0 0 400 400">
+      <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+        <path d="M170 120c-14-18 14-30 0-50"/><path d="M200 112c-14-18 14-30 0-50"/><path d="M230 120c-14-18 14-30 0-50"/>
+      </g>
+      <ellipse cx="200" cy="300" rx="140" ry="26" fill="#2a1a12" opacity=".25"/>
+      <ellipse cx="200" cy="290" rx="128" ry="24" fill="#fbf7f0"/>
+      <path d="M118 160h164l-14 120a26 26 0 0 1-26 22h-84a26 26 0 0 1-26-22z" fill="#fbf7f0"/>
+      <path d="M282 180h14a30 30 0 0 1 0 60h-20" fill="none" stroke="#fbf7f0" stroke-width="14"/>
+      <ellipse cx="200" cy="160" rx="82" ry="16" fill="#6b3d22"/>
+      <path d="M200 150c-18 0-26 8-14 12s-12 4 0 8c10 3 18-1 14-4s16-1 12-8-4-8-12-8z" fill="#f0d8b8"/>
+      <path d="M135 205h130" stroke="#c8553d" stroke-width="6"/>
+    </svg>
+    <div class="tag" style="left:0;top:14%"><strong>4.9 ★</strong>1,200+ Google reviews</div>
+    <div class="tag" style="right:0;bottom:12%"><strong>House blend</strong>Ethiopia · Colombia</div>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div>Flat white <span>✺</span> Cardamom bun <span>✺</span> Batch brew <span>✺</span> Ricotta hotcakes <span>✺</span> Iced long black <span>✺</span> Sourdough toast <span>✺</span> Flat white <span>✺</span> Cardamom bun <span>✺</span> Batch brew <span>✺</span> Ricotta hotcakes <span>✺</span> Iced long black <span>✺</span> Sourdough toast <span>✺</span></div></div>
+
+<section id="menu"><div class="w">
+  <div class="eyebrow">The menu</div>
+  <h2>Tap <span style="color:var(--terra)">+</span> to order ahead.</h2>
+  <p class="lead" style="margin:0">Build your order, send it on WhatsApp, and it's ready when you walk in. No app, no account.</p>
+  <div class="tabs" role="tablist"></div>
+  <div class="menu" id="menuList"></div>
+</div></section>
+
+<section class="story" id="story"><div class="w">
+  <div>
+    <div class="eyebrow">Our story</div>
+    <h2>Two friends, one old roaster, and a lot of early mornings.</h2>
+    <p class="lead">We roast every Tuesday in the back room, bake everything in-house and buy our milk from one farm in Gippsland. That's the whole secret.</p>
+    <div class="stats"><div><strong>6</strong><span>single origins on rotation</span></div><div><strong>5am</strong><span>first loaf out of the oven</span></div><div><strong>0</strong><span>plastic cups, ever</span></div></div>
+  </div>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile" style="background:linear-gradient(160deg,#e9a06b,#9b3a27)"><svg viewBox="0 0 100 100" style="position:absolute;top:18%;left:18%;width:64%;opacity:.9"><ellipse cx="50" cy="50" rx="30" ry="40" fill="#5a2a17" transform="rotate(25 50 50)"/><path d="M38 18c18 20 6 44 24 64" stroke="#e9a06b" stroke-width="4" fill="none" transform="rotate(25 50 50)"/></svg>Roasted on Tuesdays</div>
+    <div class="tile" style="background:linear-gradient(160deg,#a9b67e,#56602f)"><svg viewBox="0 0 100 100" style="position:absolute;top:18%;left:14%;width:72%"><circle cx="50" cy="38" r="16" fill="#f6d48a"/><path d="M12 72c10-24 66-24 76 0z" fill="#e7b56f"/><path d="M30 64l6-10M48 62V50M66 64l-6-10" stroke="#a8743a" stroke-width="4" stroke-linecap="round"/></svg>Baked at sunrise</div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="eyebrow">Kind words</div>
+  <h2>Locals keep coming back.</h2>
+  <div class="revs">
+    <div class="rev"><div class="stars">★★★★★</div><p>“The cardamom bun alone is worth the tram ride. Coffee is spot on, every single time.”</p><small>Priya · Google review</small></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>“I order on WhatsApp from the platform and it's waiting when I get there. Genius.”</p><small>Tom · Google review</small></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>“Warm staff, great playlist, and the ricotta hotcakes are unreal.”</p><small>Mei · Google review</small></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="w">
+  <div>
+    <div class="eyebrow">Visit us</div>
+    <h2>214 Gertrude St, Fitzroy VIC 3065</h2>
+    <div class="hours"><table id="hours"></table></div>
+    <div class="cta" style="margin-top:20px"><button class="btn" data-demo="open-maps">Get directions</button><button class="btn o" data-demo="Hi Ember &amp; Oat! Do you cater for office events of about 20 people?">Ask about catering</button></div>
+  </div>
+  <div class="map" aria-hidden="true">
+    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;position:absolute;inset:0">
+      <rect width="600" height="420" fill="#efe6d8"/>
+      <g stroke="#fbf7f0" stroke-width="22"><path d="M-10 140H610"/><path d="M-10 300H610"/><path d="M160-10V430"/><path d="M420-10V430"/></g>
+      <g stroke="#fbf7f0" stroke-width="10"><path d="M-10 220H610"/><path d="M290-10V430"/><path d="M40 -10L600 380"/></g>
+      <rect x="440" y="320" width="140" height="80" rx="10" fill="#c9d3ad"/><rect x="30" y="20" width="110" height="100" rx="10" fill="#c9d3ad"/>
+      <text x="178" y="132" font-family="Inter" font-size="13" fill="#8b7a6e">Gertrude St</text>
+      <circle cx="290" cy="140" r="34" fill="#c8553d" opacity=".18"/><circle cx="290" cy="140" r="14" fill="#c8553d" stroke="#fff" stroke-width="4"/>
+    </svg>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div><strong class="serif" style="font-size:22px">Ember &amp; Oat</strong><br>Coffee roasters &amp; bakery · Fitzroy, Melbourne<br>(03) 9000 0000 · hello@emberandoat.example</div>
+  <div><strong>Follow</strong><br>Instagram<br>Google reviews</div>
+  <div><strong>This is a concept site</strong><br>Designed by <a href="https://buildnest-studio.netlify.app/" style="color:#f3b49f">BuildNest Studio</a>. Websites from $199.</div>
+</div></footer>
+
+<div class="basket" id="basket"><div><strong id="bCount">0 items</strong><small id="bTotal">A$0.00</small></div><button class="btn t sm" id="bSend">Send order on WhatsApp</button></div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box">
+  <h3 id="dlgT">On the real site, this opens WhatsApp</h3>
+  <p style="margin:0;color:var(--mute)">The café would receive this message instantly:</p>
+  <pre id="dlgMsg"></pre>
+  <div class="row"><a class="btn t" href="https://wa.me/919907155437?text=Hi%20BuildNest%20Studio%2C%20I%20saw%20the%20caf%C3%A9%20sample%20and%20want%20a%20site%20like%20it." target="_blank" rel="noopener">I want this for my café</a><button class="btn o" id="dlgClose">Close</button></div>
+</div></div>
+
+<script>
+const MENU={"Coffee":[["Flat white","Our house blend, silky Gippsland milk",5.2,"Bestseller"],["Batch brew","Rotating single origin, ask what's on",4.8],["Iced long black","Double shot over ice, splash of tonic optional",5.5],["Chai latte","House-made spice syrup, oat by default",5.6,"Vegan"]],
+"Breakfast":[["Ricotta hotcakes","Honeycomb butter, berries, maple",19.5,"Bestseller"],["Sourdough toast","Cultured butter and seasonal jam",9],["Green eggs","Soft scramble, herb oil, feta, rye",18],["Mushroom toast","Garlic mushrooms, whipped tofu, chives",17.5,"Vegan"]],
+"Bakery":[["Cardamom bun","Swedish-style knot, pearl sugar",6.5,"Bestseller"],["Almond croissant","Twice-baked, frangipane",7],["Banana bread","Toasted with brown butter",6],["Olive oil cake","Orange and polenta",6.5,"GF"]]};
+const $=s=>document.querySelector(s),cart={};
+const tabs=$(".tabs"),list=$("#menuList");
+function show(cat){[...tabs.children].forEach(b=>b.setAttribute("aria-selected",b.textContent===cat));
+ list.innerHTML=MENU[cat].map(([n,d,p,t])=>`<div class="item"><h3>${n}${t?`<span class="chip">${t}</span>`:""}</h3><span class="pr">A$${p.toFixed(2)}</span><p>${d}</p><button class="add" aria-label="Add ${n}" data-n="${n}" data-p="${p}">+</button></div>`).join("")}
+Object.keys(MENU).forEach((c,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=c;b.onclick=()=>show(c);tabs.append(b)});show("Coffee");
+list.onclick=e=>{const b=e.target.closest(".add");if(!b)return;const n=b.dataset.n;cart[n]=cart[n]||{q:0,p:+b.dataset.p};cart[n].q++;b.textContent="✓";setTimeout(()=>b.textContent="+",700);upd()};
+function upd(){const it=Object.values(cart),q=it.reduce((a,x)=>a+x.q,0),t=it.reduce((a,x)=>a+x.q*x.p,0);$("#bCount").textContent=q+(q==1?" item":" items");$("#bTotal").textContent="A$"+t.toFixed(2);$("#basket").classList.toggle("show",q>0)}
+function demo(msg){$("#dlgMsg").textContent=msg;$("#dlg").classList.add("open")}
+$("#bSend").onclick=()=>{const l=Object.entries(cart).map(([n,x])=>`• ${x.q} × ${n}`).join("\n");demo(`Hi Ember & Oat! Order for pickup in 15 min:\n${l}\nTotal: ${$("#bTotal").textContent}\nName: Sam`)};
+document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{const m=b.dataset.demo;if(m==="open-maps"){demo("(Opens Google Maps with directions to 214 Gertrude St, Fitzroy)");$("#dlgT").textContent="On the real site, this opens Google Maps";return}$("#dlgT").textContent="On the real site, this opens WhatsApp";demo(m)});
+$("#dlgClose").onclick=()=>$("#dlg").classList.remove("open");$("#dlg").onclick=e=>{if(e.target.id==="dlg")$("#dlg").classList.remove("open")};
+// Opening hours in Melbourne time
+const H=[["Monday","7:00","15:00"],["Tuesday","7:00","15:00"],["Wednesday","7:00","15:00"],["Thursday","7:00","15:00"],["Friday","7:00","16:00"],["Saturday","8:00","16:00"],["Sunday","8:00","15:00"]];
+const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Australia/Melbourne"})),di=(now.getDay()+6)%7,[,o,c]=H[di];
+const mins=s=>{const[h,m]=s.split(":");return h*60+ +m},nm=now.getHours()*60+now.getMinutes(),open=nm>=mins(o)&&nm<mins(c);
+const fmt=s=>{let[h,m]=s.split(":");h=+h;return(h>12?h-12:h)+(m!="00"?":"+m:"")+(h>=12?"pm":"am")};
+$("#hours").innerHTML=H.map(([d,a,b],i)=>`<tr class="${i==di?"today":""}"><td>${d}${i==di?" (today)":""}</td><td>${fmt(a)} – ${fmt(b)}</td></tr>`).join("");
+$("#status").classList.toggle("closed",!open);$("#status span").textContent=open?`Open now · until ${fmt(c)}`:`Closed now · opens ${fmt(H[nm<mins(o)?di:(di+1)%7][1])}`;
+</script>
+</body>
+</html>

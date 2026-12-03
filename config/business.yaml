@@ -70,7 +70,23 @@ schedule:
 #           Mon ... Sun in each list
 
 # Show these on the landing page only once they are real.
-portfolio: []
-#  - title: "Smile Dental, Pune"
-#    url: "https://..."
-#    note: "Bookings up after launch"
+# The three below are concept designs for fictional businesses (source in samples/), clearly labelled as samples.
+portfolio_title: "See what we build"
+portfolio_intro: "Three concept sites for fictional businesses, built to show our design and booking features. Tap one to try it on your phone."
+portfolio:
+  - title: "Ember & Oat · Café, Melbourne"
+    url: "work/cafe/"
+    image: "work/thumbs/cafe.jpg"
+    tag: "Sample design · Café"
+    note: "Menu with order-ahead basket that sends the order on WhatsApp, live open/closed status."
+  - title: "Lune Atelier · Salon, Lisbon"
+    url: "work/salon/"
+    image: "work/thumbs/salon.jpg"
+    tag: "Sample design · Salon"
+    note: "Three-tap booking: pick a service, stylist and time, then request it on WhatsApp."
+  - title: "Bayview Family Clinic · Toronto"
+    url: "work/clinic/"
+    image: "work/thumbs/clinic.jpg"
+    tag: "Sample design · Clinic"
+    note: "Appointment request form, doctor profiles, hours and FAQs patients actually need."
+# Add real client work here (title, url, note, optional image) once it exists.

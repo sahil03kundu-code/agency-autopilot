@@ -3,6 +3,7 @@ Netlify / Cloudflare Pages run this on every push (build command in README)."""
 from build import render
 from cards import main as draw_cards
 from pack import build as build_pack
+import shutil
 from common import ROOT, cfg, money as inr
 
 
@@ -22,7 +23,7 @@ def agency_site():
         "description": co["tagline"],
         "whatsapp": co["whatsapp"], "whatsapp_text": f'Hi {co["name"]}, I want a website for my {co["niche_singular"]}.',
         "email": co["email"], "city": co["city"], "instagram": co.get("instagram", ""),
-        "extra_buttons": [{"label": "Get a free quote", "url": "#quote"}],
+        "extra_buttons": [{"label": "Get a free quote", "url": "#quote"}] + ([{"label": "See our work", "url": "#work"}] if c.get("portfolio") else []),
         "quote_form": True,
         "bar_extra": [{"label": "Free quote", "url": "#quote"}],
         "services_title": "Simple, fixed prices", "services": services,
@@ -31,7 +32,8 @@ def agency_site():
                   ["20 minute call", "We understand what you need and send a fixed quote."],
                   ["We build", f'Your site is ready to review in about {c["tiers"][0]["days"]}.'],
                   ["You approve, we launch", "Two rounds of changes included. Then it's live."]],
-        "portfolio": c.get("portfolio") or [],
+        "portfolio": c.get("portfolio") or [], "portfolio_title": c.get("portfolio_title", "Recent work"),
+        "portfolio_intro": c.get("portfolio_intro", ""),
         "about": f'{co["name"]} is run by {co["owner"]} from {co.get("based_in", "India")} and works with clients worldwide, fully online. We build websites and apps for small businesses at a fair, fixed price.{ai}',
         "faq": [["How do I pay?", c["payment_terms"]],
                 ["Do I own the website?", "Yes. Once the final payment is made, the site, domain and content are yours."],
@@ -45,6 +47,8 @@ def main():
     out = ROOT / "site/index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(render(agency_site()), encoding="utf-8")
+    if (ROOT / "samples").is_dir():  # portfolio demo sites, served at /work/
+        shutil.copytree(ROOT / "samples", ROOT / "site/work", dirs_exist_ok=True)
     draw_cards()
     print(build_pack(), "posts in the posting pack")
     print(out)

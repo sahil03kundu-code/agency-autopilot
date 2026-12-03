@@ -47,8 +47,14 @@ def sections(s):
         out.append(sec(s.get("steps_title", "How it works"),
                        '<ol class="steps">' + "".join(f"<li><strong>{E(a)}</strong><br>{E(b)}</li>" for a, b in s["steps"]) + "</ol>", soft=True))
     if s.get("portfolio"):
-        cards = "".join(f'<a class="card" href="{E(p["url"])}"><h3>{E(p["title"])}</h3><p>{E(p.get("note", ""))}</p></a>' for p in s["portfolio"])
-        out.append(sec("Recent work", f'<div class="grid">{cards}</div>'))
+        def card(p):
+            if not p.get("image"):
+                return f'<a class="card" href="{E(p["url"])}"><h3>{E(p["title"])}</h3><p>{E(p.get("note", ""))}</p></a>'
+            tag = f'<span class="wtag">{E(p["tag"])}</span>' if p.get("tag") else ""
+            return (f'<a class="card work" href="{E(p["url"])}"><img src="{E(p["image"])}" alt="{E(p["title"])} website preview" loading="lazy" width="1200" height="750">'
+                    f'<div>{tag}<h3>{E(p["title"])}</h3><p>{E(p.get("note", ""))}</p><span class="wl">View live demo →</span></div></a>')
+        intro = f'<p style="max-width:62ch;margin:-8px 0 24px">{E(s["portfolio_intro"])}</p>' if s.get("portfolio_intro") else ""
+        out.append(sec(s.get("portfolio_title", "Recent work"), intro + f'<div class="grid">{"".join(card(p) for p in s["portfolio"])}</div>', sid="work"))
     if s.get("about"):
         out.append(sec(s.get("about_title", "About us"), f'<p style="max-width:65ch">{E(s["about"])}</p>'))
     if s.get("reviews"):

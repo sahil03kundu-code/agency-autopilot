@@ -31,6 +31,12 @@ section.soft{background:var(--soft)}
 .steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
 .steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand);font-weight:700;margin-bottom:8px}
+.card.work{padding:0;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card.work:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.card.work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid #eee}
+.card.work div{padding:18px 20px 20px}.card.work p{margin:4px 0 10px;color:var(--mute);font-size:15.5px}
+.wtag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--soft);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.wl{font-weight:700;font-size:15px}
 blockquote{margin:0}
 blockquote p{margin:0 0 8px}
 blockquote footer{color:var(--mute);font-size:15px}
