@@ -7,6 +7,7 @@ Never likes, comments, follows or sends DMs.
 """
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -39,13 +40,52 @@ def facebook(p, img):
     return f"posted (id {r.get('post_id') or r.get('id')})"
 
 
+def image_is_public(img):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(img, method="HEAD"), timeout=20) as r:
+            return r.status == 200 and r.headers.get("Content-Type", "").startswith("image/")
+    except Exception:
+        return False
+
+
 def instagram(p, img):
-    ig, tok = env("IG_USER_ID"), env("FB_PAGE_TOKEN")
+    """Two ways in, both free:
+    IG_TOKEN            -> Instagram API with Instagram Login (no Facebook Page needed). Recommended.
+    FB_PAGE_TOKEN + IG_USER_ID -> Instagram linked to a Facebook Page."""
+    tok = env("IG_TOKEN")
+    if tok:
+        base = "https://graph.instagram.com/" + (env("GRAPH_VERSION") or "v23.0")
+        ig = env("IG_USER_ID") or http("GET", f"{base}/me?fields=user_id&access_token={tok}")["user_id"]
+    else:
+        base, ig, tok = GRAPH, env("IG_USER_ID"), env("FB_PAGE_TOKEN")
     if not (ig and tok):
-        return "skipped: IG_USER_ID / FB_PAGE_TOKEN not set"
-    c = form_post(f"{GRAPH}/{ig}/media", {"image_url": img, "caption": p["caption"], "access_token": tok})
-    r = form_post(f"{GRAPH}/{ig}/media_publish", {"creation_id": c["id"], "access_token": tok})
+        return "skipped: add the IG_TOKEN secret (see README, Instagram section)"
+    if not image_is_public(img):
+        return f"FAILED: image not found at {img}. Is the landing site deployed and site_url set in the config?"
+    c = form_post(f"{base}/{ig}/media", {"image_url": img, "caption": p["caption"], "access_token": tok})
+    for _ in range(10):  # wait until Instagram has fetched the image
+        st = http("GET", f"{base}/{c['id']}?fields=status_code&access_token={tok}").get("status_code")
+        if st in ("FINISHED", None):
+            break
+        if st == "ERROR":
+            return "FAILED: Instagram could not process the image"
+        time.sleep(3)
+    r = form_post(f"{base}/{ig}/media_publish", {"creation_id": c["id"], "access_token": tok})
     return f"posted (id {r.get('id')})"
+
+
+def refresh_instagram_token():
+    """Keeps the 60-day Instagram token alive. Safe to run weekly; returns days left or an error."""
+    tok = env("IG_TOKEN")
+    if not tok:
+        return None
+    try:
+        r = http("GET", "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=" + tok)
+        days = int(r.get("expires_in", 0)) // 86400
+        note = "" if r.get("access_token") == tok else " (a NEW token was issued: update the IG_TOKEN secret)"
+        return f"Instagram token refreshed, valid {days} more days{note}"
+    except Exception as e:
+        return f"Instagram token refresh FAILED: {e}. Make a new token (README) before it expires."
 
 
 def linkedin(p, img):

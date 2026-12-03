@@ -6,7 +6,7 @@ import sys
 
 import gh
 from common import cfg
-from posting import run
+from posting import refresh_instagram_token, run
 
 STAGES = [("stage:new", "New, reply or call", 1), ("stage:call-booked", "Call booked", 0),
           ("stage:proposal-sent", "Proposal sent, follow up", 3), ("stage:advance-paid", "Building", 0),
@@ -27,6 +27,10 @@ def main():
         lines += [f"**{post['card']}**", "", f"![card]({img})", "", "```", post["caption"], "```", ""]
     for k, v in results.items():
         lines.append(f"- {k}: {v}")
+    if day.weekday() == 0:
+        note = refresh_instagram_token()
+        if note:
+            lines.append(f"- {note}")
     lines += ["", "## Leads"]
     todo = 0
     for label, name, stale in STAGES:

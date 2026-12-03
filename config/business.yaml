@@ -49,7 +49,7 @@ payment_terms: "50% advance to start, 50% before handover. UPI, cards or bank tr
 # Which channels the posting agent publishes to. Leave false until you add the keys (see README).
 channels:
   facebook: false
-  instagram: false
+  instagram: true     # posts once the IG_TOKEN secret is added
   linkedin: false
 
 # Weekly theme rotation (Mon..Sat). Sunday is off.

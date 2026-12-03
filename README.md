@@ -58,11 +58,33 @@ Lead stages are issue labels: `stage:new` → `stage:call-booked` → `stage:pro
    Instagram professional account linked to it, LinkedIn page, Google Business Profile, WhatsApp Business app.
 7. **Auto-posting (optional, do it after a week of posting by hand).** Add these under
    Settings › Secrets and variables › Actions, then set the channel to `true` in the config:
-   - Facebook and Instagram: create a free app at developers.facebook.com, get a long-lived Page token with
-     `pages_manage_posts` and `instagram_content_publish`. Secrets: `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`.
+   - Instagram: see the Instagram section below. Facebook Page (optional): free app at developers.facebook.com,
+     long-lived Page token with `pages_manage_posts`. Secrets: `FB_PAGE_ID`, `FB_PAGE_TOKEN`.
    - LinkedIn: free app at linkedin.com/developers with the *Share on LinkedIn* product. Secrets: `LINKEDIN_TOKEN`,
      `LINKEDIN_AUTHOR_URN` (`urn:li:person:...`). The token expires every 60 days; the digest shows FAILED when it does.
      Posting as a company page needs LinkedIn's Community Management approval, so start with your own profile.
+
+## Instagram auto-posting (free, about 15 minutes)
+
+Uses the official Instagram API with Instagram Login, so no Facebook Page is needed.
+
+1. **Landing site live first.** Instagram fetches each post image from your site, so finish setup step 3
+   (Netlify) and put the real link in `site_url` in `config/business.yaml`.
+2. **Professional account.** Instagram app › Settings › Account type and tools › Switch to professional account › Business.
+3. **Meta app.** On developers.facebook.com (log in with Facebook) › My Apps › Create app. Pick the use case
+   *Manage messaging & content on Instagram*. Business portfolio: skip. Create.
+4. **Connect the account.** In the app: Instagram › *API setup with Instagram login* › Generate access tokens › Add account ›
+   log in as @build.nest.studio and allow. If Instagram shows a tester invite, accept it in the Instagram app under
+   Settings › Website permissions › Apps and websites › Tester invites.
+5. **Copy the token** shown next to the account (starts with `IG`). Make sure the permission
+   `instagram_business_content_publish` is listed.
+6. **Add it to GitHub.** This repo › Settings › Secrets and variables › Actions › New repository secret.
+   Name `IG_TOKEN`, value the token. (`IG_USER_ID` is optional; the agent looks it up.)
+7. **Test.** Merge a week of posts, wait for Netlify to redeploy, then Actions › Daily › Run workflow.
+   The digest issue says `instagram: posted` or shows the error.
+
+The token lasts 60 days. The digest refreshes it every Monday so it keeps working. If it ever says FAILED, repeat steps 4 to 6.
+Your app can stay in development mode: it only posts to your own account, which needs no Meta review.
 
 ## Free-tier limits
 
