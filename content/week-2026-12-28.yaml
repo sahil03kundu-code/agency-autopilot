@@ -1,0 +1,508 @@
+# Edit anything below; delete a post to skip it.
+week_of: '2026-12-28'
+posts:
+- date: '2026-12-28'
+  time: '10:00'
+  slot: morning
+  theme: tip
+  card: Big photos are killing your website speed.
+  kicker: Free tip
+  hook: Big photos are killing
+  punch: your website speed.
+  sub: Most slow small business sites are slow because of images.
+  layout: list
+  visual:
+    items:
+    - Resize photos to 1600px wide
+    - Save as WebP or quality 80 JPG
+    - Remove the auto-playing slider
+    - Check the speed again
+  word: SPEED
+  caption: 'The number 1 reason small business websites are slow: huge photos straight from the phone.
+
+
+    Resize, compress, and drop the slider. Your site can go from 8 seconds to 2.
+
+
+    Save this for the next time you update your site 💾
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “SPEED” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-28-am.png
+- date: '2026-12-28'
+  time: '19:30'
+  slot: evening
+  theme: offer
+  card: We're reviewing 3 websites. For free.
+  kicker: This week only
+  hook: We're reviewing 3 websites.
+  punch: For free.
+  sub: You get a short list of exactly what to fix. No sales pitch.
+  layout: list
+  visual:
+    items:
+    - Speed on a real phone
+    - First screen and buttons
+    - Google visibility
+    - 3 quick wins to fix today
+  word: REVIEW
+  caption: '3 free website reviews this week. You''ll get a short, honest list of what to fix, even if
+    you never hire us.
+
+
+    Comment REVIEW or DM us your link. First 3 get it.
+
+
+    Tag a business owner who should claim one 👇
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “REVIEW” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-28-pm.png
+- date: '2026-12-29'
+  time: '10:00'
+  slot: morning
+  theme: before_after
+  card: A flyer gets thrown away. A website works for years.
+  kicker: Before / After
+  hook: A flyer gets thrown away.
+  punch: A website works for years.
+  sub: Turn the flyer you already have into a site customers can find.
+  layout: compare
+  visual:
+    before:
+    - Printed once, then gone
+    - Can't be found on Google
+    - No way to book or order
+    - Out of date in a month
+    after:
+    - Online 24/7
+    - Found when people search
+    - Book or order in one tap
+    - Update it any time
+  word: FLYER
+  caption: 'Send us your flyer, 10 photos and your price list. About a week later, you have a website.
+
+
+    That''s the whole process. No tech skills needed on your side.
+
+
+    Do you still hand out paper flyers? Tell us what works for you.
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “FLYER” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-29-am.png
+- date: '2026-12-29'
+  time: '19:30'
+  slot: evening
+  theme: myth
+  card: '"Websites are hard to manage." Not if they''re built right.'
+  kicker: Myth vs truth
+  hook: '"Websites are hard to manage."'
+  punch: Not if they're built right.
+  sub: Updating a modern site is as easy as posting on Instagram.
+  layout: myth
+  visual:
+    myth: I'll need a developer for every small change
+    truth: Edit it yourself in minutes, or send us a WhatsApp
+  word: CARE
+  caption: 'Myth: you need a developer for every change.
+
+
+    Truth: modern sites can be updated as easily as posting on Instagram. Or let our care plan handle
+    it for $29 a month.
+
+
+    What would you change first on your current site?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “CARE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-29-pm.png
+- date: '2026-12-30'
+  time: '10:00'
+  slot: morning
+  theme: case_study
+  card: Hungry people don't scroll. They tap 'order'.
+  kicker: Sample design · Café
+  hook: Hungry people don't scroll.
+  punch: They tap 'order'.
+  sub: Menu, photos and a WhatsApp order button, right at the top.
+  layout: phone
+  visual:
+    biz: Corner Café
+    tag: Coffee, brunch and good vibes
+    color: '#7a4b2a'
+    button: Order on WhatsApp
+    notif: New order · $22.50
+    notif_sub: '"2 flat whites + avocado toast"'
+    time: 8:47 AM
+    items:
+    - - Flat white
+      - $4.00
+    - - Avo toast
+      - $9.50
+    stats:
+    - - Menu online
+      - With photos and prices
+    - - Live in 7 days
+      - From $199
+  word: CAFE
+  caption: 'When people are hungry they decide fast. A clear menu with photos and one order button beats
+    a 40-page PDF.
+
+
+    This is a sample café site built that way.
+
+
+    What''s the one item on your menu everyone should try?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “CAFE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-30-am.png
+- date: '2026-12-30'
+  time: '19:30'
+  slot: evening
+  theme: founder
+  card: What stops you from getting a website?
+  kicker: Quick poll
+  hook: What stops you
+  punch: from getting a website?
+  sub: Comment the letter. We'll make a post answering the top one.
+  layout: poll
+  visual:
+    a: Too expensive
+    b: Too complicated
+    c: Not sure I need one
+  word: WEBSITE
+  caption: 'Honest question: what''s stopping you from getting a website (or a better one)?
+
+
+    A) Too expensive
+
+    B) Too complicated
+
+    C) Not sure I need one
+
+
+    Comment A, B or C. We''ll answer the most popular one next week 👇
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “WEBSITE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-30-pm.png
+- date: '2026-12-31'
+  time: '10:00'
+  slot: morning
+  theme: faq
+  card: '''Will I show up on Google?'' Here''s what we set up.'
+  kicker: FAQ
+  hook: '''Will I show up on Google?'''
+  punch: Here's what we set up.
+  sub: The basics every small business site needs to be found locally.
+  layout: list
+  visual:
+    items:
+    - Page titles and descriptions
+    - Fast mobile layout
+    - Google Business Profile link
+    - Map and location details
+  word: GOOGLE
+  caption: 'Nobody can promise you the top spot on Google. But a site without the basics won''t show up
+    at all.
+
+
+    We set up titles, descriptions, a fast mobile layout and your Google Business Profile link on every
+    site.
+
+
+    Search your business name on Google right now. What comes up first?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “GOOGLE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-31-am.png
+- date: '2026-12-31'
+  time: '19:30'
+  slot: evening
+  theme: before_after
+  card: A contact form nobody fills. A WhatsApp button everybody taps.
+  kicker: Before / After
+  hook: A contact form nobody fills.
+  punch: A WhatsApp button everybody taps.
+  sub: People would rather send a quick message than fill in 8 boxes.
+  layout: compare
+  visual:
+    before:
+    - 8-field contact form
+    - Replies go to spam
+    - Customer waits a day
+    - Lead goes cold
+    after:
+    - One-tap WhatsApp button
+    - Message already typed
+    - You reply in minutes
+    - Lead becomes a booking
+  word: WHATSAPP
+  caption: 'Forms feel like homework. A WhatsApp button feels like a chat.
+
+
+    Every site we build has click-to-chat with your number and a short message already filled in.
+
+
+    Form or WhatsApp: which would you rather use as a customer?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “WHATSAPP” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2026-12-31-pm.png
+- date: '2027-01-01'
+  time: '10:00'
+  slot: morning
+  theme: behind_scenes
+  card: You don't need 25 pages. You need these 5.
+  kicker: Why 5 pages
+  hook: You don't need 25 pages.
+  punch: You need these 5.
+  sub: This covers what almost every local customer looks for.
+  layout: list
+  visual:
+    items:
+    - Home
+    - Services and prices
+    - About and reviews
+    - Contact, map and WhatsApp
+  word: WEBSITE
+  caption: 'Home, Services, About, Reviews, Contact. That''s what most customers actually look for.
+
+
+    Fewer pages means faster, cheaper and easier to keep up to date.
+
+
+    Is there a page you think every business site must have? Tell us.
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “WEBSITE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2027-01-01-am.png
+- date: '2027-01-01'
+  time: '19:30'
+  slot: evening
+  theme: faq
+  card: '''Instagram or a website?'' Both. Here''s why.'
+  kicker: FAQ
+  hook: '''Instagram or a website?'''
+  punch: Both. Here's why.
+  sub: Instagram gets attention. A website gets trust and Google traffic.
+  layout: compare
+  visual:
+    before:
+    - Instagram
+    - Great for attention
+    - Reaches your followers
+    - You don't own the page
+    after:
+    - Website
+    - Builds trust
+    - Found by strangers on Google
+    - Fully yours forever
+  word: WEBSITE
+  caption: 'Instagram and a website do different jobs. Instagram gets attention. A website builds trust
+    and shows up on Google.
+
+
+    Most customers check your website before they call.
+
+
+    Which one do you spend more time on right now?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “WEBSITE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2027-01-01-pm.png
+- date: '2027-01-02'
+  time: '10:00'
+  slot: morning
+  theme: case_study
+  card: Parents compare 5 tutors. They call the one they trust.
+  kicker: Sample design · Tutor
+  hook: Parents compare 5 tutors.
+  punch: They call the one they trust.
+  sub: Results, reviews and a free demo class build that trust fast.
+  layout: phone
+  visual:
+    biz: Bright Minds Tutoring
+    tag: Maths and science, ages 10 to 18
+    color: '#5b3fd6'
+    button: Book a free demo class
+    notif: Demo class request
+    notif_sub: '"Grade 9 maths, Saturday?"'
+    time: 7:55 PM
+    items:
+    - - 1-to-1 class
+      - $20
+    - - Group class
+      - $10
+    stats:
+    - - Free demo button
+      - Parents try before they pay
+    - - Reviews on top
+      - Trust in seconds
+  word: TUTOR
+  caption: 'Parents don''t pick the cheapest tutor. They pick the one they trust.
+
+
+    This sample tutoring site shows subjects, fees, parent reviews and a free demo class button.
+
+
+    Teachers and tutors: how do new students usually find you?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “TUTOR” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2027-01-02-am.png
+- date: '2027-01-02'
+  time: '19:30'
+  slot: evening
+  theme: myth
+  card: '"Only big brands need websites." Small shops gain the most.'
+  kicker: Myth vs truth
+  hook: '"Only big brands need websites."'
+  punch: Small shops gain the most.
+  sub: Local customers search for exactly what small businesses offer.
+  layout: myth
+  visual:
+    myth: Websites are for big companies
+    truth: Shops, clinics, salons and tutors gain the most from one
+  word: WEBSITE
+  caption: 'Big brands are found anyway. Small businesses are the ones customers need help finding.
+
+
+    ''Bakery near me'', ''tutor near me'', ''dentist open now''. Those searches are made for small businesses.
+
+
+    What would someone search to find your business?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “WEBSITE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2027-01-02-pm.png
+- date: '2027-01-03'
+  time: '10:00'
+  slot: morning
+  theme: founder
+  card: Booking an appointment. Which do you prefer?
+  kicker: This or that
+  hook: Booking an appointment.
+  punch: Which do you prefer?
+  sub: Tell us. It shapes how we build sites for our clients.
+  layout: poll
+  visual:
+    a: Call on the phone
+    b: Message on WhatsApp
+    c: Book online
+  word: BOOKING
+  caption: 'When you book a haircut, a doctor or a table, how do you prefer to do it?
+
+
+    A) Call
+
+    B) WhatsApp
+
+    C) Book online
+
+
+    Comment A, B or C 👇
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “BOOKING” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2027-01-03-am.png
+- date: '2027-01-03'
+  time: '19:30'
+  slot: evening
+  theme: offer
+  card: No hidden fees. Here's what it costs.
+  kicker: Prices
+  hook: No hidden fees.
+  punch: Here's what it costs.
+  sub: You always get a fixed quote before we start. Never a surprise bill.
+  layout: list
+  visual:
+    items:
+    - 'Website: from $199'
+    - 'Store or bookings: from $599'
+    - 'App: from $1,999'
+    - 'Care plan: $29 a month'
+  word: PRICE
+  caption: 'We put our prices in public because you deserve to know before you call.
+
+
+    Website from $199, online store or bookings from $599, app from $1,999. Fixed quote before we start.
+
+
+    Which one does your business need right now?
+
+
+    💾 Save this for later. 📤 Send it to a business owner who needs it.
+
+    DM “PRICE” here or WhatsApp us: https://wa.me/919907155437
+
+
+    #smallbusiness #webdesign #websitedesign #smallbusinessowner #entrepreneur'
+  image: cards/2027-01-03-pm.png
