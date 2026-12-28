@@ -37,7 +37,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .sum{background:var(--soft);border-radius:10px;padding:14px 16px;margin:0 0 16px}.sum div{display:flex;justify-content:space-between;gap:16px}
 .sum span:last-child{flex:none}
 .sum .tot{font-weight:800;border-top:1px solid #9fcfb7;margin-top:6px;padding-top:6px}
-.best .b{width:100%}.ex{font-size:14.5px;color:var(--mute)}.t{font-weight:600}
+.best .b{width:100%}.ex{font-size:14.5px;color:var(--mute)}.t{font-weight:600}.fc{font-weight:600;background:var(--soft);border-radius:8px;padding:8px 12px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 article{border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column}
 article ul{flex:1}.pr{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}.for{color:var(--mute)}.plus{font-weight:600;margin-bottom:4px}
@@ -75,6 +75,7 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <div class="sum"><div><span>{{below_name}} plan</span><span>{{below_price}}</span></div><div><span>Care plan, {{care_months}} months at {{care_month}}</span><span>{{care_total}}</span></div><div><span>Bought separately</span><span>{{separate}}</span></div><div class="tot"><span>You save with {{top_name}}</span><span>{{saving}}</span></div></div>
 <p class="plus">Everything in {{below_name}}, plus:</p>
 {{top_adds}}
+{{top_changes}}
 <p class="t">Ready in {{top_days}}</p>
 {{top_extra}}
 <a class="b" href="{{top_cta}}">Choose {{top_name}} on WhatsApp</a>
@@ -115,6 +116,7 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <section style="padding-top:0">
 <h2>Common questions</h2>
 <details><summary>How do I pay?</summary><p>{{terms}}</p></details>
+<details><summary>What is a round of free changes?</summary><p>You check the preview and send us one list of everything you want changed, such as text, photos, colours or layout. We make all of it. That is one round. Rounds are used before the website goes live. New pages or features that are not in your plan are quoted first.</p></details>
 <details><summary>What happens after the first year of Premium?</summary><p>Your website stays yours. You can continue the Care plan at {{care_month}} a month, which covers hosting, backups and small edits, or arrange your own hosting.</p></details>
 <details><summary>Can I add the Care plan to a smaller plan?</summary><p>Yes, at {{care_month}} a month. It then covers your hosting too.</p></details>
 <details><summary>Do I own the website?</summary><p>Yes. After the final payment, the website, its content and the domain belong to you.</p></details>

@@ -9,7 +9,7 @@
 **Extra notes from our call:** {notes}
 
 ## Timeline
-About {tier_days} from the day the advance arrives. You get a preview link to check on your phone, plus {rounds} of changes.
+About {tier_days} from the day the advance arrives. You get a preview link to check on your phone, plus {rounds} of free changes.
 
 ## Price
 | | |

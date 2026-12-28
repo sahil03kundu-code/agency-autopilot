@@ -30,6 +30,7 @@ def draft(client, tier_id, price, notes="", currency=None):
     inr = lambda n: money(n, cur)  # noqa: E731
     if not (lo <= price <= hi):
         print(f"Note: {inr(price)} is outside your {t['name']} range {inr(lo)}–{inr(hi)}.")
+    n = t.get("free_changes", 2)
     ai = ("We use AI tools to speed up design and coding; a person reviews and tests everything before you see it."
           if c["company"].get("open_about_ai") else "")
     tpl = (ROOT / "templates/proposal.md").read_text(encoding="utf-8")
@@ -37,7 +38,7 @@ def draft(client, tier_id, price, notes="", currency=None):
                       "tier_days": t["days"], "includes": "\n".join(f"- {i}" for i in t["includes"]),
                       "notes": notes or "None", "price": inr(price), "half": inr(price - price // 2), "rest": inr(price // 2),
                       "payment_terms": c["payment_terms"], "care_name": care_name, "extras": extras,
-                      "rounds": {"starter": "one round", "premium": "three rounds"}.get(tier_id, "two rounds"),
+                      "rounds": f"{n} round{'s' if n > 1 else ''}",
                       "care.price": money(care["inr_month"] if cur == "INR" else care["price_month"], cur), "ai_line": ai})
 
 

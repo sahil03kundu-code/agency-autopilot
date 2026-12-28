@@ -58,25 +58,29 @@ care_plan:
 
 # Rupee plans for clients in India, shown at /india/ (built by agents/india.py). Fixed prices.
 # Each plan's own "adds" are listed on its card; every plan also has everything in the plans before it.
+# "free_changes" = rounds of changes included before launch.
 # "channels" switches on the matching question in the profit calculator.
 india_plans:
   - id: starter
     name: "Starter"
     price: 4999
+    free_changes: 1
     days: "3-5 days"
     for: "A small but complete website, with the 3 pages you choose."
-    adds: ["3 pages of your choice, such as Home, Services and Contact", "Photo gallery and a menu or price list", "WhatsApp, call and Google Maps buttons", "Enquiry form to your email", "QR code to print for your shop", "Works on every phone, 1 round of changes"]
+    adds: ["3 pages of your choice, such as Home, Services and Contact", "Photo gallery and a menu or price list", "WhatsApp, call and Google Maps buttons", "Enquiry form to your email", "QR code to print for your shop", "Works on every phone"]
     channels: [direct]
   - id: basic
     name: "Basic"
     price: 8999
+    free_changes: 2
     days: "5-7 days"
     for: "A full website that explains your services and helps Google find you."
-    adds: ["Up to 6 pages", "Basic Google search setup (SEO)", "Google Business Profile setup", "Instagram and Google review links", "2 rounds of changes"]
+    adds: ["Up to 6 pages", "Basic Google search setup (SEO)", "Google Business Profile setup", "Instagram and Google review links"]
     channels: [direct, search]
   - id: growth
     name: "Growth"
     price: 14999
+    free_changes: 2
     days: "2 weeks"
     for: "Takes bookings while you are busy or closed."
     adds: ["Up to 10 pages, custom design", "Online booking or appointment requests", "Edit text and photos yourself", "Visitor reports (analytics)"]
@@ -84,6 +88,7 @@ india_plans:
   - id: pro
     name: "Pro"
     price: 24999
+    free_changes: 2
     days: "3 weeks"
     for: "Sells and collects payment online."
     adds: ["Online store, up to 100 products", "UPI and card payments", "Order alerts and order list", "Discount coupons"]
@@ -91,9 +96,10 @@ india_plans:
   - id: premium
     name: "Premium"
     price: 39999
+    free_changes: 3
     days: "4 weeks"
     for: "The complete setup, looked after by us for a full year."
-    adds: ["12 months of Care plan: hosting, backups and 1 hour of edits a month", "Customer list with one-tap WhatsApp reminders and offers", "Second language, such as Hindi or Bengali", "Monthly report with what to improve next", "Priority support and 3 rounds of changes"]
+    adds: ["12 months of Care plan: hosting, backups and 1 hour of edits a month", "Customer list with one-tap WhatsApp reminders and offers", "Second language, such as Hindi or Bengali", "Monthly report with what to improve next", "Priority support"]
     channels: [direct, search, booking, orders, repeat]
     care_months: 12          # included in the price, so hosting is not extra in year one
 
