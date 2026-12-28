@@ -16,7 +16,7 @@ About {tier_days} from the day the advance arrives. You get a preview link to ch
 |---|---|
 | {tier_name} | **{price}** |
 | 50% advance to start | {half} |
-| 50% before handover | {half} |
+| 50% before handover | {rest} |
 
 {payment_terms} Taxes extra where applicable.
 

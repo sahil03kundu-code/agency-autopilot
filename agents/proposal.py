@@ -35,7 +35,7 @@ def draft(client, tier_id, price, notes="", currency=None):
     tpl = (ROOT / "templates/proposal.md").read_text(encoding="utf-8")
     return fill(tpl, {"client": client, "date": today().strftime("%d %b %Y"), "tier_name": t["name"],
                       "tier_days": t["days"], "includes": "\n".join(f"- {i}" for i in t["includes"]),
-                      "notes": notes or "None", "price": inr(price), "half": inr(price / 2),
+                      "notes": notes or "None", "price": inr(price), "half": inr(price - price // 2), "rest": inr(price // 2),
                       "payment_terms": c["payment_terms"], "care_name": care_name, "extras": extras,
                       "rounds": {"starter": "one round", "premium": "three rounds"}.get(tier_id, "two rounds"),
                       "care.price": money(care["inr_month"] if cur == "INR" else care["price_month"], cur), "ai_line": ai})
