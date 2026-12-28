@@ -165,7 +165,18 @@ india_extras:
   - {name: "SMS or OTP messages, delivery and courier", cost: "Charged by the provider you choose", note: "Only if your store uses them."}
   - {name: "Ads, logo, photo shoots, paid plugins", cost: "Quoted separately", note: "Only if you ask for them. Your ad budget goes directly to Google or Meta."}
 # First-year amounts the profit calculator deducts (typical list price including 18% GST).
-india_running: {hosting_year: 6400, domain_year: 1800, gateway_percent: 2.36, hosting_range: [3500, 8000], domain_range: [900, 1500]}
+india_running:
+  gateway_percent: 2.36
+  items:
+    - {name: "Hosting, which keeps your website online", short: "hosting", range: [3500, 8000], typical: 6400, care: true}
+    - {name: "Domain, which is your web address", short: "domain name", range: [900, 1500], typical: 1800}
+# Profit calculator questions: [key, text, who has it, example number]
+india_calc:
+  - [direct, "message or call from your link", "All plans", 6]
+  - [search, "find you on Google", "Basic and above", 5]
+  - [booking, "book when you are busy or closed", "Growth and above", 5]
+  - [orders, "order and pay online", "Pro and above", 8]
+  - [repeat, "come back after a reminder", "Premium only", 8]
 
 payment_terms: "50% advance to start, 50% before handover. Card, PayPal, Wise, UPI or bank transfer via a secure payment link."
 

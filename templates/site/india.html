@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website plans for India</title>
-<meta name="description" content="{{count}} fixed-price website plans for businesses in India, from {{from}}. See what is included, what costs extra, and which plan pays you back most.">
+<title>{{t_title}}</title>
+<meta name="description" content="{{count}} fixed-price {{t_kind}} plans for businesses in India, from {{from}}. See what is included, what costs extra, and which plan pays you back most.">
 <link rel="icon" href="{{favicon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
@@ -27,6 +27,7 @@ header{background:var(--d);color:#fff}.logo{display:inline-flex;align-items:cent
 .logo svg{width:58px;height:58px;flex:none}.logo span{display:grid;line-height:1.15}
 .logo b{font-size:25px;font-weight:800;letter-spacing:-.025em}.logo i{font-style:normal;font-weight:400;opacity:.8}
 .logo small{font-size:15px;margin-top:3px;opacity:.9}
+.top nav.tabs{display:flex;gap:8px;margin:0 0 20px}.top nav.tabs a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:8px 18px;border:1.5px solid #fff;border-radius:8px}.top nav.tabs a[aria-current]{background:#fff;color:var(--ink)}
 .ct{line-height:1.9;overflow-wrap:anywhere}.ct a{color:inherit}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
 .top{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -78,23 +79,23 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 </head>
 <body>
 <header>
-<div><a class="logo" href="../">{{logo}}</a></div>
+<div><a class="logo" href="{{root}}">{{logo}}</a></div>
 <div class="top">
 <div>
-<h1>Website plans for Indian businesses, from {{from}}</h1>
+{{tabs}}<h1>{{t_h1}}, from {{from}}</h1>
 <p class="lead">We are a new studio, so these are low launch prices. Every price is fixed, and every plan says what costs extra.</p>
-<p class="lead"><b>See it before you pay.</b> We design your home page free within 24 hours. If you don't like it, you owe nothing.</p>
+<p class="lead"><b>See it before you pay.</b> {{t_free}} If you don't like it, you owe nothing.</p>
 <a class="b" style="margin-bottom:18px" href="{{mockup}}">Get my free design</a>
-<nav><a href="#choose">Help me choose</a><a href="#plans">See all {{count}} plans</a><a href="../#work">Sample designs</a><a href="#profit">Calculate my profit</a><a href="#extra">What costs extra</a></nav>
+<nav><a href="#choose">Help me choose</a><a href="#plans">See all {{count}} plans</a>{{t_samples}}<a href="#profit">Calculate my profit</a><a href="#extra">What costs extra</a></nav>
 </div>
 <div class="best">
 <div class="hd"><h2>{{top_name}}</h2><span class="big">{{top_price}}</span></div>
 <p>{{top_for}}</p>
-<div class="sum"><div><span>{{below_name}} plan</span><span>{{below_price}}</span></div><div><span>Care plan, {{care_months}} months at {{care_month}}</span><span>{{care_total}}</span></div><div><span>Bought separately</span><span>{{separate}}</span></div><div class="tot"><span>You save with {{top_name}}</span><span>{{saving}}</span></div></div>
+<div class="sum">{{sum_rows}}<div><span>Bought separately</span><span>{{separate}}</span></div><div class="tot"><span>You save with {{top_name}}</span><span>{{saving}}</span></div></div>
 <p class="plus">Everything in {{below_name}}, plus:</p>
 {{top_adds}}
 {{top_changes}}
-<p class="t">Ready in {{top_days}}</p>
+<p class="t">{{top_ready}}</p>
 {{top_extra}}
 <a class="b" href="#{{top_id}}">See {{top_name}} details</a>
 </div>
@@ -102,12 +103,12 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 </header>
 <section id="choose">
 <h2>Not sure which plan you need?</h2>
-<p class="lead">Tap your business, then tick what you want your website to do. We'll show the smallest plan that covers it.</p>
+<p class="lead">{{t_choose}}</p>
 <div class="calc">
 <div>
 <p class="plus">My business is a…</p>
 <div class="biz">{{biz}}</div>
-<p class="plus" style="margin-top:22px">I want my website to…</p>
+<p class="plus" style="margin-top:22px">{{t_want}}</p>
 <div class="needs">{{needs}}</div>
 </div>
 <div class="pick" id="pick" aria-live="polite"></div>
@@ -126,16 +127,12 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <label class="q" for="bill"><span>Average bill per customer (₹)</span><input id="bill" inputmode="numeric" value="1000"></label>
 <label class="q" for="margin"><span>Your profit from each bill (%)<small>After stock, staff and other costs</small></span><input id="margin" inputmode="numeric" value="40"></label>
 <p class="plus" style="margin-top:22px">Extra customers a month who…</p>
-<label class="q" for="direct"><span>message or call from your link<small>All plans</small></span><input id="direct" inputmode="numeric" value="6"></label>
-<label class="q" for="search"><span>find you on Google<small>Basic and above</small></span><input id="search" inputmode="numeric" value="5"></label>
-<label class="q" for="booking"><span>book when you are busy or closed<small>Growth and above</small></span><input id="booking" inputmode="numeric" value="5"></label>
-<label class="q" for="orders"><span>order and pay online<small>Pro and above</small></span><input id="orders" inputmode="numeric" value="8"></label>
-<label class="q" for="repeat"><span>come back after a reminder<small>Premium only</small></span><input id="repeat" inputmode="numeric" value="8"></label>
+{{questions}}
 </form>
 <div class="res" aria-live="polite">
 <p id="say"></p>
 <div id="rows"></div>
-<p class="ex">First-year estimate from the numbers you enter, not a promise of results. It takes off the plan price, typical hosting and domain costs, and about 2% + GST on online orders. Optional extras are not counted.</p>
+<p class="ex">First-year estimate from the numbers you enter, not a promise of results. It takes off the plan price, {{t_costs}}, and about 2% + GST on online orders. Optional extras are not counted.</p>
 </div>
 </div>
 </section>
@@ -147,31 +144,27 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <section style="padding-top:0">
 <h2>Common questions</h2>
 <details><summary>How do I pay?</summary><p>{{terms}} We send the QR code only from our WhatsApp number, +{{phone}}. Please don't pay on a QR code or UPI ID sent from any other number.</p></details>
-<details><summary>What is a round of free changes?</summary><p>You check the preview and send us one list of everything you want changed, such as text, photos, colours or layout. We make all of it. That is one round. Rounds are used before the website goes live. New pages or features that are not in your plan are quoted first.</p></details>
-<details><summary>What happens after the first year of Premium?</summary><p>Your website stays yours. You can continue the Care plan at {{care_month}} a month, which covers hosting, backups and small edits, or arrange your own hosting.</p></details>
-<details><summary>Can I add the Care plan to a smaller plan?</summary><p>Yes, at {{care_month}} a month. It then covers your hosting too.</p></details>
-<details><summary>Do I own the website?</summary><p>Yes. After the final payment, the website, its content and the domain belong to you.</p></details>
-<details><summary>What do you need from me?</summary><p>Your logo, about 10 photos, your services and prices, and your timings.</p></details>
+{{faq}}
 </section>
 <section class="end">
 <h2>Tell us about your business</h2>
-<p class="lead">We'll design your home page free and suggest the plan that fits, even if it's the smallest one.</p>
+<p class="lead">{{t_end}} and suggest the plan that fits, even if it's the smallest one.</p>
 <a class="b" style="background:var(--ink);color:#fff" href="{{mockup}}">Get my free design</a>
 </section>
-<footer><div class="in"><a class="logo" href="../">{{logo}}</a><span class="ct">{{emails}}<br><a href="https://wa.me/{{phone}}">WhatsApp +{{phone}}</a></span></div></footer>
+<footer><div class="in"><a class="logo" href="{{root}}">{{logo}}</a><span class="ct">{{emails}}<br><a href="https://wa.me/{{phone}}">WhatsApp +{{phone}}</a></span></div></footer>
 {{dialogs}}
 <script>
 {
-const D={{data}},$=i=>document.getElementById(i),ids=['bill','margin','direct','search','booking','orders','repeat'];
+const D={{data}},$=i=>document.getElementById(i),ids=['bill','margin',...D.keys];
 const rs=n=>(n<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
 const num=i=>Math.max(0,parseFloat($(i).value.replace(/[^\d.]/g,''))||0);
-try{const o=JSON.parse(localStorage.getItem('bn-calc')||'{}');ids.forEach(i=>{if(typeof o[i]==='string')$(i).value=o[i]})}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(D.store)||'{}');ids.forEach(i=>{if(typeof o[i]==='string')$(i).value=o[i]})}catch(e){}
 const draw=()=>{
   const bill=num('bill'),each=bill*Math.min(100,num('margin'))/100;
   const r=D.plans.map(p=>{
     const people=p.channels.reduce((a,c)=>a+num(c),0);
-    const month=people*each-(p.channels.includes('orders')?num('orders')*bill*D.run.gateway_percent/100:0);
-    const cost=p.price+D.run.domain_year+(p.care_months?0:D.run.hosting_year);
+    const month=people*each-(p.channels.includes('orders')?num('orders')*bill*D.gateway/100:0);
+    const cost=p.price+p.extra;
     return{name:p.name,people,cost,net:month*12-cost,back:month>0?Math.ceil(cost/month):0};
   });
   const best=r.reduce((a,b)=>b.net>a.net?b:a),max=Math.max(1,best.net);
@@ -192,9 +185,9 @@ const pick=()=>{
   const year=lower.price+D.care*12;
   let alt='';
   if(up)alt=`<p class="alt"><b>One step up: ${esc(up.name)}, ${rs(up.price-p.price)} more.</b> It adds ${esc(up.adds.slice(0,3).map(a=>/^(UPI|Google|WhatsApp|Instagram)/.test(a)?a:low(a)).join('; '))}. Choose it only if you will use these.</p>`;
-  else if(on.includes('care')&&lower!==p&&year<p.price)alt=`<p class="alt"><b>A cheaper way:</b> ${esc(lower.name)} with 12 months of Care plan costs ${rs(year)}. Premium is ${rs(p.price-year)} more and adds everything in Pro.</p>`;
-  const msg=`Hi ${D.company}, your website suggested the ${p.name} plan (${rs(p.price)}) for me.${biz?' My business: '+biz+'.':''} I want to: ${on.map(k=>low(D.needs[k].text)).join('; ')}. Is this the right plan?`;
-  $('pick').innerHTML=`<p style="margin:0">Best fit for you</p><h3>${esc(p.name)}</h3><p class="pr">${rs(p.price)}</p><p class="plus">This is the smallest plan that covers everything you ticked. You need it to:</p><ul>${why.map(w=>`<li>${esc(low(w))}</li>`).join('')}</ul><p class="t">Ready in ${esc(p.days)}</p><p class="ex">${p.care_months?'Domain name is extra. Hosting is included for '+p.care_months+' months.':'Hosting and domain name are extra.'}${at>=pi('pro')?' The payment gateway also takes a small fee.':''}</p>${alt}<a class="b" href="https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}">Check this with us on WhatsApp</a><a class="b line" href="#${p.id}">See ${esc(p.name)} details</a>`;
+  else if(on.includes('care')&&lower!==p&&year<p.price)alt=`<p class="alt"><b>A cheaper way:</b> ${esc(lower.name)} with 12 months of ${esc(D.careName)} costs ${rs(year)}. ${esc(p.name)} is ${rs(p.price-year)} more and adds everything in ${esc(D.plans[at-1].name)}.</p>`;
+  const msg=`Hi ${D.company}, your page suggested the ${p.name} plan (${rs(p.price)}) for me.${biz?' My business: '+biz+'.':''} I want to: ${on.map(k=>low(D.needs[k].text)).join('; ')}. Is this the right plan?`;
+  $('pick').innerHTML=`<p style="margin:0">Best fit for you</p><h3>${esc(p.name)}</h3><p class="pr">${rs(p.price)}</p><p class="plus">This is the smallest plan that covers everything you ticked. You need it to:</p><ul>${why.map(w=>`<li>${esc(low(w))}</li>`).join('')}</ul><p class="t">${esc(p.ready)}</p><p class="ex">${p.note}</p>${alt}<a class="b" href="https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}">Check this with us on WhatsApp</a><a class="b line" href="#${p.id}">See ${esc(p.name)} details</a>`;
 };
 document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
   const x=D.businesses[+b.dataset.b];biz=x.name;
@@ -209,7 +202,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 dlg.forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(location.hash==='#'+d.id)try{clear()}catch(e){}})});
 addEventListener('hashchange',show);show();
 pick();
-$('f').addEventListener('input',()=>{draw();try{localStorage.setItem('bn-calc',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}});
+$('f').addEventListener('input',()=>{draw();try{localStorage.setItem(D.store,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}});
 $('f').addEventListener('submit',e=>e.preventDefault());
 draw();
 }

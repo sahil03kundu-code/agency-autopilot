@@ -52,7 +52,8 @@ def main():
     if (ROOT / "samples").is_dir():  # portfolio demo sites, served at /work/
         shutil.copytree(ROOT / "samples", ROOT / "site/work", dirs_exist_ok=True)
     if cfg().get("india_plans"):
-        print(build_india())
+        for page in build_india():
+            print(page)
     draw_cards()
     print(build_pack(), "posts in the posting pack")
     print(out)
