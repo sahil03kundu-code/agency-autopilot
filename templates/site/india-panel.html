@@ -1,0 +1,70 @@
+<div data-p="{{id}}"{{hidden}}>
+<p class="lead"><b>See it before you pay.</b> {{t_free}} If you don't like it, you owe nothing.</p>
+<a class="b" style="margin-bottom:18px" href="{{mockup}}">Get my free design</a>
+<nav><a href="#{{k}}choose">Help me choose</a><a href="#{{k}}plans">See all {{count}} plans</a>{{t_samples}}<a href="#{{k}}profit">Calculate my profit</a><a href="#{{k}}extra">What costs extra</a></nav>
+</div>
+<!--split-->
+<div class="best" data-p="{{id}}"{{hidden}}>
+<div class="hd"><h2>{{top_name}}</h2><span class="big">{{top_price}}</span></div>
+<p>{{top_for}}</p>
+<div class="sum">{{sum_rows}}<div><span>Bought separately</span><span>{{separate}}</span></div><div class="tot"><span>You save with {{top_name}}</span><span>{{saving}}</span></div></div>
+<p class="plus">Everything in {{below_name}}, plus:</p>
+{{top_adds}}
+{{top_changes}}
+<p class="t">{{top_ready}}</p>
+{{top_extra}}
+<a class="b" href="#{{top_id}}">See {{top_name}} details</a>
+</div>
+<!--split-->
+<div data-p="{{id}}"{{hidden}}>
+<section id="{{k}}choose" class="choose">
+<h2>Not sure which plan you need?</h2>
+<p class="lead">{{t_choose}}</p>
+<div class="calc">
+<div>
+<p class="plus">My business is a…</p>
+<div class="biz">{{biz}}</div>
+<p class="plus" style="margin-top:22px">{{t_want}}</p>
+<div class="needs">{{needs}}</div>
+</div>
+<div class="pick" id="{{k}}pick" aria-live="polite"></div>
+</div>
+</section>
+<section id="{{k}}plans">
+<h2>Or pick a smaller plan</h2>
+<p class="lead">Each plan has everything in the one before it. Tap a plan to see every detail in simple words.</p>
+<div class="cards">{{cards}}</div>
+</section>
+<section id="{{k}}profit" class="profit">
+<h2>Which plan leaves you the most profit?</h2>
+<p class="lead">The numbers below are only an example. Change them to match your business. If you don't expect customers from one of these, type 0.</p>
+<div class="calc">
+<form id="{{k}}f">
+<label class="q" for="{{k}}bill"><span>Average bill per customer (₹)</span><input id="{{k}}bill" inputmode="numeric" value="1000"></label>
+<label class="q" for="{{k}}margin"><span>Your profit from each bill (%)<small>After stock, staff and other costs</small></span><input id="{{k}}margin" inputmode="numeric" value="40"></label>
+<p class="plus" style="margin-top:22px">Extra customers a month who…</p>
+{{questions}}
+</form>
+<div class="res" aria-live="polite">
+<p class="say" id="{{k}}say"></p>
+<div id="{{k}}rows"></div>
+<p class="ex">First-year estimate from the numbers you enter, not a promise of results. It takes off the plan price, {{t_costs}}, and about 2% + GST on online orders. Optional extras are not counted.</p>
+</div>
+</div>
+</section>
+<section id="{{k}}extra">
+<h2>What costs extra</h2>
+<p class="lead">These are not in the plan price. Most are charged by other companies. Amounts are typical prices in December 2026, mostly before GST, and can change. We confirm them with you before you pay anything.</p>
+<table>{{extras}}</table>
+</section>
+<section style="padding-top:0">
+<h2>Common questions</h2>
+<details><summary>How do I pay?</summary><p>{{terms}} We send the QR code only from our WhatsApp number, +{{phone}}. Please don't pay on a QR code or UPI ID sent from any other number.</p></details>
+{{faq}}
+</section>
+<section class="end">
+<h2>Tell us about your business</h2>
+<p class="lead">{{t_end}} and suggest the plan that fits, even if it's the smallest one.</p>
+<a class="b" style="background:var(--ink);color:#fff" href="{{mockup}}">Get my free design</a>
+</section>
+</div>

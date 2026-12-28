@@ -1,0 +1,129 @@
+# Rupee plans for Android apps, for clients in India. They share one page with the website plans: /india/ (built by agents/india.py).
+# Same layout as the india_* settings in business.yaml. Android only; iPhone is quoted separately.
+# live: false hides the app half of the page.
+live: true
+
+care: {name: "App Care", month: 3000}
+
+plans:
+  - id: app-lite
+    name: "App Lite"
+    price: 14999
+    free_changes: 1
+    days: "2 weeks"
+    for: "Your business as an app on your customer's phone."
+    adds: ["Android app with your name, logo and colours", "Up to 5 screens, such as Home, Services and Contact", "Photo gallery and price list", "WhatsApp, call and Google Maps buttons", "Main screens open without internet", "Play Store page: name, icon, pictures and description", "Privacy policy and Google's safety form"]
+    channels: [direct]
+  - id: app-booking
+    name: "App Booking"
+    price: 24999
+    free_changes: 2
+    days: "4 weeks"
+    for: "Customers log in, book and get reminders."
+    adds: ["Customer login with email or Google", "Booking by service, day and time", "Booking reminders on the phone", "Owner page to manage everything", "Send offers by notification"]
+    channels: [direct, booking]
+  - id: app-shop
+    name: "App Shop"
+    price: 39999
+    free_changes: 2
+    days: "6 weeks"
+    for: "Customers buy and pay inside your app."
+    adds: ["Up to 200 products with cart", "UPI and card payments", "Order tracking for the customer", "Order alerts and order list", "Discount coupons"]
+    channels: [direct, booking, orders]
+  - id: app-business
+    name: "App Business"
+    price: 59999
+    free_changes: 3
+    days: "8 weeks"
+    for: "Runs your team and brings customers back."
+    adds: ["Separate logins for your staff", "Staff screen to update each order or booking", "Loyalty points", "Refer a friend rewards", "Sales and booking reports"]
+    channels: [direct, booking, orders, loyalty]
+  - id: app-premium
+    name: "App Premium"
+    price: 79999
+    free_changes: 3
+    days: "10 weeks"
+    for: "App and website together, looked after by us for a full year."
+    adds: ["12 months of App Care: server, backups, Google's yearly update and 1 hour of edits a month", "Basic website plan, up to 6 pages", "Second language, such as Hindi or Bengali", "Monthly report with what to improve next", "Priority support"]
+    channels: [direct, booking, orders, loyalty, website]
+    care_months: 12
+    bundle: basic              # website plan from business.yaml that is included in the price
+
+explain:
+  "Android app with your name, logo and colours": "People find your business name on the Play Store, install it, and see your logo on their phone."
+  "Up to 5 screens, such as Home, Services and Contact": "A screen is one page inside the app. You tell us which ones matter most."
+  "Photo gallery and price list": "Your photos in one neat place, with your services or items and their prices."
+  "WhatsApp, call and Google Maps buttons": "One tap to message you, call you or get directions to your place."
+  "Main screens open without internet": "Your services, prices and contact details still open when the network is weak."
+  "Play Store page: name, icon, pictures and description": "This is the page people see before they install. We write it and make the pictures."
+  "Privacy policy and Google's safety form": "Google asks every app to say what information it collects. We prepare both, and you check that they are true for your business."
+  "Customer login with email or Google": "Customers sign in once, and the app remembers their bookings. This way needs no paid SMS codes."
+  "Booking by service, day and time": "People choose a service, day and time, even at night. You get the request and confirm it."
+  "Booking reminders on the phone": "The customer's phone shows a message before the booking, so fewer people forget. They must allow notifications."
+  "Owner page to manage everything": "Your own private page, opened with a login, to see bookings and change services, prices and timings."
+  "Send offers by notification": "Write a short message and send it to everyone who installed the app and allowed notifications."
+  "Up to 200 products with cart": "Each product gets a photo, price and Add to cart button. You can add or remove products yourself."
+  "UPI and card payments": "Customers pay in the app. The payment company sends the money to your bank account."
+  "Order tracking for the customer": "The customer sees each step, such as accepted, packed and delivered. It does not show a moving map."
+  "Order alerts and order list": "You get a message for each order, and see all orders in one list."
+  "Discount coupons": "Make codes such as DIWALI10 for your offers."
+  "Separate logins for your staff": "Each person gets their own login and sees only what they need."
+  "Staff screen to update each order or booking": "Your staff or delivery person marks the work as started or done, and the customer sees it."
+  "Loyalty points": "Customers collect points when they buy and use them for a discount. You decide the rules."
+  "Refer a friend rewards": "A customer shares a code. When a friend buys, both can get a reward that you choose."
+  "Sales and booking reports": "See your sales, bookings and best-selling items for each day and month."
+  "12 months of App Care: server, backups, Google's yearly update and 1 hour of edits a month": "We keep the app working, save copies of its data, update it for new Google rules, and make small changes for a full year."
+  "Basic website plan, up to 6 pages": "Our Basic website, so new people can find you on Google and then install the app. Its hosting is included for the same 12 months."
+  "Second language, such as Hindi or Bengali": "Customers can switch the app to the language they read best."
+  "Monthly report with what to improve next": "A short summary of installs, bookings and orders, with our suggestion for the next step."
+  "Priority support": "Your messages are answered before other clients' requests."
+
+chooser:
+  needs:
+    info: {text: "Show my services, prices and contact details", plan: app-lite}
+    book: {text: "Let customers book an appointment or table", plan: app-booking}
+    notify: {text: "Send offers and reminders to phones", plan: app-booking}
+    edit: {text: "Change prices and timings myself", plan: app-booking}
+    sell: {text: "Sell products and take payments in the app", plan: app-shop}
+    track: {text: "Let customers track their order", plan: app-shop}
+    staff: {text: "Give my staff their own logins", plan: app-business}
+    loyalty: {text: "Give loyalty points or referral rewards", plan: app-business}
+    language: {text: "Have the app in a second language", plan: app-premium}
+    care: {text: "Have someone look after the app for a year", plan: app-premium}
+  businesses:
+    - {name: "Doctor or clinic", usual: [info, book, notify]}
+    - {name: "Salon or spa", usual: [info, book, notify]}
+    - {name: "Restaurant or cafe", usual: [info, sell, track]}
+    - {name: "Shop", usual: [info, sell, track]}
+    - {name: "Coaching or classes", usual: [info, book, notify]}
+    - {name: "Home services", usual: [info, book]}
+    - {name: "Something else", usual: [info]}
+
+# Profit calculator questions: [key, text, who has it, example number]
+calc:
+  - [direct, "contact you from the app", "All plans", 6]
+  - [booking, "book in the app or after a reminder", "App Booking and above", 10]
+  - [orders, "order and pay in the app", "App Shop and above", 15]
+  - [loyalty, "come back for points or a referral", "App Business and above", 12]
+  - [website, "find you on Google", "App Premium only", 8]
+
+# What else the client pays in year one. from = first plan that needs it; care = covered by App Care.
+# range is before GST; typical (with GST) is what the calculator deducts.
+running:
+  gateway_percent: 2.36
+  items:
+    - {name: "Google Play account, paid to Google once", short: "Google Play account", range: [2200, 2600], typical: 2800, once: true}
+    - {name: "Server and database, which keep logins and orders working", short: "server", range: [7000, 12000], typical: 11300, from: app-booking, care: true}
+    - {name: "Domain name for the included website", short: "website domain name", range: [900, 1500], typical: 1800, from: app-premium}
+  yearly_update: 2999          # our price to update the app when Google's rules change; included in App Care
+
+extras:
+  - {name: "Google Play account", cost: "US$25 once, about ₹2,200 to ₹2,600", note: "Paid to Google with a card, in your name, so the app belongs to you. Google checks your ID."}
+  - {name: "Server and database", cost: "About ₹7,000 to ₹12,000 a year", note: "Not needed for App Lite. App Premium includes the first 12 months. A very busy app can need a bigger server."}
+  - {name: "Google's yearly update", cost: "₹2,999 a year", note: "Google raises its Android rules about once a year. An app that isn't updated can disappear for people with newer phones. Included in App Care."}
+  - {name: "Payment gateway", cost: "About 2% + GST per online payment", note: "Only from App Shop. The gateway deducts it from each payment. Some cards cost more."}
+  - {name: "SMS login codes (OTP)", cost: "About ₹0.15 to ₹0.45 per SMS, plus sender registration", note: "Optional. Login by email or Google needs no SMS."}
+  - {name: "Selling digital things", cost: "Google's own fee", note: "Only if you sell things used inside the app, such as online courses or subscriptions. Shop items, food and clinic visits are not charged this fee."}
+  - {name: "iPhone app", cost: "Quoted separately", note: "These plans are for Android phones. Apple also charges its own yearly fee."}
+  - {name: "Changes after handover", cost: "₹3,000 a month on App Care, or quoted per job", note: "Optional. App Premium includes the first 12 months. New features are always quoted first."}
+  - {name: "Live map tracking, ads, logo, photo shoots", cost: "Quoted separately", note: "Only if you ask for them."}
