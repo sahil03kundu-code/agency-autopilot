@@ -42,11 +42,11 @@ def details(c, plans, i, cta):
         rest = f"<details><summary>Also included: everything in {E(plans[i - 1]['name'])}</summary>{rest}</details>"
     adv, n = p["price"] - p["price"] // 2, p["free_changes"]
     steps = ["<b>See a free design.</b> Send us your business name on WhatsApp. We design your home page within 24 hours. No payment.",
-             f"<b>Say yes and pay half.</b> You pay {inr(adv)} to start, by UPI, card or bank transfer.",
+             f"<b>Say yes and pay half.</b> You pay {inr(adv)} to start. We send you a QR code on WhatsApp; scan it with any UPI app.",
              "<b>Send us your details.</b> We give you a simple list to fill in. You don't need any technical knowledge.",
              f"<b>Check it on your phone.</b> We send a private preview link. The website is ready in {E(p['days'])}, once we have your advance and details.",
              f"<b>Ask for changes.</b> You have {n} round{'s' if n > 1 else ''} of free changes. One round is one list of everything you want changed.",
-             f"<b>Pay the rest and go live.</b> You pay {inr(p['price'] // 2)}. We put the website online and hand it over to you"
+             f"<b>Pay the rest and go live.</b> You pay {inr(p['price'] // 2)} by UPI in the same way. We put the website online and hand it over to you"
              + (", with your login and a short guide." if has("growth") else ".")]
     need = ["Your logo, if you have one", "About 10 photos", "Your services and prices", "Your timings, address and phone number"]
     if has("pro"):
@@ -110,7 +110,7 @@ def build():
         "below_price": inr(below["price"]), "care_total": inr(care_total), "care_month": inr(care["inr_month"]),
         "care_months": str(top["care_months"]), "separate": inr(separate), "saving": inr(separate - top["price"]),
         "dialogs": "".join(details(c, plans, i, cta(p)) for i, p in enumerate(plans)), "top_id": top["id"],
-        "cards": cards, "biz": biz, "needs": needs, "extras": extras, "terms": E(c["payment_terms"]), "emails": "<br>".join(f'<a href="mailto:{E(m)}">{E(m)}</a>' for m in (co["email"], co.get("email_2")) if m), "phone": E(co["whatsapp"]),
+        "cards": cards, "biz": biz, "needs": needs, "extras": extras, "terms": E(c["payment_terms_india"]), "emails": "<br>".join(f'<a href="mailto:{E(m)}">{E(m)}</a>' for m in (co["email"], co.get("email_2")) if m), "phone": E(co["whatsapp"]),
         "mockup": wa(co, f'Hi {co["name"]}, please make a free home page design for my business. Business name and Instagram or website: '),
         "data": json.dumps(data).replace("<", "\\u003c"),
     }

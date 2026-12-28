@@ -169,6 +169,9 @@ india_running: {hosting_year: 6400, domain_year: 1800, gateway_percent: 2.36, ho
 
 payment_terms: "50% advance to start, 50% before handover. Card, PayPal, Wise, UPI or bank transfer via a secure payment link."
 
+# Clients in India pay by UPI only (used on the India page and in rupee-plan proposals).
+payment_terms_india: "50% advance to start, 50% before handover. Pay by UPI only: scan our QR code or pay to our UPI ID with any UPI app, such as Google Pay, PhonePe, Paytm or BHIM."
+
 # Automatic API posting. Off: you schedule the weekly pack yourself in Meta Business Suite.
 # Turn a channel on only after adding its keys (see README).
 channels:

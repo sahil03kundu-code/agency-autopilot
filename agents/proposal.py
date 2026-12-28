@@ -37,7 +37,8 @@ def draft(client, tier_id, price, notes="", currency=None):
     return fill(tpl, {"client": client, "date": today().strftime("%d %b %Y"), "tier_name": t["name"],
                       "tier_days": t["days"], "includes": "\n".join(f"- {i}" for i in t["includes"]),
                       "notes": notes or "None", "price": inr(price), "half": inr(price - price // 2), "rest": inr(price // 2),
-                      "payment_terms": c["payment_terms"], "care_name": care_name, "extras": extras,
+                      "payment_terms": c["payment_terms_india"] if t["id"] in [p["id"] for p in plans] else c["payment_terms"],
+                      "pay_step": "we'll send the UPI QR code for the advance" if t["id"] in [p["id"] for p in plans] else "we'll send the advance payment link", "care_name": care_name, "extras": extras,
                       "rounds": f"{n} round{'s' if n > 1 else ''}",
                       "care.price": money(care["inr_month"] if cur == "INR" else care["price_month"], cur), "ai_line": ai})
 

@@ -32,4 +32,4 @@ Your logo, about 10 photos, your services and prices, timings, and the domain lo
 Once the final payment is made, the website, its content and the domain belong to you.
 {ai_line}
 
-To go ahead, reply "Yes" and we'll send the advance payment link.
+To go ahead, reply "Yes" and {pay_step}.
