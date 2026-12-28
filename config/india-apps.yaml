@@ -1,7 +1,7 @@
-# Rupee plans for Android apps, for clients in India. Page: /india/apps/ (built by agents/india.py).
+# Rupee plans for Android apps, for clients in India. They share one page with the website plans: /india/ (built by agents/india.py).
 # Same layout as the india_* settings in business.yaml. Android only; iPhone is quoted separately.
-# live: false keeps the page off the website. Turn it on once a demo app works and the prices are agreed.
-live: false
+# live: false hides the app half of the page.
+live: true
 
 care: {name: "App Care", month: 3000}
 

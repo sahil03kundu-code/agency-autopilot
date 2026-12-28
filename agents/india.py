@@ -1,14 +1,11 @@
-"""Builds the rupee pricing pages for clients in India.
+"""Builds the rupee pricing page for clients in India: site/india/index.html, with a Website / Android app switch.
 
-Websites: site/india/index.html       from the india_* settings in config/business.yaml
-Apps:     site/india/apps/index.html  from config/india-apps.yaml, on the website only when it says live: true
-
-python agents/india.py          -> the pages that are live
-python agents/india.py --all    -> also pages that are not live yet, to preview them
+Website plans: the india_* settings in config/business.yaml
+App plans:     config/india-apps.yaml. live: false there hides the app half.
+Links: /india/#website and /india/#apps open one half, /india/#app-booking opens one plan.
 """
 import html
 import json
-import sys
 import urllib.parse
 
 from common import ROOT, cfg, inr, load_yaml
@@ -18,8 +15,8 @@ ROUND = ("What is a round of free changes?", "You check the preview and send us 
          "We make all of it. That is one round. Rounds are used before the {thing} goes live. New {parts} or features that are not in your plan are quoted first.")
 
 WEB = {
-    "path": "india", "root": "../", "store": "bn-calc", "thing": "website", "title": "Website plans for India", "kind": "website",
-    "h1": "Website plans for Indian businesses", "free": "We design your home page free within 24 hours.",
+    "id": "website", "k": "", "store": "bn-calc", "thing": "website", "kind": "Website",
+    "free": "We design your home page free within 24 hours.",
     "samples": '<a href="../#work">Sample designs</a>',
     "choose": "Tap your business, then tick what you want your website to do. We'll show the smallest plan that covers it.",
     "want": "I want my website to…", "costs": "typical hosting and domain costs", "end": "We'll design your home page free",
@@ -32,8 +29,8 @@ WEB = {
             ("What do you need from me?", "Your logo, about 10 photos, your services and prices, and your timings.")],
 }
 APP = {
-    "path": "india/apps", "root": "../../", "store": "bn-calc-app", "thing": "app", "title": "Android app plans for India", "kind": "Android app",
-    "h1": "Android app plans for Indian businesses", "free": "We design your app's home screen free within 24 hours.",
+    "id": "apps", "k": "apps-", "store": "bn-calc-app", "thing": "app", "kind": "Android app",
+    "free": "We design your app's home screen free within 24 hours.",
     "samples": "",
     "choose": "An app is best when customers come back often. If new people still need to find you, start with a website. "
               "Tap your business, then tick what you want your app to do. We'll show the smallest plan that covers it.",
@@ -66,8 +63,8 @@ def changes(p):
     return f'<p class="fc">{n} round{"s" if n > 1 else ""} of free changes</p>'
 
 
-class Page:
-    """One pricing page: its texts (t), settings and plans."""
+class Product:
+    """One half of the page: its texts (t), settings and plans."""
 
     def __init__(self, t, c, s):
         self.t, self.c, self.co, self.plans = t, c, c["company"], s["plans"]
@@ -173,14 +170,8 @@ class Page:
                 f"<h4>What we need from you</h4>{lis(self.needed(p))}{no}</div>"
                 f'<div class="df"><a class="b" href="{self.cta(p)}">Choose {E(p["name"])} on WhatsApp</a></div></dialog>')
 
-    def tabs(self, apps_live):
-        if not (self.app or apps_live):
-            return ""
-        web, app = ("../", "./") if self.app else ("./", "apps/")
-        cur = ' aria-current="page"'
-        return f'<nav class="tabs" aria-label="Plan type"><a href="{web}"{"" if self.app else cur}>Websites</a><a href="{app}"{cur if self.app else ""}>Android apps</a></nav>'
-
-    def build(self, apps_live):
+    def build(self, hidden):
+        """Returns the filled parts of india-panel.html, the plan dialogs and the data for the script."""
         c, co, t, plans, ch = self.c, self.co, self.t, self.plans, self.chooser
         top, below, month = plans[-1], plans[-2], self.care["month"]
         rows = [(f'{below["name"]} plan', below["price"]), (f'{self.care["name"]}, {top["care_months"]} months at {inr(month)}', month * top["care_months"])]
@@ -195,49 +186,67 @@ class Page:
             f'<a class="b line" href="#{p["id"]}">See {E(p["name"])} details</a></article>'
             for i, p in enumerate(plans[:-1]))
         words = {"thing": t["thing"], "parts": "screens" if self.app else "pages", "top": top["name"], "care": self.care["name"], "care_month": inr(month)}
-        data = {"plans": [{**{k: p.get(k) for k in ("id", "name", "price", "adds", "channels", "care_months")}, "ready": self.ready(p), "note": self.note(i),
+        data = {"k": t["k"], "plans": [{**{k: p.get(k) for k in ("id", "name", "price", "adds", "channels", "care_months")}, "ready": self.ready(p), "note": self.note(i),
                            "extra": sum(x["typical"] for x, inc in self.needs(i) if not inc)} for i, p in enumerate(plans)],
                 "gateway": self.run["gateway_percent"], "keys": [q[0] for q in self.calc], "store": t["store"], "needs": ch["needs"],
                 "businesses": ch["businesses"], "care": month, "careName": self.care["name"], "wa": co["whatsapp"], "company": co["name"]}
-        icon = (ROOT / "assets/icon.svg").read_text(encoding="utf-8").strip()
-        first, _, rest = co["name"].partition(" ")
-        byline = f'<small>{E(co["byline"])}</small>' if co.get("byline") else ""
         vals = {
-            "logo": icon.replace("<svg ", '<svg aria-hidden="true" ', 1) + f'<span><b>{E(first)} <i>{E(rest)}</i></b>{byline}</span>',
-            "favicon": "data:image/svg+xml," + urllib.parse.quote(icon), "tabs": self.tabs(apps_live), "root": t["root"],
-            **{f"t_{k}": E(t[k]) for k in ("title", "kind", "h1", "free", "choose", "want", "costs", "end")}, "t_samples": t["samples"],
-            "from": inr(plans[0]["price"]), "count": str(len(plans)),
+            "id": t["id"], "k": t["k"], "hidden": " hidden" if hidden else "",
+            **{f"t_{k}": E(t[k]) for k in ("free", "choose", "want", "costs", "end")}, "t_samples": t["samples"],
+            "count": str(len(plans)),
             "top_name": E(top["name"]), "top_price": inr(top["price"]), "top_for": E(top["for"]), "top_adds": lis(top["adds"]), "top_id": top["id"],
             "top_changes": changes(top), "top_ready": E(self.ready(top)), "top_extra": f'<p class="ex">{self.note(len(plans) - 1)}</p>', "below_name": E(below["name"]),
             "sum_rows": "".join(f"<div><span>{E(a)}</span><span>{inr(n)}</span></div>" for a, n in rows), "separate": inr(separate), "saving": inr(separate - top["price"]),
-            "cards": cards, "dialogs": "".join(self.details(i) for i in range(len(plans))),
+            "cards": cards,
             "biz": "".join(f'<button type="button" data-b="{i}" aria-pressed="false">{E(b["name"])}</button>' for i, b in enumerate(ch["businesses"])),
-            "needs": "".join(f'<label for="n-{k}"><input type="checkbox" id="n-{k}" data-n="{k}"><span>{E(n["text"])}</span></label>' for k, n in ch["needs"].items()),
-            "questions": "".join(f'<label class="q" for="{k}"><span>{E(q)}<small>{E(who)}</small></span><input id="{k}" inputmode="numeric" value="{n}"></label>' for k, q, who, n in self.calc),
+            "needs": "".join(f'<label for="{t["k"]}n-{k}"><input type="checkbox" id="{t["k"]}n-{k}" data-n="{k}"><span>{E(n["text"])}</span></label>' for k, n in ch["needs"].items()),
+            "questions": "".join(f'<label class="q" for="{t["k"]}{k}"><span>{E(q)}<small>{E(who)}</small></span><input id="{t["k"]}{k}" inputmode="numeric" value="{n}"></label>' for k, q, who, n in self.calc),
             "extras": "".join(f'<tr><th scope="row">{E(x["name"])}</th><td><b>{E(x["cost"])}</b><br>{E(x["note"])}</td></tr>' for x in self.extras),
             "faq": "\n".join(f"<details><summary>{E(q.format(**words))}</summary><p>{E(a.format(**words))}</p></details>" for q, a in t["faq"]),
             "terms": E(c["payment_terms_india"]), "phone": E(co["whatsapp"]),
-            "emails": "<br>".join(f'<a href="mailto:{E(m)}">{E(m)}</a>' for m in (co["email"], co.get("email_2")) if m),
-            "mockup": wa(co, f'Hi {co["name"]}, {t["mockup"]}'), "data": json.dumps(data).replace("<", "\\u003c"),
+            "mockup": wa(co, f'Hi {co["name"]}, {t["mockup"]}'),
         }
-        page = (ROOT / "templates/site/india.html").read_text(encoding="utf-8")
-        for k, v in vals.items():
-            page = page.replace("{{" + k + "}}", v)
-        out = ROOT / "site" / t["path"] / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page, encoding="utf-8")
-        return out
+        html_ = fill("india-panel.html", vals)
+        return html_.split("<!--split-->"), "".join(self.details(i) for i in range(len(plans))), data
 
 
-def build(everything=False):
+def fill(template, vals):
+    page = (ROOT / "templates/site" / template).read_text(encoding="utf-8")
+    for k, v in vals.items():
+        page = page.replace("{{" + k + "}}", v)
+    return page
+
+
+def build():
     c, a = cfg(), load_yaml("config/india-apps.yaml")
+    co = c["company"]
     web = {k: c[f"india_{k}"] for k in ("plans", "explain", "chooser", "running", "calc", "extras")}
     web["care"] = {"name": c["care_plan"]["name"], "month": c["care_plan"]["inr_month"]}
-    out = [Page(WEB, c, web).build(a["live"])]
-    if a["live"] or everything:
-        out.append(Page(APP, c, a).build(a["live"]))
+    products = [Product(WEB, c, web)] + ([Product(APP, c, a)] if a["live"] else [])
+    parts = [p.build(hidden=i > 0) for i, p in enumerate(products)]
+    switch = ""
+    if len(products) > 1:
+        switch = ('<div class="sw" role="group" aria-label="What do you need?">'
+                  + "".join(f'<button type="button" data-sw="{p.t["id"]}" aria-pressed="{"false" if i else "true"}">{p.t["kind"]}</button>' for i, p in enumerate(products))
+                  + f'</div><p class="lead">Want new customers to find you? Choose {products[0].t["kind"]}. Do your customers come back often? Choose {products[1].t["kind"]}.</p>')
+    icon = (ROOT / "assets/icon.svg").read_text(encoding="utf-8").strip()
+    first, _, rest = co["name"].partition(" ")
+    byline = f'<small>{E(co["byline"])}</small>' if co.get("byline") else ""
+    kinds = [products[0].t["kind"]] + [p.t["kind"] for p in products[1:]]
+    page = fill("india.html", {
+        "logo": icon.replace("<svg ", '<svg aria-hidden="true" ', 1) + f'<span><b>{E(first)} <i>{E(rest)}</i></b>{byline}</span>',
+        "favicon": "data:image/svg+xml," + urllib.parse.quote(icon), "root": "../", "kinds": " and ".join(kinds), "switch": switch,
+        "from": inr(min(p.plans[0]["price"] for p in products)), "phone": E(co["whatsapp"]),
+        "emails": "<br>".join(f'<a href="mailto:{E(m)}">{E(m)}</a>' for m in (co["email"], co.get("email_2")) if m),
+        "lefts": "".join(h[0] for h, _, _ in parts), "bests": "".join(h[1] for h, _, _ in parts), "bodies": "".join(h[2] for h, _, _ in parts),
+        "dialogs": "".join(d for _, d, _ in parts),
+        "data": json.dumps({p.t["id"]: d for p, (_, _, d) in zip(products, parts)}).replace("<", "\\u003c"),
+    })
+    out = ROOT / "site/india/index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
     return out
 
 
 if __name__ == "__main__":
-    print(*build("--all" in sys.argv), sep="\n")
+    print(build())

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{t_title}}</title>
-<meta name="description" content="{{count}} fixed-price {{t_kind}} plans for businesses in India, from {{from}}. See what is included, what costs extra, and which plan pays you back most.">
+<title>{{kinds}} plans for India</title>
+<meta name="description" content="{{kinds}} plans at fixed prices for businesses in India, from {{from}}. See what is included, what costs extra, and which plan pays you back most.">
 <link rel="icon" href="{{favicon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
@@ -27,7 +27,8 @@ header{background:var(--d);color:#fff}.logo{display:inline-flex;align-items:cent
 .logo svg{width:58px;height:58px;flex:none}.logo span{display:grid;line-height:1.15}
 .logo b{font-size:25px;font-weight:800;letter-spacing:-.025em}.logo i{font-style:normal;font-weight:400;opacity:.8}
 .logo small{font-size:15px;margin-top:3px;opacity:.9}
-.top nav.tabs{display:flex;gap:8px;margin:0 0 20px}.top nav.tabs a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:8px 18px;border:1.5px solid #fff;border-radius:8px}.top nav.tabs a[aria-current]{background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+.sw{display:flex;gap:4px;padding:4px;border:1.5px solid #fff;border-radius:12px;max-width:420px;margin:0 0 12px}.sw button{flex:1;font:600 17px "Plus Jakarta Sans",sans-serif;min-height:50px;padding:8px 12px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}.sw button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .ct{line-height:1.9;overflow-wrap:anywhere}.ct a{color:inherit}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
 .top{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -53,7 +54,7 @@ dl{margin:0}dt{font-weight:600}dd{margin:2px 0 14px;color:var(--mute)}
 .no li::before{border:0;background:var(--mute);width:12px;height:2.5px;top:16px;transform:none}
 .sum span:last-child{text-align:right}
 .df{padding:14px clamp(18px,4vw,32px) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}.df .b{width:100%}
-#choose{border-bottom:1px solid var(--rule)}
+.choose{border-bottom:1px solid var(--rule)}
 .biz{display:flex;flex-wrap:wrap;gap:10px}.biz button{font:600 16px "Plus Jakarta Sans",sans-serif;min-height:46px;padding:8px 16px;border:1.5px solid #6b8a7b;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
 .biz button[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}button:focus-visible{outline:3px solid var(--s);outline-offset:2px}
 .needs label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-bottom:1px solid var(--rule);cursor:pointer}
@@ -61,11 +62,11 @@ dl{margin:0}dt{font-weight:600}dd{margin:2px 0 14px;color:var(--mute)}
 .pick{background:var(--soft);border-radius:14px;padding:clamp(20px,3vw,32px)}.pick h3{font-size:27px;line-height:1.15;letter-spacing:-.02em}.pick .pr{font-size:38px}
 .pick .b{width:100%;margin-top:6px}.pick .alt{border-top:1px solid #9fcfb7;padding-top:14px;margin-top:4px}
 @media(min-width:821px){.pick{position:sticky;top:20px}}
-#profit{background:var(--soft)}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.profit{background:var(--soft)}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
 .q{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #b9dccb}
 .q small{display:block;font-size:14px;color:var(--mute)}
 input{font:600 16px "Plus Jakarta Sans",sans-serif;width:100%;min-height:46px;padding:8px 10px;border:1px solid #6b8a7b;border-radius:8px;background:#fff;color:var(--ink);text-align:right}
-.res{background:#fff;border-radius:14px;padding:clamp(18px,2.5vw,28px)}#say{font-size:21px;font-weight:800;line-height:1.3}
+.res{background:#fff;border-radius:14px;padding:clamp(18px,2.5vw,28px)}.say{font-size:21px;font-weight:800;line-height:1.3}
 .row{padding:9px 0}.row div{display:flex;justify-content:space-between;gap:12px}.row b{white-space:nowrap}.row small{font-size:14px;color:var(--mute)}
 .track{height:16px;background:#eef1ef;border-radius:4px;overflow:hidden;margin:4px 0}.track i{display:block;height:100%;background:#86b9a0}.win .track i{background:var(--s)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}th{width:36%;font-weight:600}
@@ -82,80 +83,20 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <div><a class="logo" href="{{root}}">{{logo}}</a></div>
 <div class="top">
 <div>
-{{tabs}}<h1>{{t_h1}}, from {{from}}</h1>
+<h1>{{kinds}} plans for Indian businesses, from {{from}}</h1>
 <p class="lead">We are a new studio, so these are low launch prices. Every price is fixed, and every plan says what costs extra.</p>
-<p class="lead"><b>See it before you pay.</b> {{t_free}} If you don't like it, you owe nothing.</p>
-<a class="b" style="margin-bottom:18px" href="{{mockup}}">Get my free design</a>
-<nav><a href="#choose">Help me choose</a><a href="#plans">See all {{count}} plans</a>{{t_samples}}<a href="#profit">Calculate my profit</a><a href="#extra">What costs extra</a></nav>
-</div>
-<div class="best">
-<div class="hd"><h2>{{top_name}}</h2><span class="big">{{top_price}}</span></div>
-<p>{{top_for}}</p>
-<div class="sum">{{sum_rows}}<div><span>Bought separately</span><span>{{separate}}</span></div><div class="tot"><span>You save with {{top_name}}</span><span>{{saving}}</span></div></div>
-<p class="plus">Everything in {{below_name}}, plus:</p>
-{{top_adds}}
-{{top_changes}}
-<p class="t">{{top_ready}}</p>
-{{top_extra}}
-<a class="b" href="#{{top_id}}">See {{top_name}} details</a>
-</div>
+{{switch}}{{lefts}}</div>
+{{bests}}
 </div>
 </header>
-<section id="choose">
-<h2>Not sure which plan you need?</h2>
-<p class="lead">{{t_choose}}</p>
-<div class="calc">
-<div>
-<p class="plus">My business is a…</p>
-<div class="biz">{{biz}}</div>
-<p class="plus" style="margin-top:22px">{{t_want}}</p>
-<div class="needs">{{needs}}</div>
-</div>
-<div class="pick" id="pick" aria-live="polite"></div>
-</div>
-</section>
-<section id="plans">
-<h2>Or pick a smaller plan</h2>
-<p class="lead">Each plan has everything in the one before it. Tap a plan to see every detail in simple words.</p>
-<div class="cards">{{cards}}</div>
-</section>
-<section id="profit">
-<h2>Which plan leaves you the most profit?</h2>
-<p class="lead">The numbers below are only an example. Change them to match your business. If you don't expect customers from one of these, type 0.</p>
-<div class="calc">
-<form id="f">
-<label class="q" for="bill"><span>Average bill per customer (₹)</span><input id="bill" inputmode="numeric" value="1000"></label>
-<label class="q" for="margin"><span>Your profit from each bill (%)<small>After stock, staff and other costs</small></span><input id="margin" inputmode="numeric" value="40"></label>
-<p class="plus" style="margin-top:22px">Extra customers a month who…</p>
-{{questions}}
-</form>
-<div class="res" aria-live="polite">
-<p id="say"></p>
-<div id="rows"></div>
-<p class="ex">First-year estimate from the numbers you enter, not a promise of results. It takes off the plan price, {{t_costs}}, and about 2% + GST on online orders. Optional extras are not counted.</p>
-</div>
-</div>
-</section>
-<section id="extra">
-<h2>What costs extra</h2>
-<p class="lead">These are not in the plan price. Most are charged by other companies. Amounts are typical prices in December 2026, mostly before GST, and can change. We confirm them with you before you pay anything.</p>
-<table>{{extras}}</table>
-</section>
-<section style="padding-top:0">
-<h2>Common questions</h2>
-<details><summary>How do I pay?</summary><p>{{terms}} We send the QR code only from our WhatsApp number, +{{phone}}. Please don't pay on a QR code or UPI ID sent from any other number.</p></details>
-{{faq}}
-</section>
-<section class="end">
-<h2>Tell us about your business</h2>
-<p class="lead">{{t_end}} and suggest the plan that fits, even if it's the smallest one.</p>
-<a class="b" style="background:var(--ink);color:#fff" href="{{mockup}}">Get my free design</a>
-</section>
+{{bodies}}
 <footer><div class="in"><a class="logo" href="{{root}}">{{logo}}</a><span class="ct">{{emails}}<br><a href="https://wa.me/{{phone}}">WhatsApp +{{phone}}</a></span></div></footer>
 {{dialogs}}
 <script>
 {
-const D={{data}},$=i=>document.getElementById(i),ids=['bill','margin',...D.keys];
+const ALL={{data}};
+const start=(D,k)=>{
+const $=i=>document.getElementById(k+i),ids=['bill','margin',...D.keys],root=$('choose');
 const rs=n=>(n<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
 const num=i=>Math.max(0,parseFloat($(i).value.replace(/[^\d.]/g,''))||0);
 try{const o=JSON.parse(localStorage.getItem(D.store)||'{}');ids.forEach(i=>{if(typeof o[i]==='string')$(i).value=o[i]})}catch(e){}
@@ -189,22 +130,29 @@ const pick=()=>{
   const msg=`Hi ${D.company}, your page suggested the ${p.name} plan (${rs(p.price)}) for me.${biz?' My business: '+biz+'.':''} I want to: ${on.map(k=>low(D.needs[k].text)).join('; ')}. Is this the right plan?`;
   $('pick').innerHTML=`<p style="margin:0">Best fit for you</p><h3>${esc(p.name)}</h3><p class="pr">${rs(p.price)}</p><p class="plus">This is the smallest plan that covers everything you ticked. You need it to:</p><ul>${why.map(w=>`<li>${esc(low(w))}</li>`).join('')}</ul><p class="t">${esc(p.ready)}</p><p class="ex">${p.note}</p>${alt}<a class="b" href="https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}">Check this with us on WhatsApp</a><a class="b line" href="#${p.id}">See ${esc(p.name)} details</a>`;
 };
-document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
+root.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
   const x=D.businesses[+b.dataset.b];biz=x.name;
-  document.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  root.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o===b));
   keys.forEach(k=>box(k).checked=x.usual.includes(k));pick();
 }));
 keys.forEach(k=>box(k).addEventListener('change',pick));
-const dlg=[...document.querySelectorAll('dialog')];
-const clear=()=>history.replaceState(null,'',location.pathname+location.search);
-const show=()=>{const d=dlg.find(x=>'#'+x.id===location.hash);dlg.forEach(x=>{if(x!==d&&x.open)x.close()});if(d&&!d.open){d.showModal();d.querySelector('.db').scrollTop=0}};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&dlg.some(x=>'#'+x.id===a.getAttribute('href'))){e.preventDefault();location.hash=a.getAttribute('href');show()}});
-dlg.forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(location.hash==='#'+d.id)try{clear()}catch(e){}})});
-addEventListener('hashchange',show);show();
 pick();
 $('f').addEventListener('input',()=>{draw();try{localStorage.setItem(D.store,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}});
 $('f').addEventListener('submit',e=>e.preventDefault());
 draw();
+};
+Object.values(ALL).forEach(D=>start(D,D.k));
+const dlg=[...document.querySelectorAll('dialog')];
+const clear=()=>history.replaceState(null,'',location.pathname+location.search);
+const kinds=Object.keys(ALL);
+const sw=p=>{document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===p))};
+const kindOf=h=>kinds.find(p=>h==='#'+p||ALL[p].plans.some(x=>'#'+x.id===h)||document.querySelector(`[data-p="${p}"] `+(/^#[\w-]+$/.test(h)?h:'#none')));
+const show=()=>{const p=kindOf(location.hash);if(p)sw(p);const d=dlg.find(x=>'#'+x.id===location.hash);dlg.forEach(x=>{if(x!==d&&x.open)x.close()});if(d&&!d.open){d.showModal();d.querySelector('.db').scrollTop=0}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&dlg.some(x=>'#'+x.id===a.getAttribute('href'))){e.preventDefault();location.hash=a.getAttribute('href');show()}});
+dlg.forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(location.hash==='#'+d.id)try{clear()}catch(e){}})});
+document.querySelectorAll('[data-sw]').forEach(b=>b.addEventListener('click',()=>{sw(b.dataset.sw);try{history.replaceState(null,'','#'+b.dataset.sw)}catch(e){}}));
+const first=location.hash;addEventListener('hashchange',show);show();
+if(first&&kindOf(first)&&!dlg.some(d=>d.open))document.getElementById(first.slice(1))?.scrollIntoView();
 }
 </script>
 </body>
