@@ -88,7 +88,7 @@ class Product:
         if "orders" in p["channels"]:
             out.append("payment gateway fee")
         free = "".join(f' {x["short"].capitalize()} is included for {p["care_months"]} months.' for x, inc in self.needs(i) if inc)
-        return f'<b>Extra:</b> {", ".join(out)}, GST if applicable.{free}'
+        return f'<b>Extra:</b> {", ".join(out)}{", GST" if self.co["gst_registered"] else ""}.{free}'
 
     def cta(self, p):
         return wa(self.co, f'Hi {self.co["name"]}, I am interested in the {p["name"]} plan ({inr(p["price"])}) for my business.')
@@ -140,7 +140,7 @@ class Product:
             s = f"From the second year you pay only for hosting and domain, about {inr(lo)} to {inr(hi)} a year."
         if "orders" in p["channels"]:
             s += " The payment company also keeps about 2% + GST of each online payment."
-        return s + " GST is extra if applicable."
+        return s + (" GST is extra." if self.co["gst_registered"] else " We don't charge GST on our price.")
 
     def details(self, i):
         """The full plain-words view of one plan, opened from its card (or by a link such as /india/#growth)."""

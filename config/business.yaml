@@ -10,6 +10,7 @@ company:
   niche_singular: "small business"   # CHANGE-ME with niche
   owner: "Sahil"
   byline: "by Sahil Kundu"           # shown with the logo on the India plans page; "" hides it
+  gst_registered: false              # set to true only after GST registration; India plans then say GST is extra
   email: "buildnest.stu@gmail.com"
   email_2: "sahil03kundu@gmail.com"  # second contact, shown on the India plans page; "" hides it
   instagram: "build.nest.studio"     # handle without @

@@ -18,7 +18,7 @@ About {tier_days} from the day the advance arrives. You get a preview link to ch
 | 50% advance to start | {half} |
 | 50% before handover | {rest} |
 
-{payment_terms} Taxes extra where applicable.
+{payment_terms} {tax_line}
 
 Optional: {care_name} at {care.price}/month (hosting, backups, small edits).
 
