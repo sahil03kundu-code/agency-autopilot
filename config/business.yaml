@@ -99,9 +99,12 @@ india_plans:
 india_extras:
   - {name: "Domain name (yourshop.in or .com)", cost: "About ₹900 to ₹1,500 a year", note: "Registered in your name. First-year offers can be cheaper."}
   - {name: "Hosting", cost: "About ₹3,500 to ₹8,000 a year", note: "Extra on Starter, Basic, Growth and Pro. Premium includes the first 12 months."}
-  - {name: "Payment gateway", cost: "About 2% + GST per online payment", note: "Only on Pro and Premium. The gateway deducts it from each payment."}
+  - {name: "Payment gateway", cost: "About 2% + GST per online payment", note: "Only on Pro and Premium. The gateway deducts it from each payment. Some cards, such as Amex, business and foreign cards, cost about 3% + GST or more."}
   - {name: "Business email (you@yourshop.in)", cost: "From about ₹540 per user a month", note: "Optional. Google Workspace price; a free Gmail address also works."}
   - {name: "Bulk or automatic WhatsApp messages", cost: "About ₹0.12 to ₹0.86 per message + GST", note: "Optional. Meta's charge, plus any provider fee. One-tap reminders you send yourself are free."}
+  - {name: "Changes after handover", cost: "₹2,500 a month on the Care plan, or quoted per job", note: "Optional. Premium includes the first 12 months. New features are always quoted first."}
+  - {name: "Bigger hosting", cost: "Depends on the hosting company", note: "Only if your visitors or products outgrow the normal hosting plan."}
+  - {name: "SMS or OTP messages, delivery and courier", cost: "Charged by the provider you choose", note: "Only if your store uses them."}
   - {name: "Ads, logo, photo shoots, paid plugins", cost: "Quoted separately", note: "Only if you ask for them. Your ad budget goes directly to Google or Meta."}
 # First-year amounts the profit calculator deducts (typical list price including 18% GST).
 india_running: {hosting_year: 6400, domain_year: 1800, gateway_percent: 2.36}
