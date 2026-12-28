@@ -103,6 +103,33 @@ india_plans:
     channels: [direct, search, booking, orders, repeat]
     care_months: 12          # included in the price, so hosting is not extra in year one
 
+# Plain-words explanation of every feature above, shown when a client opens a plan.
+# The key must match the text in "adds" exactly; the build stops if one is missing.
+india_explain:
+  "3 pages of your choice, such as Home, Services and Contact": "A page is one screen of your website that people can open from the menu. You tell us which 3 matter most."
+  "Photo gallery and a menu or price list": "Your photos in one neat place, with your services or items and their prices."
+  "WhatsApp, call and Google Maps buttons": "One tap to message you, call you or get directions to your place."
+  "Enquiry form to your email": "People type their name, number and question. It arrives in your email."
+  "QR code to print for your shop": "Put it on your counter, card or bill. People scan it and your website opens."
+  "Works on every phone": "The text, photos and buttons fit every phone, tablet and computer screen."
+  "Up to 6 pages": "Room for more, such as About us, a page for each main service, and common questions."
+  "Basic Google search setup (SEO)": "We add the titles and descriptions Google reads, and send your website to Google. Nobody can promise the first position."
+  "Google Business Profile setup": "This is the free box with your photo, timings and map that shows on Google. You own it; Google may ask you to verify it."
+  "Instagram and Google review links": "Visitors can follow you or leave a review in one tap."
+  "Up to 10 pages, custom design": "A design made around your business and colours, with space for more services."
+  "Online booking or appointment requests": "People choose a service, day and time, even at night. You get the request and confirm it."
+  "Edit text and photos yourself": "You get your own login to change timings, prices and photos. No coding."
+  "Visitor reports (analytics)": "See how many people visit and which pages they open."
+  "Online store, up to 100 products": "Each product gets a photo, price and Buy button. You can add or remove products yourself."
+  "UPI and card payments": "Customers pay on your website by UPI or card. The payment company sends the money to your bank account."
+  "Order alerts and order list": "You get a message for each order, and see all orders in one list."
+  "Discount coupons": "Make codes such as DIWALI10 for your offers."
+  "12 months of Care plan: hosting, backups and 1 hour of edits a month": "We keep the website online, save copies of it, and make small changes for you, for a full year."
+  "Customer list with one-tap WhatsApp reminders and offers": "Your customers in one list. Tap a name and a ready WhatsApp message opens for you to send. Message only people who agreed to it."
+  "Second language, such as Hindi or Bengali": "Visitors can switch the website to the language they read best."
+  "Monthly report with what to improve next": "A short summary of visits, bookings and orders, with our suggestion for the next step."
+  "Priority support": "Your messages are answered before other clients' requests."
+
 # "Help me choose" on the India page. Each need names the smallest plan that covers it; the tool
 # suggests the smallest plan that covers everything ticked. "usual" pre-ticks needs for that business.
 india_chooser:
@@ -138,7 +165,7 @@ india_extras:
   - {name: "SMS or OTP messages, delivery and courier", cost: "Charged by the provider you choose", note: "Only if your store uses them."}
   - {name: "Ads, logo, photo shoots, paid plugins", cost: "Quoted separately", note: "Only if you ask for them. Your ad budget goes directly to Google or Meta."}
 # First-year amounts the profit calculator deducts (typical list price including 18% GST).
-india_running: {hosting_year: 6400, domain_year: 1800, gateway_percent: 2.36}
+india_running: {hosting_year: 6400, domain_year: 1800, gateway_percent: 2.36, hosting_range: [3500, 8000], domain_range: [900, 1500]}
 
 payment_terms: "50% advance to start, 50% before handover. Card, PayPal, Wise, UPI or bank transfer via a secure payment link."
 
