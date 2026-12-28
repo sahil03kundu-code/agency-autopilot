@@ -98,7 +98,7 @@ india_plans:
 # Paid to other companies, never part of a plan price. Checked December 2026; recheck twice a year.
 india_extras:
   - {name: "Domain name (yourshop.in or .com)", cost: "About ₹900 to ₹1,500 a year", note: "Registered in your name. First-year offers can be cheaper."}
-  - {name: "Hosting", cost: "About ₹3,500 to ₹8,000 a year", note: "Extra on Starter, Basic, Growth and Pro. Premium includes the first 12 months."}
+  - {name: "Hosting", cost: "About ₹3,500 to ₹8,000 a year", note: "Includes the database that stores your bookings and orders. Extra on Starter, Basic, Growth and Pro. Premium includes the first 12 months."}
   - {name: "Payment gateway", cost: "About 2% + GST per online payment", note: "Only on Pro and Premium. The gateway deducts it from each payment. Some cards, such as Amex, business and foreign cards, cost about 3% + GST or more."}
   - {name: "Business email (you@yourshop.in)", cost: "From about ₹540 per user a month", note: "Optional. Google Workspace price; a free Gmail address also works."}
   - {name: "Bulk or automatic WhatsApp messages", cost: "About ₹0.12 to ₹0.86 per message + GST", note: "Optional. Meta's charge, plus any provider fee. One-tap reminders you send yourself are free."}
