@@ -9,7 +9,7 @@
 **Extra notes from our call:** {notes}
 
 ## Timeline
-About {tier_days} from the day the advance arrives. You get a preview link to check on your phone, plus two rounds of changes.
+About {tier_days} from the day the advance arrives. You get a preview link to check on your phone, plus {rounds} of changes.
 
 ## Price
 | | |
@@ -21,6 +21,9 @@ About {tier_days} from the day the advance arrives. You get a preview link to ch
 {payment_terms} Taxes extra where applicable.
 
 Optional: {care_name} at {care.price}/month (hosting, backups, small edits).
+
+## Not included in the price
+{extras}
 
 ## What we need from you
 Your logo, about 10 photos, your services and prices, timings, and the domain login if you already have one.

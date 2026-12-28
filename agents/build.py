@@ -42,7 +42,9 @@ def sections(s):
             + (f'<p>{E(x["desc"])}</p>' if x.get("desc") else "")
             + ("<ul>" + "".join(f"<li>{E(i)}</li>" for i in x["includes"]) + "</ul>" if x.get("includes") else "")
             + "</div>" for x in s["services"])
-        out.append(sec(s.get("services_title", "Services"), f'<div class="grid">{cards}</div>', sid="services"))
+        n = s.get("services_link")
+        note = f'<p style="margin:24px 0 0"><a href="{E(n["url"])}"><strong>{E(n["label"])}</strong></a></p>' if n else ""
+        out.append(sec(s.get("services_title", "Services"), f'<div class="grid">{cards}</div>' + note, sid="services"))
     if s.get("steps"):
         out.append(sec(s.get("steps_title", "How it works"),
                        '<ol class="steps">' + "".join(f"<li><strong>{E(a)}</strong><br>{E(b)}</li>" for a, b in s["steps"]) + "</ol>", soft=True))

@@ -54,6 +54,58 @@ care_plan:
   inr_month: 2500
   includes: ["Hosting and backups", "Up to 1 hour of edits a month", "Uptime checks"]
 
+# Rupee plans for clients in India, shown at /india/ (built by agents/india.py). Fixed prices.
+# Each plan's own "adds" are listed on its card; every plan also has everything in the plans before it.
+# "channels" switches on the matching question in the profit calculator.
+india_plans:
+  - id: starter
+    name: "Starter"
+    price: 5000
+    days: "3-5 days"
+    for: "A simple online presence to share on WhatsApp and Instagram."
+    adds: ["1 page website", "Works on every phone", "WhatsApp, call and Google Maps buttons", "1 round of changes"]
+    channels: [direct]
+  - id: basic
+    name: "Basic"
+    price: 12000
+    days: "5-7 days"
+    for: "A full website that explains your services and helps Google find you."
+    adds: ["Up to 5 pages", "Basic Google search setup (SEO)", "Google Business Profile setup", "Enquiry form to your email", "2 rounds of changes"]
+    channels: [direct, search]
+  - id: growth
+    name: "Growth"
+    price: 25000
+    days: "2 weeks"
+    for: "Takes bookings while you are busy or closed."
+    adds: ["Up to 10 pages, custom design", "Online booking or appointment requests", "Edit text and photos yourself", "Visitor reports (analytics)"]
+    channels: [direct, search, booking]
+  - id: pro
+    name: "Pro"
+    price: 45000
+    days: "3 weeks"
+    for: "Sells and collects payment online."
+    adds: ["Online store, up to 100 products", "UPI and card payments", "Order alerts and order list", "Discount coupons"]
+    channels: [direct, search, booking, orders]
+  - id: premium
+    name: "Premium"
+    price: 60000
+    days: "4 weeks"
+    for: "The complete setup, looked after by us for a full year."
+    adds: ["12 months of Care plan: hosting, backups and 1 hour of edits a month", "Customer list with one-tap WhatsApp reminders and offers", "Second language, such as Hindi or Bengali", "Monthly report with what to improve next", "Priority support and 3 rounds of changes"]
+    channels: [direct, search, booking, orders, repeat]
+    care_months: 12          # included in the price, so hosting is not extra in year one
+
+# Paid to other companies, never part of a plan price. Checked December 2026; recheck twice a year.
+india_extras:
+  - {name: "Domain name (yourshop.in or .com)", cost: "About ₹900 to ₹1,500 a year", note: "Registered in your name. First-year offers can be cheaper."}
+  - {name: "Hosting", cost: "About ₹3,500 to ₹8,000 a year", note: "Extra on Starter, Basic, Growth and Pro. Premium includes the first 12 months."}
+  - {name: "Payment gateway", cost: "About 2% + GST per online payment", note: "Only on Pro and Premium. The gateway deducts it from each payment."}
+  - {name: "Business email (you@yourshop.in)", cost: "From about ₹540 per user a month", note: "Optional. Google Workspace price; a free Gmail address also works."}
+  - {name: "Bulk or automatic WhatsApp messages", cost: "About ₹0.12 to ₹0.86 per message + GST", note: "Optional. Meta's charge, plus any provider fee. One-tap reminders you send yourself are free."}
+  - {name: "Ads, logo, photo shoots, paid plugins", cost: "Quoted separately", note: "Only if you ask for them. Your ad budget goes directly to Google or Meta."}
+# First-year amounts the profit calculator deducts (typical list price including 18% GST).
+india_running: {hosting_year: 6400, domain_year: 1800, gateway_percent: 2.36}
+
 payment_terms: "50% advance to start, 50% before handover. Card, PayPal, Wise, UPI or bank transfer via a secure payment link."
 
 # Automatic API posting. Off: you schedule the weekly pack yourself in Meta Business Suite.

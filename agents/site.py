@@ -1,6 +1,7 @@
 """Builds the company's own landing page into site/ from config/business.yaml, plus post image cards.
 Netlify / Cloudflare Pages run this on every push (build command in README)."""
 from build import render
+from india import build as build_india
 from cards import main as draw_cards
 from pack import build as build_pack
 import shutil
@@ -27,6 +28,7 @@ def agency_site():
         "quote_form": True,
         "bar_extra": [{"label": "Free quote", "url": "#quote"}],
         "services_title": "Simple, fixed prices", "services": services,
+        "services_link": {"label": "Business in India? See our rupee plans", "url": "india/"} if c.get("india_plans") else None,
         "steps_title": "How it works",
         "steps": [["Tell us about your business", "Fill the 1 minute form or WhatsApp us."],
                   ["20 minute call", "We understand what you need and send a fixed quote."],
@@ -49,6 +51,8 @@ def main():
     out.write_text(render(agency_site()), encoding="utf-8")
     if (ROOT / "samples").is_dir():  # portfolio demo sites, served at /work/
         shutil.copytree(ROOT / "samples", ROOT / "site/work", dirs_exist_ok=True)
+    if cfg().get("india_plans"):
+        print(build_india())
     draw_cards()
     print(build_pack(), "posts in the posting pack")
     print(out)

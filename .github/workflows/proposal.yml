@@ -5,8 +5,8 @@ on:
     inputs:
       issue: {description: "Lead issue number", required: true}
       client: {description: "Client / business name", required: true}
-      tier: {description: "launch, business or app", required: true, default: launch}
-      price: {description: "Price in rupees, numbers only", required: true}
+      tier: {description: "India: starter, basic, growth, pro, premium. Others: launch, business, app", required: true, default: launch}
+      price: {description: "Price, numbers only (rupees for the India plans, dollars for the others)", required: true}
       notes: {description: "Notes from the call", required: false}
 permissions: {contents: read, issues: write}
 jobs:
