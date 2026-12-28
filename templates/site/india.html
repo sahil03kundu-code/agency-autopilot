@@ -27,6 +27,7 @@ header{background:var(--d);color:#fff}.logo{display:inline-flex;align-items:cent
 .logo svg{width:58px;height:58px;flex:none}.logo span{display:grid;line-height:1.15}
 .logo b{font-size:25px;font-weight:800;letter-spacing:-.025em}.logo i{font-style:normal;font-weight:400;opacity:.8}
 .logo small{font-size:15px;margin-top:3px;opacity:.9}
+.ct{line-height:1.9;overflow-wrap:anywhere}.ct a{color:inherit}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
 .top{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
 .top .lead{margin-bottom:20px}.top nav{display:flex;flex-wrap:wrap;gap:8px 22px}.top nav a{color:#fff;padding:10px 0}
@@ -124,7 +125,7 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <p class="lead">We'll design your home page free and suggest the plan that fits, even if it's the smallest one.</p>
 <a class="b" style="background:var(--ink);color:#fff" href="{{mockup}}">Get my free design</a>
 </section>
-<footer><div class="in"><a class="logo" href="../">{{logo}}</a><span>{{email}}<br>WhatsApp +{{phone}}</span></div></footer>
+<footer><div class="in"><a class="logo" href="../">{{logo}}</a><span class="ct">{{emails}}<br><a href="https://wa.me/{{phone}}">WhatsApp +{{phone}}</a></span></div></footer>
 <script>
 {
 const D={{data}},$=i=>document.getElementById(i),ids=['bill','margin','direct','search','booking','orders','repeat'];

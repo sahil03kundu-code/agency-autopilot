@@ -55,7 +55,7 @@ def build():
         "top_days": E(top["days"]), "top_extra": extra_line(top), "top_cta": cta(top), "below_name": E(below["name"]),
         "below_price": inr(below["price"]), "care_total": inr(care_total), "care_month": inr(care["inr_month"]),
         "care_months": str(top["care_months"]), "separate": inr(separate), "saving": inr(separate - top["price"]),
-        "cards": cards, "extras": extras, "terms": E(c["payment_terms"]), "email": E(co["email"]), "phone": E(co["whatsapp"]),
+        "cards": cards, "extras": extras, "terms": E(c["payment_terms"]), "emails": "<br>".join(f'<a href="mailto:{E(m)}">{E(m)}</a>' for m in (co["email"], co.get("email_2")) if m), "phone": E(co["whatsapp"]),
         "mockup": wa(co, f'Hi {co["name"]}, please make a free home page design for my business. Business name and Instagram or website: '),
         "data": json.dumps(data).replace("<", "\\u003c"),
     }

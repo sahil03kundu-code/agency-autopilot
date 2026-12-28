@@ -11,6 +11,7 @@ company:
   owner: "Sahil"
   byline: "by Sahil Kundu"           # shown with the logo on the India plans page; "" hides it
   email: "buildnest.stu@gmail.com"
+  email_2: "sahil03kundu@gmail.com"  # second contact, shown on the India plans page; "" hides it
   instagram: "build.nest.studio"     # handle without @
   whatsapp: "919907155437"           # country code + number, digits only
   site_url: "https://buildnest-studio.netlify.app"   # your Netlify site link
