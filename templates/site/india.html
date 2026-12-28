@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website plans for India</title>
 <meta name="description" content="{{count}} fixed-price website plans for businesses in India, from {{from}}. See what is included, what costs extra, and which plan pays you back most.">
+<link rel="icon" href="{{favicon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
@@ -22,7 +23,11 @@ li::before{content:"";position:absolute;left:3px;top:11px;width:11px;height:6px;
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--s);color:var(--ink)}
 .b.line{background:#fff;border:2px solid var(--ink)}.b:hover{filter:brightness(.94)}
 a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--s);outline-offset:2px}
-header{background:var(--d);color:#fff}header a.home{color:#fff;font-weight:800;text-decoration:none}
+header{background:var(--d);color:#fff}.logo{display:inline-flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.logo svg{width:58px;height:58px;flex:none}.logo span{display:grid;line-height:1.15}
+.logo b{font-size:25px;font-weight:800;letter-spacing:-.025em}.logo i{font-style:normal;font-weight:400;opacity:.8}
+.logo small{font-size:15px;margin-top:3px;opacity:.9}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
 .top{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
 .top .lead{margin-bottom:20px}.top nav{display:flex;flex-wrap:wrap;gap:8px 22px}.top nav a{color:#fff;padding:10px 0}
 .best{background:#fff;color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,34px)}
@@ -54,7 +59,7 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 </head>
 <body>
 <header>
-<a class="home" href="../">{{company}}</a>
+<div><a class="logo" href="../">{{logo}}</a></div>
 <div class="top">
 <div>
 <h1>Website plans for Indian businesses, from {{from}}</h1>
@@ -119,7 +124,7 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <p class="lead">We'll design your home page free and suggest the plan that fits, even if it's the smallest one.</p>
 <a class="b" style="background:var(--ink);color:#fff" href="{{mockup}}">Get my free design</a>
 </section>
-<footer>{{company}} · {{email}} · WhatsApp +{{phone}}</footer>
+<footer><div class="in"><a class="logo" href="../">{{logo}}</a><span>{{email}}<br>WhatsApp +{{phone}}</span></div></footer>
 <script>
 {
 const D={{data}},$=i=>document.getElementById(i),ids=['bill','margin','direct','search','booking','orders','repeat'];

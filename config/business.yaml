@@ -9,6 +9,7 @@ company:
   niche: "small businesses"          # CHANGE-ME later to one niche, e.g. clinics
   niche_singular: "small business"   # CHANGE-ME with niche
   owner: "Sahil"
+  byline: "by Sahil Kundu"           # shown with the logo on the India plans page; "" hides it
   email: "buildnest.stu@gmail.com"
   instagram: "build.nest.studio"     # handle without @
   whatsapp: "919907155437"           # country code + number, digits only

@@ -44,7 +44,12 @@ def build():
         for i, p in enumerate(plans[:-1]))
     extras = "".join(f'<tr><th scope="row">{E(x["name"])}</th><td><b>{E(x["cost"])}</b><br>{E(x["note"])}</td></tr>' for x in c["india_extras"])
     data = {"plans": [{k: p.get(k) for k in ("name", "price", "channels", "care_months")} for p in plans], "run": c["india_running"]}
+    icon = (ROOT / "assets/icon.svg").read_text(encoding="utf-8").strip()
+    first, _, rest = co["name"].partition(" ")
+    byline = f'<small>{E(co["byline"])}</small>' if co.get("byline") else ""
+    logo = icon.replace("<svg ", '<svg aria-hidden="true" ', 1) + f'<span><b>{E(first)} <i>{E(rest)}</i></b>{byline}</span>'
     vals = {
+        "logo": logo, "favicon": "data:image/svg+xml," + urllib.parse.quote(icon),
         "company": E(co["name"]), "from": inr(plans[0]["price"]), "count": str(len(plans)),
         "top_name": E(top["name"]), "top_price": inr(top["price"]), "top_for": E(top["for"]), "top_adds": lis(top["adds"]),
         "top_days": E(top["days"]), "top_extra": extra_line(top), "top_cta": cta(top), "below_name": E(below["name"]),
