@@ -42,6 +42,14 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 article{border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column}
 article ul{flex:1}.pr{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}.for{color:var(--mute)}.plus{font-weight:600;margin-bottom:4px}
 article .ex{border-top:1px solid var(--rule);padding-top:12px}
+#choose{border-bottom:1px solid var(--rule)}
+.biz{display:flex;flex-wrap:wrap;gap:10px}.biz button{font:600 16px "Plus Jakarta Sans",sans-serif;min-height:46px;padding:8px 16px;border:1.5px solid #6b8a7b;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.biz button[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}button:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.needs label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.needs input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--g)}
+.pick{background:var(--soft);border-radius:14px;padding:clamp(20px,3vw,32px)}.pick h3{font-size:27px;line-height:1.15;letter-spacing:-.02em}.pick .pr{font-size:38px}
+.pick .b{width:100%;margin-top:6px}.pick .alt{border-top:1px solid #9fcfb7;padding-top:14px;margin-top:4px}
+@media(min-width:821px){.pick{position:sticky;top:20px}}
 #profit{background:var(--soft)}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
 .q{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #b9dccb}
 .q small{display:block;font-size:14px;color:var(--mute)}
@@ -67,7 +75,7 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 <p class="lead">We are a new studio, so these are low launch prices. Every price is fixed, and every plan says what costs extra.</p>
 <p class="lead"><b>See it before you pay.</b> We design your home page free within 24 hours. If you don't like it, you owe nothing.</p>
 <a class="b" style="margin-bottom:18px" href="{{mockup}}">Get my free design</a>
-<nav><a href="#plans">See all {{count}} plans</a><a href="../#work">Sample designs</a><a href="#profit">Calculate my profit</a><a href="#extra">What costs extra</a></nav>
+<nav><a href="#choose">Help me choose</a><a href="#plans">See all {{count}} plans</a><a href="../#work">Sample designs</a><a href="#profit">Calculate my profit</a><a href="#extra">What costs extra</a></nav>
 </div>
 <div class="best">
 <div class="hd"><h2>{{top_name}}</h2><span class="big">{{top_price}}</span></div>
@@ -82,8 +90,21 @@ details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:6
 </div>
 </div>
 </header>
+<section id="choose">
+<h2>Not sure which plan you need?</h2>
+<p class="lead">Tap your business, then tick what you want your website to do. We'll show the smallest plan that covers it.</p>
+<div class="calc">
+<div>
+<p class="plus">My business is a…</p>
+<div class="biz">{{biz}}</div>
+<p class="plus" style="margin-top:22px">I want my website to…</p>
+<div class="needs">{{needs}}</div>
+</div>
+<div class="pick" id="pick" aria-live="polite"></div>
+</div>
+</section>
 <section id="plans">
-<h2>Or start smaller</h2>
+<h2>Or pick a smaller plan</h2>
 <p class="lead">Each plan has everything in the one before it.</p>
 <div class="cards">{{cards}}</div>
 </section>
@@ -146,6 +167,31 @@ const draw=()=>{
   $('say').textContent=best.net>0?`With these numbers, ${best.name} leaves you the most: ${rs(best.net)} in the first year.`:'With these numbers, no plan pays for itself in the first year. Start small, or talk to us first.';
   $('rows').innerHTML=r.slice().reverse().map(x=>`<div class="row ${x===best&&best.net>0?'win':''}"><div><span>${x.name}</span><b>${rs(x.net)}</b></div><div class="track"><i style="width:${Math.max(0,x.net/max*100)}%"></i></div><small>${x.people} extra customers a month. First-year cost ${rs(x.cost)}${x.back?`, earned back in ${x.back>12?'more than 12 months':x.back===1?'about 1 month':'about '+x.back+' months'}`:''}.</small></div>`).join('');
 };
+const box=k=>$('n-'+k),keys=Object.keys(D.needs),pi=id=>D.plans.findIndex(p=>p.id===id);
+let biz='';
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const low=t=>t[0].toLowerCase()+t.slice(1);
+const pick=()=>{
+  const on=keys.filter(k=>box(k).checked);
+  if(!on.length){$('pick').innerHTML='<h3>Your plan will show here</h3><p style="margin:10px 0 0">Tap your business to start. You can change the ticks at any time.</p>';return}
+  const at=Math.max(...on.map(k=>pi(D.needs[k].plan))),p=D.plans[at],up=D.plans[at+1];
+  const why=on.filter(k=>pi(D.needs[k].plan)===at).map(k=>D.needs[k].text);
+  const rest=on.filter(k=>k!=='care');
+  const lower=rest.length?D.plans[Math.max(...rest.map(k=>pi(D.needs[k].plan)))]:D.plans[0];
+  const year=lower.price+D.care*12;
+  let alt='';
+  if(up)alt=`<p class="alt"><b>One step up: ${esc(up.name)}, ${rs(up.price-p.price)} more.</b> It adds ${esc(up.adds.slice(0,3).map(a=>/^(UPI|Google|WhatsApp|Instagram)/.test(a)?a:low(a)).join('; '))}. Choose it only if you will use these.</p>`;
+  else if(on.includes('care')&&lower!==p&&year<p.price)alt=`<p class="alt"><b>A cheaper way:</b> ${esc(lower.name)} with 12 months of Care plan costs ${rs(year)}. Premium is ${rs(p.price-year)} more and adds everything in Pro.</p>`;
+  const msg=`Hi ${D.company}, your website suggested the ${p.name} plan (${rs(p.price)}) for me.${biz?' My business: '+biz+'.':''} I want to: ${on.map(k=>low(D.needs[k].text)).join('; ')}. Is this the right plan?`;
+  $('pick').innerHTML=`<p style="margin:0">Best fit for you</p><h3>${esc(p.name)}</h3><p class="pr">${rs(p.price)}</p><p class="plus">This is the smallest plan that covers everything you ticked. You need it to:</p><ul>${why.map(w=>`<li>${esc(low(w))}</li>`).join('')}</ul><p class="t">Ready in ${esc(p.days)}</p><p class="ex">${p.care_months?'Domain name is extra. Hosting is included for '+p.care_months+' months.':'Hosting and domain name are extra.'}${at>=pi('pro')?' The payment gateway also takes a small fee.':''}</p>${alt}<a class="b" href="https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}">Check this with us on WhatsApp</a>`;
+};
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
+  const x=D.businesses[+b.dataset.b];biz=x.name;
+  document.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  keys.forEach(k=>box(k).checked=x.usual.includes(k));pick();
+}));
+keys.forEach(k=>box(k).addEventListener('change',pick));
+pick();
 $('f').addEventListener('input',()=>{draw();try{localStorage.setItem('bn-calc',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}});
 $('f').addEventListener('submit',e=>e.preventDefault());
 draw();

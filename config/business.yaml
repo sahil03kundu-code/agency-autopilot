@@ -103,6 +103,29 @@ india_plans:
     channels: [direct, search, booking, orders, repeat]
     care_months: 12          # included in the price, so hosting is not extra in year one
 
+# "Help me choose" on the India page. Each need names the smallest plan that covers it; the tool
+# suggests the smallest plan that covers everything ticked. "usual" pre-ticks needs for that business.
+india_chooser:
+  needs:
+    contact: {text: "Show my services and let people call or WhatsApp me", plan: starter}
+    google: {text: "Be found on Google", plan: basic}
+    pages: {text: "Have a page for each service, 4 to 6 pages", plan: basic}
+    booking: {text: "Let people book an appointment or table", plan: growth}
+    edit: {text: "Change text and photos myself", plan: growth}
+    pay: {text: "Take UPI or card payments online", plan: pro}
+    sell: {text: "Sell products online", plan: pro}
+    remind: {text: "Remind past customers on WhatsApp", plan: premium}
+    language: {text: "Have the website in a second language", plan: premium}
+    care: {text: "Have someone look after the website for a year", plan: premium}
+  businesses:
+    - {name: "Doctor or clinic", usual: [contact, google, booking]}
+    - {name: "Salon or spa", usual: [contact, google, booking]}
+    - {name: "Restaurant or cafe", usual: [contact, google]}
+    - {name: "Shop", usual: [contact, google, pay, sell]}
+    - {name: "Coaching or classes", usual: [contact, google, pages]}
+    - {name: "Home services", usual: [contact, google]}
+    - {name: "Something else", usual: [contact]}
+
 # Paid to other companies, never part of a plan price. Checked December 2026; recheck twice a year.
 india_extras:
   - {name: "Domain name (yourshop.in or .com)", cost: "About ₹900 to ₹1,500 a year", note: "Registered in your name. First-year offers can be cheaper."}
