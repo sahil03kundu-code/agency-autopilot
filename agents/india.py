@@ -51,7 +51,7 @@ def build():
         "below_price": inr(below["price"]), "care_total": inr(care_total), "care_month": inr(care["inr_month"]),
         "care_months": str(top["care_months"]), "separate": inr(separate), "saving": inr(separate - top["price"]),
         "cards": cards, "extras": extras, "terms": E(c["payment_terms"]), "email": E(co["email"]), "phone": E(co["whatsapp"]),
-        "ask": wa(co, f'Hi {co["name"]}, please help me choose a website plan. My business is: '),
+        "mockup": wa(co, f'Hi {co["name"]}, please make a free home page design for my business. Business name and Instagram or website: '),
         "data": json.dumps(data).replace("<", "\\u003c"),
     }
     t = (ROOT / "templates/site/india.html").read_text(encoding="utf-8")
